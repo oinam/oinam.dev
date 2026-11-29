@@ -1,5 +1,5 @@
 /*
- * The site's headings are in Fraunces, served from /assets/fonts/. These
+ * The site's headings are in Alumni Sans, served from /assets/fonts/. These
  * tests keep the file, its license, and its preload together, and keep it off
  * the two pages that show Base's own fonts.
  */
@@ -12,7 +12,7 @@ const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
 
 const css = read("public/assets/site.css");
-const FONT = "/assets/fonts/fraunces/fraunces.woff2";
+const FONT = "/assets/fonts/alumni-sans/alumni-sans.woff2";
 const PRELOAD = `<link rel="preload" href="${FONT}" as="font" type="font/woff2" crossorigin />`;
 
 test("every font the site serves is there, with its license beside it", () => {
@@ -45,8 +45,5 @@ test("each page with the site's styles preloads the heading font, but the two th
 });
 
 test("pages marked data-base-fonts keep Base's heading font", () => {
-  assert.match(
-    css,
-    /:root:not\(\[data-base-fonts\]\) \{\n\s+--font-heading: fraunces, var\(--font-serif\);/,
-  );
+  assert.match(css, /:root:not\(\[data-base-fonts\]\) \{\n\s+--font-heading:\s+"Alumni Sans",/);
 });

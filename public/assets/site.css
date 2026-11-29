@@ -11,35 +11,46 @@
 }
 
 /*
- * Fraunces, for the site's headings. The text stays in the reader's own
- * fonts. It is the file oinam.com serves, trimmed to what headings use:
- * Latin, upright, and the one weight Base sets them in (400), with its
- * optical sizes kept, so each heading is drawn for its size. 35 KB.
+ * Alumni Sans, for the site's headings: tall and condensed, at weight 300.
+ * It is the file oinam.com serves: Latin, upright, every weight from 100 to
+ * 900, 22 KB. The text stays in the reader's own fonts.
+ *
+ * This font is the site's, not the system's. Base downloads no font; a font
+ * is something a project adds on top, as it adds a color.
+ *
+ * Its letters are narrow and small for their size, so size-adjust draws them
+ * a third larger, and a heading stands as tall at the same step of the scale.
  *
  * No flash: every page preloads the file, and font-display: optional lets the
  * browser use it only if it is there before the page is first drawn. If it is
- * late, that page keeps the fallback serif rather than change fonts while it
- * is read; the next page has it from the cache.
+ * late, that page keeps the fallback rather than change fonts while it is
+ * read; the next page has it from the cache.
  *
  * The garden and Play show the components' own designs, Base among them, so
  * their pages are marked data-base-fonts and keep Base's fonts.
  *
- * Fraunces is under the SIL Open Font License; see fonts/fraunces/license.txt.
+ * Alumni Sans is under the SIL Open Font License; see fonts/alumni-sans/license.txt.
  */
 
 @font-face {
-  font-family: Fraunces;
+  font-family: "Alumni Sans";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: optional;
-  src: url("/assets/fonts/fraunces/fraunces.woff2") format("woff2");
+  size-adjust: 135%;
+  src: url("/assets/fonts/alumni-sans/alumni-sans.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root:not([data-base-fonts]) {
-  --font-heading: fraunces, var(--font-serif);
+  --font-heading:
+    "Alumni Sans", "Avenir Next Condensed", "Arial Narrow", sans-serif-condensed, var(--font-sans);
+}
+
+:root:not([data-base-fonts]) :is(h1, h2, h3, h4) {
+  font-weight: 300;
 }
 
 body {
