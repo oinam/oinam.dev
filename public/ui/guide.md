@@ -1,4 +1,4 @@
-# Oinam UI v0.11.0
+# Oinam UI v0.12.0
 
 A design system in plain HTML, CSS, and JavaScript. No framework, no build step, and no
 dependencies. This page is the core of it, written for an AI agent to read once and then design
@@ -60,9 +60,9 @@ Every version is also served, frozen, at an address of its own, and any site may
 there never change, so a page that links them keeps its look whatever a later version renames.
 
 ```html
-<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.11.0/ui.css" />
-<script src="https://oinam.dev/ui/releases/0.11.0/theme-init.js"></script>
-<script type="module" src="https://oinam.dev/ui/releases/0.11.0/ui.js"></script>
+<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.12.0/ui.css" />
+<script src="https://oinam.dev/ui/releases/0.12.0/theme-init.js"></script>
+<script type="module" src="https://oinam.dev/ui/releases/0.12.0/ui.js"></script>
 ```
 
 - Only the files a page loads are there: the stylesheets, the scripts, and the fonts. The guide,
@@ -152,8 +152,10 @@ elements are already styled.
 What each rule protects, and when it may be bent, is in `why.md`. Read that before you break one,
 or when the owner asks you to.
 
-- **Two colors, and color for three jobs only.** Ink is nearly black; cloud is nearly white.
-  Everything else is ink mixed into cloud. Show emphasis with weight, size, a border, or by
+- **Two colors, and color for three jobs only.** Ink, `--color-9`, is nearly black; cloud,
+  `--color-1`, is nearly white. The steps between, 3 to 8, are ink mixed into cloud, and 2, milk,
+  is a surface a step off cloud. The steps flip with the theme, so 1 is always the ground and 9
+  always the text; never pick a step by the theme. Show emphasis with weight, size, a border, or by
   swapping ink and cloud, never with a hue. The system lets color in for three jobs, each with its
   own tokens, and for nothing else:
   - **A status read at a glance.** When a page shows several statuses side by side, such as
@@ -174,7 +176,7 @@ or when the owner asks you to.
   well, and never more than one accent button in a group. Each tone's and hue's text sits on its
   own fill, at 7 to 1 or better in both themes; do not set those colors on anything else.
 
-- **Use the tokens.** Never write a raw color, font, or radius. Use `var(--color-ink)`,
+- **Use the tokens.** Never write a raw color, font, or radius. Use `var(--color-9)`,
   `var(--space-4)`, `var(--radius-md)`.
 - **Lay out with the layout elements**, not with margins. `<onm-stack>` for a column, `<onm-row>` for a
   row, `<onm-grid>` for columns, `<onm-wrap>` for the page width. Margins on headings and paragraphs
@@ -372,19 +374,23 @@ hand it back, look at it". Do not commit the `seen/` folder.
 
 ## Tokens
 
-All of them are custom properties on `:root`, defined in `tokens.css`. The same values are in
+All of them are custom properties on `:root`, defined in `tokens.css`. The neutral colors are
+nine steps, `--color-1` to `--color-9`: 1 is the page, 5 the middle, and 9 the ink. Text takes 7,
+8, or 9; the edges of controls 5 or 6; lines and fills 3 and 4. The same values are in
 `tokens.json`, in the Design Tokens format, for a tool that cannot read CSS; a page uses the CSS.
 
 | Token                            | Value                                   | Use                                            |
 | -------------------------------- | --------------------------------------- | ---------------------------------------------- |
-| `--color-ink`                    | `#161618` light, `#eceef1` dark         | Text, solid buttons                            |
-| `--color-cloud`                  | `#f5f6f8` light, `#0c0c0c` dark         | The page background                            |
-| `--color-milk`                   | `#fcfcfd` light, `#161618` dark         | Raised surfaces: cards, fields                 |
-| `--color-ink-soft`               | 68% ink in cloud                        | Secondary text                                 |
-| `--color-ink-faint`              | 58% ink in cloud                        | Labels, placeholders                           |
-| `--color-line-strong`            | 24% ink in cloud                        | Borders of controls                            |
-| `--color-line`                   | 12% ink in cloud                        | Hairlines, borders of surfaces                 |
-| `--color-wash`                   | 6% ink, see-through                     | Hover fills                                    |
+| `--color-1`                      | `#f5f6f8` light, `#0c0c0c` dark         | Cloud: the page background                     |
+| `--color-2`                      | `#fcfcfd` light, `#161618` dark         | Milk: raised surfaces, cards, fields           |
+| `--color-3`                      | 6% of 9 in 1                            | A quiet, solid fill                            |
+| `--color-4`                      | 12% of 9 in 1                           | Line: hairlines, borders of surfaces           |
+| `--color-5`                      | 24% of 9 in 1                           | Strong line, the middle: borders of controls   |
+| `--color-6`                      | 40% of 9 in 1                           | A strong edge, or a mark that is not text      |
+| `--color-7`                      | 58% of 9 in 1                           | Faint: labels, placeholders                    |
+| `--color-8`                      | 68% of 9 in 1                           | Soft: secondary text                           |
+| `--color-9`                      | `#161618` light, `#eceef1` dark         | Ink: text, solid buttons                       |
+| `--color-wash`                   | 6% of 9, see-through                    | Hover fills                                    |
 | `--color-success` and three more | Each with a `-fill`                     | Status tones: success, warning, danger, info   |
 | `--color-hue-1` to `-6`          | Each with a `-fill`                     | Kind hues, on badges                           |
 | `--color-accent`                 | With `--color-accent-text`              | The one main action, on a button               |
@@ -404,7 +410,8 @@ All of them are custom properties on `:root`, defined in `tokens.css`. The same 
 The design described here is called **Base**. It is the default, and every other design comes out
 of it.
 
-A variation is a new look made by changing tokens and nothing else: another ink and cloud, other
+A variation is a new look made by changing tokens and nothing else: another ink and cloud (steps
+9 and 1), other
 fonts, sharper or rounder corners, tighter or looser space. The components are never edited to make
 one. A variation is one small stylesheet that holds only the values that differ from Base, linked
 after `ui.css`.
@@ -412,8 +419,8 @@ after `ui.css`.
 ```css
 /* variations/harbor.css */
 :root {
-  --color-ink: light-dark(#1b1a17, #f2efe8);
-  --color-cloud: light-dark(#f7f4ee, #12110f);
+  --color-9: light-dark(#1b1a17, #f2efe8);
+  --color-1: light-dark(#f7f4ee, #12110f);
   --radius-md: 4px;
 }
 ```
@@ -427,8 +434,8 @@ Rules for a variation:
 - Tokens only. If a look cannot be reached by changing tokens, that is a new component or a change
   to Base, not a variation.
 - Give every color both values with `light-dark()`, so light and dark still come for free.
-- Keep text readable: ink on cloud, and the soft and faint inks on cloud and on milk, must stay at a
-  contrast of 4.5 to 1 or better.
+- Keep text readable: steps 7, 8, and 9 on steps 1 and 2 must stay at a contrast of 4.5 to 1 or
+  better.
 - Base has two colors. A variation chooses its own two; it does not add a third. It may change a
   status color and its fill, as a pair, and the two must stay at 4.5 to 1 or better.
 - Keep the file outside the `ui/` folder, with the project's own styles, so that upgrading the

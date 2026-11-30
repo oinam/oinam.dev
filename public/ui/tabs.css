@@ -17,7 +17,7 @@ onm-tabs > [role="tablist"] {
   display: flex;
   gap: var(--space-1);
   overflow-x: auto;
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-4);
 }
 
 onm-tabs > [role="tablist"] > [role="tab"] {
@@ -28,7 +28,7 @@ onm-tabs > [role="tablist"] > [role="tab"] {
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 500;
@@ -39,12 +39,12 @@ onm-tabs > [role="tablist"] > [role="tab"] {
 }
 
 onm-tabs > [role="tablist"] > [role="tab"]:hover {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 onm-tabs > [role="tablist"] > [role="tab"][aria-selected="true"] {
-  border-bottom-color: var(--color-ink);
-  color: var(--color-ink);
+  border-bottom-color: var(--color-9);
+  color: var(--color-9);
 }
 
 /* The ring would be clipped by the list's scroll box, so draw it inside. */

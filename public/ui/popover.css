@@ -20,11 +20,11 @@
   max-width: min(20rem, 100vw - 2rem);
   margin: var(--space-2) 0;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-md);
-  background: var(--color-milk);
+  background: var(--color-2);
   box-shadow: var(--shadow-md);
-  color: var(--color-ink);
+  color: var(--color-9);
   font-size: var(--text-sm);
 
   /* Under the button, lined up with its left edge, or wherever else it fits. */
@@ -36,7 +36,7 @@
 }
 
 .onm-popover > p {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 /* A browser that cannot place it by its button shows it in the middle of the page. */

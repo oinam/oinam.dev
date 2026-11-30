@@ -17,7 +17,7 @@ onm-avatar {
   width: var(--control);
   height: var(--control);
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-full);
   background: var(--color-wash);
   font-size: var(--text-sm);

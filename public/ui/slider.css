@@ -23,28 +23,28 @@
 .onm-slider::-webkit-slider-runnable-track {
   height: 0.25rem;
   border-radius: var(--radius-full);
-  background: var(--color-line-strong);
+  background: var(--color-5);
 }
 
 .onm-slider::-moz-range-track {
   height: 0.25rem;
   border-radius: var(--radius-full);
-  background: var(--color-line-strong);
+  background: var(--color-5);
 }
 
 .onm-slider::-moz-range-progress {
   height: 0.25rem;
   border-radius: var(--radius-full);
-  background: var(--color-ink);
+  background: var(--color-9);
 }
 
 .onm-slider::-webkit-slider-thumb {
   width: 1.125rem;
   height: 1.125rem;
   margin-top: -0.4375rem;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-9);
   border-radius: var(--radius-full);
-  background: var(--color-milk);
+  background: var(--color-2);
   appearance: none;
 }
 
@@ -52,9 +52,9 @@
   box-sizing: border-box;
   width: 1.125rem;
   height: 1.125rem;
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-9);
   border-radius: var(--radius-full);
-  background: var(--color-milk);
+  background: var(--color-2);
 }
 
 .onm-slider:disabled {

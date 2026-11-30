@@ -57,7 +57,7 @@ with a page for each.
   by night under the page's own cloud, while the label reaches 7 to 1 and the fill 3 to 1 against
   cloud and milk. A pair whose inks are grey takes its ink as the accent, as the solid button does, since a lighter grey reads as a button turned off. Base sets its own, the blue in `tokens.css`. `tests/colors.test.js` holds every
   color to it, hovered as well.
-- **The list page cannot just set tokens on each strip.** A shade such as `--color-ink-soft` is
+- **The list page cannot just set tokens on each strip.** A shade such as `--color-8` is
   worked out on `:root` from the page's own ink, and a descendant that sets another ink still
   inherits the page's shades. So `public/colors/colors.css` declares the mixes again on each strip.
 
@@ -82,9 +82,9 @@ for.
 
 Every color in the system comes from three tokens in `public/ui/tokens.css`:
 
-- `--color-ink`, the text, nearly black in light and nearly white in dark;
-- `--color-cloud`, the page;
-- `--color-milk`, a raised surface, a step off cloud.
+- `--color-9`, the text, nearly black in light and nearly white in dark;
+- `--color-1`, the page;
+- `--color-2`, a raised surface, a step off cloud.
 
 Each is written with `light-dark()`, so one token holds both themes. Every other shade, such as the
 soft and faint inks, the lines, and the wash, is ink mixed into cloud with `color-mix()` in Oklab.

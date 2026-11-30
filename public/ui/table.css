@@ -18,9 +18,9 @@ onm-table {
   position: relative;
   display: block;
   overflow-x: auto;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-lg);
-  background: var(--color-milk);
+  background: var(--color-2);
 }
 
 onm-table table {
@@ -36,7 +36,7 @@ onm-table :is(th, td) {
 }
 
 onm-table thead th {
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 400;
@@ -48,5 +48,5 @@ onm-table tbody th {
 }
 
 onm-table tbody tr {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-4);
 }

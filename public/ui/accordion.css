@@ -16,11 +16,11 @@
 
 onm-accordion {
   display: block;
-  border-block: 1px solid var(--color-line);
+  border-block: 1px solid var(--color-4);
 }
 
 onm-accordion > details + details {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-4);
 }
 
 onm-accordion summary {
@@ -62,5 +62,5 @@ onm-accordion details[open] > summary::after {
 
 onm-accordion details > :not(summary) {
   padding-bottom: var(--space-4);
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }

@@ -45,6 +45,6 @@
 }
 
 .onm-pagination a[aria-current="page"] {
-  border-color: var(--color-line-strong);
-  background: var(--color-milk);
+  border-color: var(--color-5);
+  background: var(--color-2);
 }

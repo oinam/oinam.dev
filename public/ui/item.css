@@ -24,7 +24,7 @@ onm-item {
 }
 
 onm-item + onm-item {
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-4);
 }
 
 onm-item > div {
@@ -33,6 +33,6 @@ onm-item > div {
 }
 
 onm-item > div > p {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }

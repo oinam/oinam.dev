@@ -44,7 +44,7 @@ onm-menu > [popover] > :is(button, a) {
   border: 0;
   border-radius: var(--radius-sm);
   background: none;
-  color: var(--color-ink);
+  color: var(--color-9);
   font: inherit;
   text-align: start;
   text-decoration: none;

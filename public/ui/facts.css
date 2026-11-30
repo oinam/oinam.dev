@@ -27,15 +27,15 @@
   gap: var(--space-4);
   justify-content: space-between;
   padding-block: var(--space-3);
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-4);
 }
 
 .onm-facts > div:last-child {
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-4);
 }
 
 .onm-facts dt {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 .onm-facts dd {

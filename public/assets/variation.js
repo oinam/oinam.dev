@@ -55,17 +55,17 @@ export const OPTIONS = {
       paper: {
         label: "Paper",
         tokens: {
-          "--color-ink": "light-dark(#1b1a17, #f2efe8)",
-          "--color-cloud": "light-dark(#f7f4ee, #12110f)",
-          "--color-milk": "light-dark(#fdfcf9, #1c1a17)",
+          "--color-9": "light-dark(#1b1a17, #f2efe8)",
+          "--color-1": "light-dark(#f7f4ee, #12110f)",
+          "--color-2": "light-dark(#fdfcf9, #1c1a17)",
         },
       },
       carbon: {
         label: "Carbon",
         tokens: {
-          "--color-ink": "light-dark(#111111, #ededed)",
-          "--color-cloud": "light-dark(#fafafa, #0a0a0a)",
-          "--color-milk": "light-dark(#ffffff, #151515)",
+          "--color-9": "light-dark(#111111, #ededed)",
+          "--color-1": "light-dark(#fafafa, #0a0a0a)",
+          "--color-2": "light-dark(#ffffff, #151515)",
         },
       },
     },

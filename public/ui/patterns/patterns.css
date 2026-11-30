@@ -15,7 +15,7 @@
 /* The bar across the top of each page. */
 
 .bar {
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-4);
   font-size: var(--text-sm);
 }
 
@@ -24,13 +24,13 @@
 }
 
 .bar a {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   text-decoration: none;
 }
 
 .bar a:hover,
 .bar .bar-name {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .bar .bar-name {
@@ -77,7 +77,7 @@ h2 {
 
 .setting p {
   max-width: 34rem;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 
@@ -99,7 +99,7 @@ h2 {
 }
 
 .quiet-text {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 

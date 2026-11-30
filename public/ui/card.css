@@ -18,9 +18,9 @@ onm-card {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-6);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-lg);
-  background: var(--color-milk);
+  background: var(--color-2);
 }
 
 onm-card > :is(h2, h3, h4) {
@@ -28,7 +28,7 @@ onm-card > :is(h2, h3, h4) {
 }
 
 onm-card > p {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 onm-card > footer {

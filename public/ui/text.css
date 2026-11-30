@@ -9,20 +9,20 @@
  */
 
 .onm-eyebrow {
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
 
 .onm-lede {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-xl);
 }
 
 onm-prose {
   display: block;
   max-width: 44rem;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: 1.0625rem;
 }
 
@@ -31,7 +31,7 @@ onm-prose > * + * {
 }
 
 onm-prose :is(h1, h2, h3, h4, strong) {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 onm-prose > h1 + * {
@@ -41,7 +41,7 @@ onm-prose > h1 + * {
 onm-prose > h2 {
   margin-top: var(--space-12);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--color-4);
   font-size: var(--text-2xl);
   scroll-margin-top: var(--space-16);
 }

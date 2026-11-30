@@ -23,6 +23,26 @@ weight alone, and a chart cannot tell five series apart.
 make clear enough to someone in a hurry. Then add one color, as a token, with a second cue beside
 it. Do not add it for decoration.
 
+## Nine numbered steps
+
+**Decision.** The two colors and the shades between them are named by number, `--color-1` to
+`--color-9`: 1 is cloud, the page; 2 is milk, a surface above it; 5 is the middle; 9 is ink. The
+numbers flip with the theme, so 1 is always the ground and 9 always the text. Until 0.12.0 they had
+names (`--color-ink`, `--color-line-strong`, and so on), and there were seven.
+
+**Why.** A number says where a shade sits and which way the next one goes, the way Tailwind's
+scales do; a name like "line-strong" has to be learned. A step can be added between two others
+without a new word. The token names no color either, so a design on `/colors/` changes its name
+without breaking a page, and one stylesheet of nine values gives a page a new color.
+
+**What it costs.** A number says less about the job than a name did: `--color-5` does not say
+"the edge of a field". The guide's table and the comments in `tokens.css` carry the old names
+beside the numbers for that reason. Unlike Tailwind, step 1 is not always the lightest; in the dark
+it is the darkest.
+
+**Revisit when** a design needs more than nine steps to tell its surfaces apart. Then add a step at
+an end, and do not renumber the ones in use.
+
 **Revisited** in 0.7.0, for statuses. A report that stamps each row Verified, Unverified, or
 Failed was hard to read at a glance with a solid badge and two outlined ones, which is the case
 above. So a badge may take one of four tones, success, warning, danger, and info. The second cue is

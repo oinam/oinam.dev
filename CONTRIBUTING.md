@@ -55,7 +55,7 @@ one end to end.
    exist, gives a color no dark value, or lets text fall below a contrast of 4.5 to 1.
 6. Open a pull request. What you send is under the MIT license, like everything here.
 
-A design keeps to two colors, its own ink and cloud. It may use the fonts in `public/ui/fonts/`.
+A design keeps to two colors, its own ink and cloud, `--color-9` and `--color-1`. It may use the fonts in `public/ui/fonts/`.
 Where this is heading is in [docs/garden-plan.md](docs/garden-plan.md).
 
 ## What belongs here, and what does not

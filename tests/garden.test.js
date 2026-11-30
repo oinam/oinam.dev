@@ -38,7 +38,7 @@ const pair = (value) => value.match(/#[0-9a-f]{3,6}/g).map(rgb);
 
 test("the measure agrees with the browser about Base", () => {
   const tokens = declarations(base);
-  const [ink, cloud] = [pair(tokens["--color-ink"])[0], pair(tokens["--color-cloud"])[0]];
+  const [ink, cloud] = [pair(tokens["--color-9"])[0], pair(tokens["--color-1"])[0]];
 
   // Chrome reports 4.99 for the faint ink on cloud, and 6.98 for the soft.
   assert.equal(contrast(mix(ink, cloud, 0.58), cloud).toFixed(1), "5.0");
@@ -147,8 +147,8 @@ for (const design of designs) {
     const [accents, labels, clouds, milks] = [
       "--color-accent",
       "--color-accent-text",
-      "--color-cloud",
-      "--color-milk",
+      "--color-1",
+      "--color-2",
     ].map(color);
     for (const [at, theme] of ["light", "dark"].entries()) {
       for (const ground of [clouds[at], milks[at]]) {
@@ -162,7 +162,7 @@ for (const design of designs) {
 
   test(`${design.name}: keeps text readable, in light and in dark`, () => {
     const color = (name) => pair(tokens[name] ?? known[name]);
-    const [inks, clouds, milks] = ["--color-ink", "--color-cloud", "--color-milk"].map(color);
+    const [inks, clouds, milks] = ["--color-9", "--color-1", "--color-2"].map(color);
 
     for (const [at, theme] of ["light", "dark"].entries()) {
       const [ink, cloud, milk] = [inks[at], clouds[at], milks[at]];

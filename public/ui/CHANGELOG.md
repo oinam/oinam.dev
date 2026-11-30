@@ -14,6 +14,47 @@ The numbers mean what they say:
 - The first number changes when a page that worked may stop working: a class, an element, an
   attribute, or a token was renamed or removed. Before 1.0.0, the middle number does this job too.
 
+## 0.12.0
+
+2026-11-30
+
+Colors in nine numbered steps. The neutral colors are now `--color-1` to `--color-9`, in place of
+seven named ones. 1 is cloud, the page; 2 is milk, a surface above it; 5 is the middle; 9 is ink.
+The steps flip with the theme, so 1 is always the ground and 9 always the text. Why is in
+`why.md`, under "Nine numbered steps".
+
+- Every color token was renamed to its step. Each keeps its exact value, so a page looks the same.
+- Two steps are new: `--color-3`, a quiet solid fill (6% of 9 in 1), and `--color-6`, a strong
+  edge or a mark (40% of 9 in 1).
+- `--color-wash` keeps its name. It is see-through, so it is not a step.
+- The pages on `/colors/` show all nine steps, and each color's stylesheet sets `--color-9`,
+  `--color-1`, and `--color-2` in place of ink, cloud, and milk.
+
+### What to do
+
+A page or stylesheet that names an old token stops getting its color. Rename each one, in every
+file the project owns (its own styles, its variation, and any color stylesheet from `/colors/`).
+Rename the longer names first, so `--color-ink-soft` is not caught as `--color-ink`:
+
+| Old                   | New         |
+| --------------------- | ----------- |
+| `--color-ink-soft`    | `--color-8` |
+| `--color-ink-faint`   | `--color-7` |
+| `--color-line-strong` | `--color-5` |
+| `--color-ink`         | `--color-9` |
+| `--color-cloud`       | `--color-1` |
+| `--color-milk`        | `--color-2` |
+| `--color-line`        | `--color-4` |
+
+1. Run the installer again to take the new `ui/` files. A file the project changed is kept, with
+   the new one beside it as `.new`; carry the renames into it.
+2. Rename the tokens above in the project's own files. One pass with this pattern finds them all:
+   `--color-(ink-soft|ink-faint|line-strong|ink|cloud|milk|line)(?![\w-])`.
+3. A project that linked a release changes `0.11.0` to `0.12.0` in its links.
+4. Search the project for `--color-ink`, `--color-cloud`, `--color-milk`, and `--color-line` once
+   more; none should remain. The linter does not catch an old token name, and a missed one leaves
+   its color unset.
+
 ## 0.11.0
 
 2026-11-28

@@ -47,7 +47,7 @@ test("it lists every tool, each with a description and a schema", () => {
 
 test("guide, tokens, and why return those files", () => {
   assert.ok(said(call("guide")).startsWith(`# Oinam UI v${registry.version}`));
-  assert.match(said(call("tokens")), /--color-ink:/);
+  assert.match(said(call("tokens")), /--color-9:/);
   assert.ok(said(call("why")).startsWith("# Why Oinam UI is the way it is"));
 });
 

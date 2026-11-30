@@ -55,7 +55,7 @@ export const RULES = {
   "inline-style": "A style attribute. Use a class and the page's own stylesheet.",
   "inline-script":
     "Script written into the page, or a handler in an attribute. Put it in a file and link it.",
-  "raw-color": "A color written out. Use a token, such as var(--color-ink).",
+  "raw-color": "A color written out. Use a token, such as var(--color-9).",
   "raw-font": "A font written out. Use var(--font-body), var(--font-heading), or var(--font-mono).",
   gradient: "A gradient. The system has two flat colors.",
   capitals: "Text forced into capitals. Labels are written like sentences.",

@@ -48,12 +48,14 @@ test("color 1 is Base, as tokens.css has it", () => {
   const tokens = read("public/ui/tokens.css");
   const [base] = all;
   assert.equal(base.name, "base");
-  for (const key of ["ink", "cloud", "milk", "accent", "accent-text"]) {
+  // The list names the three chosen colors; tokens.css numbers them as steps.
+  const tokenOf = { ink: "9", cloud: "1", milk: "2", accent: "accent", accentText: "accent-text" };
+  for (const [key, token] of Object.entries(tokenOf)) {
     const value = tokens.match(
-      new RegExp(`--color-${key}: light-dark\\((#[0-9a-f]+), (#[0-9a-f]+)\\)`),
+      new RegExp(`--color-${token}: light-dark\\((#[0-9a-f]+), (#[0-9a-f]+)\\)`),
     );
     assert.deepEqual(
-      base.themes.map((theme) => theme.values[key === "accent-text" ? "accentText" : key].hex),
+      base.themes.map((theme) => theme.values[key].hex),
       [value[1], value[2]].map((written) => hex(rgb(written))),
       key,
     );

@@ -16,20 +16,20 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-full);
-  background: var(--color-line);
+  background: var(--color-4);
   appearance: none;
 }
 
 /* Each browser draws the bar with a part of its own. */
 
 .onm-progress::-webkit-progress-bar {
-  background: var(--color-line);
+  background: var(--color-4);
 }
 
 .onm-progress::-webkit-progress-value {
-  background: var(--color-ink);
+  background: var(--color-9);
 }
 
 .onm-progress::-moz-progress-bar {
-  background: var(--color-ink);
+  background: var(--color-9);
 }

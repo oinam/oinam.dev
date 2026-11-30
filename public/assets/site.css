@@ -87,8 +87,8 @@ main {
   position: sticky;
   top: 0;
   z-index: 10;
-  border-bottom: 1px solid var(--color-line);
-  background: color-mix(in oklab, var(--color-cloud) 82%, transparent);
+  border-bottom: 1px solid var(--color-4);
+  background: color-mix(in oklab, var(--color-1) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.4);
 }
 
@@ -145,7 +145,7 @@ main {
 }
 
 .brand-tld {
-  color: var(--color-ink-faint);
+  color: var(--color-7);
 }
 
 /* The search field is a button: it opens the palette, it does not take text. */
@@ -157,11 +157,11 @@ main {
   width: 100%;
   height: 2.75rem;
   padding: 0 0.75rem 0 1rem;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-full);
-  background: var(--color-milk);
+  background: var(--color-2);
   box-shadow: var(--shadow-sm);
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   font: inherit;
   font-size: 0.9375rem;
   cursor: pointer;
@@ -171,7 +171,7 @@ main {
 }
 
 .search:hover {
-  border-color: var(--color-line-strong);
+  border-color: var(--color-5);
   box-shadow: var(--shadow-md);
 }
 
@@ -204,7 +204,7 @@ main {
   border: 0;
   border-radius: var(--radius-md);
   background: none;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -218,7 +218,7 @@ main {
 .site-nav a:hover,
 .site-nav button:hover,
 .site-nav [aria-current="page"] {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .site-nav a:hover,
@@ -263,7 +263,7 @@ onm-theme:not(:defined) {
     border: 0;
     background: none;
     box-shadow: none;
-    color: var(--color-ink-soft);
+    color: var(--color-8);
   }
 
   .search-text,
@@ -316,11 +316,11 @@ onm-theme:not(:defined) {
   margin-top: clamp(1rem, 12vh, 7rem);
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: calc(var(--radius-lg) + 4px);
-  background: var(--color-milk);
+  background: var(--color-2);
   box-shadow: var(--shadow-lg);
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .palette[open] {
@@ -330,7 +330,7 @@ onm-theme:not(:defined) {
 }
 
 .palette::backdrop {
-  background: color-mix(in oklab, var(--color-cloud) 60%, transparent);
+  background: color-mix(in oklab, var(--color-1) 60%, transparent);
   backdrop-filter: blur(6px);
 }
 
@@ -339,8 +339,8 @@ onm-theme:not(:defined) {
   gap: var(--space-3);
   align-items: center;
   padding: 0 1.125rem;
-  border-bottom: 1px solid var(--color-line);
-  color: var(--color-ink-faint);
+  border-bottom: 1px solid var(--color-4);
+  color: var(--color-7);
 }
 
 .palette input {
@@ -350,13 +350,13 @@ onm-theme:not(:defined) {
   border: 0;
   outline: 0;
   background: none;
-  color: var(--color-ink);
+  color: var(--color-9);
   font: inherit;
   font-size: 1.0625rem;
 }
 
 .palette input::placeholder {
-  color: var(--color-ink-faint);
+  color: var(--color-7);
 }
 
 .palette input::-webkit-search-cancel-button {
@@ -393,7 +393,7 @@ onm-theme:not(:defined) {
 .palette-text {
   display: block;
   overflow: hidden;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -401,7 +401,7 @@ onm-theme:not(:defined) {
 
 .palette-empty {
   padding: var(--space-6) 1.25rem;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 /* Pages */
@@ -463,12 +463,12 @@ onm-theme:not(:defined) {
 }
 
 .share {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 
 .share h2 {
-  color: var(--color-ink);
+  color: var(--color-9);
   font-size: var(--text-xl);
 }
 
@@ -485,7 +485,7 @@ onm-theme:not(:defined) {
 
 .share pre {
   padding-bottom: calc(var(--control-sm) + var(--space-4));
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .share code {
@@ -517,11 +517,11 @@ onm-theme:not(:defined) {
 .handoff {
   max-width: 44rem;
   padding-bottom: var(--space-8);
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 .handoff h2 {
-  color: var(--color-ink);
+  color: var(--color-9);
   font-size: var(--text-2xl);
 }
 
@@ -602,19 +602,19 @@ onm-theme:not(:defined) {
 }
 
 .gallery .toc a {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   text-decoration: none;
 }
 
 .gallery .toc a:hover {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 /* The version sits beside the title, in the voice of code, and does not shout. */
 
 .version {
   margin-left: var(--space-2);
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   font-family: var(--font-mono);
   font-size: var(--text-lg);
   letter-spacing: 0;
@@ -631,7 +631,7 @@ onm-theme:not(:defined) {
 
 .specimen h2 + p {
   max-width: 40rem;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 /* Lets one piece of a specimen take the room that is left. */
@@ -642,7 +642,7 @@ onm-theme:not(:defined) {
 
 .swatch {
   height: 4rem;
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-md);
 }
 
@@ -651,31 +651,31 @@ onm-theme:not(:defined) {
 }
 
 .swatch[data-color="ink"] {
-  background: var(--color-ink);
+  background: var(--color-9);
 }
 
 .swatch[data-color="ink-soft"] {
-  background: var(--color-ink-soft);
+  background: var(--color-8);
 }
 
 .swatch[data-color="ink-faint"] {
-  background: var(--color-ink-faint);
+  background: var(--color-7);
 }
 
 .swatch[data-color="line-strong"] {
-  background: var(--color-line-strong);
+  background: var(--color-5);
 }
 
 .swatch[data-color="line"] {
-  background: var(--color-line);
+  background: var(--color-4);
 }
 
 .swatch[data-color="cloud"] {
-  background: var(--color-cloud);
+  background: var(--color-1);
 }
 
 .swatch[data-color="milk"] {
-  background: var(--color-milk);
+  background: var(--color-2);
 }
 
 @media (width < 52rem) {
@@ -700,7 +700,7 @@ onm-theme:not(:defined) {
 .play-controls {
   position: sticky;
   top: calc(var(--header) + var(--space-8));
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 
@@ -711,11 +711,11 @@ onm-theme:not(:defined) {
 .play-take {
   max-width: 44rem;
   padding-top: var(--space-16);
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 .play-take h2 {
-  color: var(--color-ink);
+  color: var(--color-9);
   font-size: var(--text-2xl);
 }
 
@@ -733,11 +733,11 @@ onm-theme:not(:defined) {
 
 .garden-list {
   max-width: 56rem;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 .garden-list h2 {
-  color: var(--color-ink);
+  color: var(--color-9);
   font-size: var(--text-2xl);
 }
 
@@ -749,8 +749,8 @@ onm-theme:not(:defined) {
 .garden-showing {
   margin-block: var(--space-12) var(--space-6);
   padding-top: var(--space-6);
-  border-top: 1px solid var(--color-line);
-  color: var(--color-ink-soft);
+  border-top: 1px solid var(--color-4);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 
@@ -780,36 +780,44 @@ onm-theme:not(:defined) {
   block-size: 1.25em;
   margin-inline-end: var(--space-2);
   vertical-align: -0.25em;
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-5);
   border-radius: var(--radius-sm);
 }
 
 .color-chip[data-chip="ink"] {
-  background: var(--color-ink);
+  background: var(--color-9);
 }
 
 .color-chip[data-chip="cloud"] {
-  background: var(--color-cloud);
+  background: var(--color-1);
 }
 
 .color-chip[data-chip="milk"] {
-  background: var(--color-milk);
+  background: var(--color-2);
 }
 
 .color-chip[data-chip="soft"] {
-  background: var(--color-ink-soft);
+  background: var(--color-8);
 }
 
 .color-chip[data-chip="faint"] {
-  background: var(--color-ink-faint);
+  background: var(--color-7);
+}
+
+.color-chip[data-chip="fill"] {
+  background: var(--color-3);
+}
+
+.color-chip[data-chip="edge"] {
+  background: var(--color-6);
 }
 
 .color-chip[data-chip="line-strong"] {
-  background: var(--color-line-strong);
+  background: var(--color-5);
 }
 
 .color-chip[data-chip="line"] {
-  background: var(--color-line);
+  background: var(--color-4);
 }
 
 .color-chip[data-chip="wash"] {
@@ -827,7 +835,7 @@ onm-theme:not(:defined) {
 /* A rule between colors, and none after the last. */
 .color-entry:not(:last-child) {
   padding-block-end: var(--space-8);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-4);
 }
 
 @media (width >= 48rem) {
@@ -842,7 +850,7 @@ onm-theme:not(:defined) {
 
 .color-entry-about {
   margin-block-start: var(--space-1);
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
 }
 
@@ -853,14 +861,14 @@ onm-theme:not(:defined) {
 
 .color-strip {
   padding: var(--space-2);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: var(--radius-md);
-  background: var(--color-cloud);
+  background: var(--color-1);
 }
 
 .color-strip-chips {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: var(--space-1);
   margin: 0;
   padding: 0;
@@ -874,7 +882,7 @@ onm-theme:not(:defined) {
   block-size: 2.25rem;
   margin: 0;
   padding: 0;
-  border-color: var(--color-line);
+  border-color: var(--color-4);
 }
 
 button.color-chip {
@@ -894,8 +902,8 @@ button.color-chip::after {
   z-index: 1;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  background: var(--color-ink);
-  color: var(--color-cloud);
+  background: var(--color-9);
+  color: var(--color-1);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   white-space: nowrap;
@@ -923,12 +931,12 @@ button.color-chip[data-copied]::after {
 }
 
 /* A hint keeps to the side of the strip its chip is nearer, so it never runs past the page. */
-.color-strip-chips li:nth-child(-n + 3) button.color-chip::after {
+.color-strip-chips li:nth-child(-n + 4) button.color-chip::after {
   left: 0;
   transform: none;
 }
 
-.color-strip-chips li:nth-child(n + 5) button.color-chip::after {
+.color-strip-chips li:nth-child(n + 6) button.color-chip::after {
   right: 0;
   left: auto;
   transform: none;
@@ -978,7 +986,7 @@ button.color-value[data-copied]::after {
 .color-hex {
   display: block;
   margin-block-start: var(--space-1);
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   white-space: nowrap;
@@ -995,15 +1003,15 @@ button.color-value[data-copied]::after {
 }
 
 button.color-value:hover code {
-  background: var(--color-line);
+  background: var(--color-4);
 }
 
 /* Footer */
 
 .site-footer {
   margin-top: var(--space-16);
-  border-top: 1px solid var(--color-line);
-  color: var(--color-ink-faint);
+  border-top: 1px solid var(--color-4);
+  color: var(--color-7);
   font-size: var(--text-sm);
 }
 

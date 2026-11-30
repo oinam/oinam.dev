@@ -249,10 +249,10 @@ test("a color written out is caught, in any notation", () => {
 });
 
 test("a token is where a raw value belongs, so it may hold one", () => {
-  assert.deepEqual(css(":root { --color-ink: light-dark(#1b1a17, #f2efe8); }"), []);
+  assert.deepEqual(css(":root { --color-9: light-dark(#1b1a17, #f2efe8); }"), []);
   assert.deepEqual(
     css(
-      ".a { color: var(--color-ink); background: color-mix(in oklab, var(--color-ink) 6%, transparent); }",
+      ".a { color: var(--color-9); background: color-mix(in oklab, var(--color-9) 6%, transparent); }",
     ),
     [],
   );

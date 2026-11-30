@@ -49,7 +49,7 @@
             <span class="brand-name">Oinam<span class="brand-tld">.DEV</span></span>
           </a>
           <a class="brand-version" href="/ui/CHANGELOG.md" title="What changed in each version"
-            ><code>v0.11.0</code></a
+            ><code>v0.12.0</code></a
           >
         </div>
 
@@ -119,9 +119,10 @@
             <onm-stack gap="4">
               <h2 id="three">The three colors</h2>
               <p>
-                Ink is the text, and cloud is the page. Milk is a step off cloud, for a surface
-                above it. Each is written in OKLCH, with the same color in hex under it. Press a
-                value to copy it in OKLCH, or hold Shift as you press to copy the hex.
+                Ink, step 9, is the text, and cloud, step 1, is the page. Milk, step 2, is a step
+                off cloud, for a surface above it. Steps 3 to 8 are mixed from these. Each is
+                written in OKLCH, with the same color in hex under it. Press a value to copy it in
+                OKLCH, or hold Shift as you press to copy the hex.
               </p>
               <onm-table>
                 <table>
@@ -137,9 +138,9 @@
                   <tbody>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="ink" aria-hidden="true"></span> Ink
+                        <span class="color-chip" data-chip="ink" aria-hidden="true"></span> 9, ink
                       </th>
-                      <td><code>--color-ink</code></td>
+                      <td><code>--color-9</code></td>
                       <td>
                         <span
                           class="color-value"
@@ -162,9 +163,10 @@
                     </tr>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="cloud" aria-hidden="true"></span> Cloud
+                        <span class="color-chip" data-chip="cloud" aria-hidden="true"></span> 1,
+                        cloud
                       </th>
-                      <td><code>--color-cloud</code></td>
+                      <td><code>--color-1</code></td>
                       <td>
                         <span
                           class="color-value"
@@ -187,9 +189,9 @@
                     </tr>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="milk" aria-hidden="true"></span> Milk
+                        <span class="color-chip" data-chip="milk" aria-hidden="true"></span> 2, milk
                       </th>
-                      <td><code>--color-milk</code></td>
+                      <td><code>--color-2</code></td>
                       <td>
                         <span
                           class="color-value"
@@ -238,9 +240,9 @@
                   <tbody>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="soft" aria-hidden="true"></span> Soft
+                        <span class="color-chip" data-chip="soft" aria-hidden="true"></span> 8, soft
                       </th>
-                      <td><code>--color-ink-soft</code></td>
+                      <td><code>--color-8</code></td>
                       <td>68%</td>
                       <td>
                         <span
@@ -264,9 +266,10 @@
                     </tr>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="faint" aria-hidden="true"></span> Faint
+                        <span class="color-chip" data-chip="faint" aria-hidden="true"></span> 7,
+                        faint
                       </th>
-                      <td><code>--color-ink-faint</code></td>
+                      <td><code>--color-7</code></td>
                       <td>58%</td>
                       <td>
                         <span
@@ -290,10 +293,36 @@
                     </tr>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="line-strong" aria-hidden="true"></span>
-                        Strong line
+                        <span class="color-chip" data-chip="edge" aria-hidden="true"></span> 6, edge
                       </th>
-                      <td><code>--color-line-strong</code></td>
+                      <td><code>--color-6</code></td>
+                      <td>40%</td>
+                      <td>
+                        <span
+                          class="color-value"
+                          data-oklch="oklch(68.8% 0.01 53.8deg)"
+                          data-hex="#a09995"
+                          ><code>oklch(68.8% 0.01 53.8deg)</code>
+                          <span class="color-hex">#a09995</span></span
+                        >
+                      </td>
+                      <td>
+                        <span
+                          class="color-value"
+                          data-oklch="oklch(47.4% 0.017 76.8deg)"
+                          data-hex="#615b52"
+                          ><code>oklch(47.4% 0.017 76.8deg)</code>
+                          <span class="color-hex">#615b52</span></span
+                        >
+                      </td>
+                      <td>A strong edge, or a mark that is not text.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <span class="color-chip" data-chip="line-strong" aria-hidden="true"></span>
+                        5, strong line
+                      </th>
+                      <td><code>--color-5</code></td>
                       <td>24%</td>
                       <td>
                         <span
@@ -317,9 +346,9 @@
                     </tr>
                     <tr>
                       <th scope="row">
-                        <span class="color-chip" data-chip="line" aria-hidden="true"></span> Line
+                        <span class="color-chip" data-chip="line" aria-hidden="true"></span> 4, line
                       </th>
-                      <td><code>--color-line</code></td>
+                      <td><code>--color-4</code></td>
                       <td>12%</td>
                       <td>
                         <span
@@ -340,6 +369,32 @@
                         >
                       </td>
                       <td>Rules, and the edges of cards and tables.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">
+                        <span class="color-chip" data-chip="fill" aria-hidden="true"></span> 3, fill
+                      </th>
+                      <td><code>--color-3</code></td>
+                      <td>6%</td>
+                      <td>
+                        <span
+                          class="color-value"
+                          data-oklch="oklch(94% 0.006 64.1deg)"
+                          data-hex="#eeeae7"
+                          ><code>oklch(94% 0.006 64.1deg)</code>
+                          <span class="color-hex">#eeeae7</span></span
+                        >
+                      </td>
+                      <td>
+                        <span
+                          class="color-value"
+                          data-oklch="oklch(22.2% 0.006 81.3deg)"
+                          data-hex="#1d1b18"
+                          ><code>oklch(22.2% 0.006 81.3deg)</code>
+                          <span class="color-hex">#1d1b18</span></span
+                        >
+                      </td>
+                      <td>A quiet, solid fill.</td>
                     </tr>
                     <tr>
                       <th scope="row">

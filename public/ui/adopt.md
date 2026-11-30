@@ -89,7 +89,7 @@ The site's own custom properties and the system's tokens will meet. Look for the
 the four `--font-*` tokens are the usual ones. Then choose a side for each value:
 
 - **The system's tokens lead.** Point the site's properties at them, such as
-  `--site-text: var(--color-ink);`, and delete the site's own values as their parts are retired.
+  `--site-text: var(--color-9);`, and delete the site's own values as their parts are retired.
 - **The site's values stay.** Write them as a variation: one stylesheet, outside the copy, that sets
   the system's tokens to the site's values, linked after the system. `guide.md` says how, under
   "Base and variations". Keep it to tokens.

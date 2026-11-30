@@ -20,14 +20,14 @@
   gap: var(--space-2);
   margin: 0;
   padding: 0;
-  color: var(--color-ink-soft);
+  color: var(--color-8);
   font-size: var(--text-sm);
   list-style: none;
 }
 
 .onm-breadcrumb li + li::before {
   margin-right: var(--space-2);
-  color: var(--color-ink-faint);
+  color: var(--color-7);
   content: "/";
 }
 
@@ -36,10 +36,10 @@
 }
 
 .onm-breadcrumb a:hover {
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .onm-breadcrumb [aria-current="page"] {
-  color: var(--color-ink);
+  color: var(--color-9);
   font-weight: 500;
 }

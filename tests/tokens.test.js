@@ -85,12 +85,12 @@ test("the two colors that are chosen are given exactly, light and dark", () => {
 });
 
 test("the colors that are mixed are given as the browser mixes them", () => {
-  const [inkLight, inkDark] = pair(declared["--color-ink"]);
-  const [cloudLight, cloudDark] = pair(declared["--color-cloud"]);
+  const [inkLight, inkDark] = pair(declared["--color-9"]);
+  const [cloudLight, cloudDark] = pair(declared["--color-1"]);
 
   for (const { type, value, dark, css, property } of tokens) {
     const [, share, into] =
-      css.match(/^color-mix\(in oklab, var\(--color-ink\) (\d+)%, (.+)\)$/) ?? [];
+      css.match(/^color-mix\(in oklab, var\(--color-9\) (\d+)%, (.+)\)$/) ?? [];
     if (type !== "color" || !share) continue;
 
     if (into === "transparent") {
@@ -99,7 +99,7 @@ test("the colors that are mixed are given as the browser mixes them", () => {
       assert.equal(value.hex, hex(inkLight), property);
       assert.equal(dark.hex, hex(inkDark), property);
     } else {
-      assert.equal(into, "var(--color-cloud)", property);
+      assert.equal(into, "var(--color-1)", property);
       assert.equal(value.hex, hex(mix(inkLight, cloudLight, share / 100)), `${property}, light`);
       assert.equal(dark.hex, hex(mix(inkDark, cloudDark, share / 100)), `${property}, dark`);
     }
@@ -174,9 +174,9 @@ test("the accent stands out from the page, and its label reads on it, hovered or
   const [accents, labels, inks, clouds, milks] = [
     "--color-accent",
     "--color-accent-text",
-    "--color-ink",
-    "--color-cloud",
-    "--color-milk",
+    "--color-9",
+    "--color-1",
+    "--color-2",
   ].map((name) => pair(declared[name]));
   for (const [at, theme] of ["light", "dark"].entries()) {
     const accent = accents[at];

@@ -52,7 +52,7 @@ test("choices add up", () => {
 
   assert.deepEqual(fonts, ["geist.css"]);
   assert.equal(tokens["--font-heading"], "var(--font-sans)");
-  assert.equal(tokens["--color-ink"], "light-dark(#1b1a17, #f2efe8)");
+  assert.equal(tokens["--color-9"], "light-dark(#1b1a17, #f2efe8)");
 });
 
 test("a choice that is not on offer counts as Base", () => {

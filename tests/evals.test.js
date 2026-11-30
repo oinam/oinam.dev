@@ -41,7 +41,7 @@ test("an agent that built nothing scores as having built nothing", () => {
 test("a sound page scores clean, and names the elements it used", () => {
   const folder = project({
     "index.html": `${HEAD}<main><onm-wrap narrow><onm-stack gap="4"><h1>Fees</h1><onm-table><table><tbody><tr><th scope="row">Summer</th><td>3.20</td></tr></tbody></table></onm-table></onm-stack></onm-wrap></main>`,
-    "styles.css": ".total { font-weight: 600; color: var(--color-ink); }",
+    "styles.css": ".total { font-weight: 600; color: var(--color-9); }",
   });
 
   assert.deepEqual(score(folder, contract), {

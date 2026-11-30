@@ -10,9 +10,9 @@
  */
 
 :root {
-  --color-ink: light-dark(oklch(14.1% 0.004 285.8deg), oklch(98.5% 0 0deg));
-  --color-cloud: light-dark(oklch(98.5% 0 0deg), oklch(14.1% 0.004 285.8deg));
-  --color-milk: light-dark(oklch(100% 0 0deg), oklch(17.9% 0.006 285.8deg));
+  --color-9: light-dark(oklch(14.1% 0.004 285.8deg), oklch(98.5% 0 0deg));
+  --color-1: light-dark(oklch(98.5% 0 0deg), oklch(14.1% 0.004 285.8deg));
+  --color-2: light-dark(oklch(100% 0 0deg), oklch(17.9% 0.006 285.8deg));
   --color-accent: light-dark(oklch(14.1% 0.004 285.8deg), oklch(98.5% 0 0deg));
   --color-accent-text: light-dark(oklch(98.5% 0 0deg), oklch(14.1% 0.004 285.8deg));
 }

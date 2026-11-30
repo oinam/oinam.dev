@@ -6,8 +6,9 @@
  * are Base, the default design, and every other design comes out of it.
  *
  * Two colors do all the work: ink, which is nearly black, and cloud, which is
- * nearly white. Every other shade is ink mixed into cloud, so the dark theme
- * is the same page with the two swapped. Color is let in for three jobs and
+ * nearly white, named by number as steps 9 and 1 of nine. Every step between
+ * is ink mixed into cloud, so the dark theme is the same page with the two
+ * swapped. Color is let in for three jobs and
  * no others: a status (four tones, on a badge or an alert), a kind (six hues,
  * on a badge), and the one main action (the accent, on a button).
  *
@@ -19,15 +20,33 @@
 :root {
   color-scheme: light dark;
 
-  /* Color */
-  --color-ink: light-dark(#161618, #eceef1);
-  --color-cloud: light-dark(#f5f6f8, #0c0c0c);
-  --color-milk: light-dark(#fcfcfd, #161618);
-  --color-ink-soft: color-mix(in oklab, var(--color-ink) 68%, var(--color-cloud));
-  --color-ink-faint: color-mix(in oklab, var(--color-ink) 58%, var(--color-cloud));
-  --color-line: color-mix(in oklab, var(--color-ink) 12%, var(--color-cloud));
-  --color-line-strong: color-mix(in oklab, var(--color-ink) 24%, var(--color-cloud));
-  --color-wash: color-mix(in oklab, var(--color-ink) 6%, transparent);
+  /*
+   * Color, in nine steps. They flip with the theme: 1 is always the ground and
+   * 9 always the text, so a component never asks which theme it is in.
+   * 1, 2, and 9 are chosen; 3 to 8 are 9 mixed into 1.
+   *
+   *   1  cloud        the page
+   *   2  milk         a raised surface: a card, a field
+   *   3  fill         a quiet, solid fill
+   *   4  line         rules, the edges of cards and tables
+   *   5  strong line  the middle: the edges of fields and outlined buttons
+   *   6  edge         a strong edge, or a mark that is not text
+   *   7  faint        hints, captions, the quietest text
+   *   8  soft         running text
+   *   9  ink          text, icons, the solid button
+   *
+   * The wash is 9 seen through, for hover; it is not a step.
+   */
+  --color-1: light-dark(#f5f6f8, #0c0c0c);
+  --color-2: light-dark(#fcfcfd, #161618);
+  --color-3: color-mix(in oklab, var(--color-9) 6%, var(--color-1));
+  --color-4: color-mix(in oklab, var(--color-9) 12%, var(--color-1));
+  --color-5: color-mix(in oklab, var(--color-9) 24%, var(--color-1));
+  --color-6: color-mix(in oklab, var(--color-9) 40%, var(--color-1));
+  --color-7: color-mix(in oklab, var(--color-9) 58%, var(--color-1));
+  --color-8: color-mix(in oklab, var(--color-9) 68%, var(--color-1));
+  --color-9: light-dark(#161618, #eceef1);
+  --color-wash: color-mix(in oklab, var(--color-9) 6%, transparent);
 
   /*
    * Status: four hues, used only on a badge or an alert whose words name a

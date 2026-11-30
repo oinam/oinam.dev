@@ -13,8 +13,8 @@ onm-spinner {
   flex: none;
   width: 1.25em;
   height: 1.25em;
-  border: 2px solid var(--color-line-strong);
-  border-top-color: var(--color-ink);
+  border: 2px solid var(--color-5);
+  border-top-color: var(--color-9);
   border-radius: var(--radius-full);
   vertical-align: middle;
   animation: spinner 0.7s linear infinite;

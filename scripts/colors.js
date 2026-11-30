@@ -31,35 +31,49 @@ import { contrast, hex, mix, oklch, parse, toOklab, toOklch } from "./color.js";
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
 
-/** The shades tokens.css mixes from ink and cloud, with how much ink is in each. */
+/** The steps tokens.css mixes from ink (9) into cloud (1), with how much ink is in each. */
 export const SHADES = [
   {
-    token: "--color-ink-soft",
-    name: "Soft",
+    token: "--color-8",
+    name: "8, soft",
     chip: "soft",
     share: 0.68,
     use: "Running text in prose, and the lede.",
   },
   {
-    token: "--color-ink-faint",
-    name: "Faint",
+    token: "--color-7",
+    name: "7, faint",
     chip: "faint",
     share: 0.58,
     use: "Hints, captions, and the quietest text.",
   },
   {
-    token: "--color-line-strong",
-    name: "Strong line",
+    token: "--color-6",
+    name: "6, edge",
+    chip: "edge",
+    share: 0.4,
+    use: "A strong edge, or a mark that is not text.",
+  },
+  {
+    token: "--color-5",
+    name: "5, strong line",
     chip: "line-strong",
     share: 0.24,
     use: "The edges of fields and outlined buttons.",
   },
   {
-    token: "--color-line",
-    name: "Line",
+    token: "--color-4",
+    name: "4, line",
     chip: "line",
     share: 0.12,
     use: "Rules, and the edges of cards and tables.",
+  },
+  {
+    token: "--color-3",
+    name: "3, fill",
+    chip: "fill",
+    share: 0.06,
+    use: "A quiet, solid fill.",
   },
   // The wash is ink mixed into nothing, so it shows the cloud through it; on cloud it is this.
   {
@@ -72,12 +86,12 @@ export const SHADES = [
 ];
 
 const THREE = [
-  { key: "ink", token: "--color-ink", name: "Ink", use: "Text, icons, and the solid buttons." },
-  { key: "cloud", token: "--color-cloud", name: "Cloud", use: "The page." },
+  { key: "ink", token: "--color-9", name: "9, ink", use: "Text, icons, and the solid buttons." },
+  { key: "cloud", token: "--color-1", name: "1, cloud", use: "The page." },
   {
     key: "milk",
-    token: "--color-milk",
-    name: "Milk",
+    token: "--color-2",
+    name: "2, milk",
     use: "Cards, fields, and anything raised above the page.",
   },
 ];
@@ -293,13 +307,15 @@ function listPage(all) {
       const strips = color.themes
         .map(({ theme, values, shades }) => {
           const chips = [
-            ["cloud", "Cloud", values.cloud],
-            ["milk", "Milk", values.milk],
-            ["line", "Line", shades.line],
-            ["line-strong", "Strong line", shades["line-strong"]],
-            ["faint", "Faint", shades.faint],
-            ["soft", "Soft", shades.soft],
-            ["ink", "Ink", values.ink],
+            ["cloud", "1, cloud", values.cloud],
+            ["milk", "2, milk", values.milk],
+            ["fill", "3, fill", shades.fill],
+            ["line", "4, line", shades.line],
+            ["line-strong", "5, strong line", shades["line-strong"]],
+            ["edge", "6, edge", shades.edge],
+            ["faint", "7, faint", shades.faint],
+            ["soft", "8, soft", shades.soft],
+            ["ink", "9, ink", values.ink],
           ]
             .map(
               ([key, name, value]) =>
@@ -434,8 +450,8 @@ function colorPage(color) {
             <onm-stack gap="4">
               <h2 id="three">The three colors</h2>
               <p>
-                Ink is the text, and cloud is the page. Milk is a step off cloud, for a surface above
-                it. Each is written in OKLCH, with the same color in hex under it. Press a value to copy
+                Ink, step 9, is the text, and cloud, step 1, is the page. Milk, step 2, is a step off
+                cloud, for a surface above it. Steps 3 to 8 are mixed from these. Each is written in OKLCH, with the same color in hex under it. Press a value to copy
                 it in OKLCH, or hold Shift as you press to copy the hex.
               </p>
               <onm-table>
@@ -594,7 +610,8 @@ function scoped(all) {
   // strip that sets other ones would still inherit the page's shades. So each strip mixes its own.
   const mixes = read("public/ui/tokens.css")
     .split("\n")
-    .filter((line) => /^\s+--color-(ink-soft|ink-faint|line|line-strong|wash):/.test(line))
+    .filter((line) => /^\s+--color-([3-8]|wash):/.test(line))
+    .map((line) => line.replace(/\s*\/\*.*\*\/$/, ""))
     .join("\n");
   const blocks = all
     .map((color) => `.color-strip[data-colors="${color.id}"] {\n${tokens(color, "  ")}\n}`)

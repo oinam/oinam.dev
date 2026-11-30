@@ -16,7 +16,7 @@ onm-skeleton {
   display: block;
   height: 1em;
   border-radius: var(--radius-sm);
-  background: var(--color-line);
+  background: var(--color-4);
   animation: skeleton 1.2s ease-in-out infinite alternate;
 }
 

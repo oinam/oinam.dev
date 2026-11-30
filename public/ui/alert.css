@@ -29,24 +29,24 @@ onm-alert {
   display: grid;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-5);
   border-radius: var(--radius-md);
-  background: var(--color-milk);
+  background: var(--color-2);
   font-size: var(--text-sm);
 }
 
 onm-alert > p {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 onm-alert[variant="warning"] {
-  border: 2px solid var(--color-ink);
+  border: 2px solid var(--color-9);
 }
 
 onm-alert[variant="danger"] {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-cloud);
+  border-color: var(--color-9);
+  background: var(--color-9);
+  color: var(--color-1);
 }
 
 onm-alert[variant="danger"] > p {

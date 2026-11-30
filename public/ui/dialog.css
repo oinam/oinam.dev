@@ -30,11 +30,11 @@
 .onm-dialog {
   width: min(28rem, 100vw - 2rem);
   padding: var(--space-6);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-4);
   border-radius: calc(var(--radius-lg) + 4px);
-  background: var(--color-milk);
+  background: var(--color-2);
   box-shadow: var(--shadow-lg);
-  color: var(--color-ink);
+  color: var(--color-9);
 }
 
 .onm-dialog[open] {
@@ -44,7 +44,7 @@
 }
 
 .onm-dialog::backdrop {
-  background: color-mix(in oklab, var(--color-cloud) 60%, transparent);
+  background: color-mix(in oklab, var(--color-1) 60%, transparent);
   backdrop-filter: blur(6px);
 }
 
@@ -53,7 +53,7 @@
 }
 
 .onm-dialog > p {
-  color: var(--color-ink-soft);
+  color: var(--color-8);
 }
 
 .onm-dialog > footer {
