@@ -60,9 +60,9 @@
     },
     {
       "id": "7",
-      "name": "gray",
-      "title": "Gray",
-      "description": "A pure grey, with no tint at all.",
+      "name": "graphite",
+      "title": "Graphite",
+      "description": "The grey of a pencil's lead: soft, dark, and with no tint at all.",
       "from": {
         "name": "Radix Colors",
         "url": "https://www.radix-ui.com/colors",

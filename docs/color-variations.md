@@ -37,7 +37,8 @@ with a page for each.
   on which side, and its page says so. The greys passed as they are. The data was read from
   `@radix-ui/colors@3.0.0` and `tailwindcss@4.1.11`.
 - **Forty-two colors, 1 to 42.** Tailwind's Neutral was the one let go: it is a grey with no tint,
-  the same as Carbon and Radix's Gray already on the list.
+  the same as Carbon and Graphite (Radix's Gray) already on the list. Radix's Gray took the
+  name Graphite on 2026-11-30; its number, 7, and its values did not change.
 - **A press copies.** On the color pages, a chip or a value copies its color in OKLCH, and with
   Shift held its hex, as on Tailwind's colors page. `public/assets/colors.js` makes each marked
   chip and value a button, so a page without the script has no button that does nothing.
