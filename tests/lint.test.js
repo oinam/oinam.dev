@@ -485,3 +485,71 @@ test("an accent button is the solid one, so it counts as the one main action", (
     ["two-solid-buttons"],
   );
 });
+
+/* Accessibility and craft, from 0.13.0 */
+
+const PAGE = (head = "", body = "<main><h1>Tide table</h1></main>", lang = ' lang="en"') =>
+  `<!doctype html>\n<html${lang}>\n<head>\n<title>Tide table</title>\n${head}\n</head>\n<body>${body}</body>\n</html>`;
+
+test("a button or link that says nothing read alone is caught; one that says what it does is not", () => {
+  assert.deepEqual(html('<a href="/fees/">Learn more</a>'), ["vague-label"]);
+  assert.deepEqual(html('<a href="/fees/">Click here.</a>'), ["vague-label"]);
+  assert.deepEqual(html('<button class="onm-button" type="button">Get started</button>'), [
+    "vague-label",
+  ]);
+  assert.deepEqual(html('<a href="/fees/" aria-label="More">Read the fees</a>'), ["vague-label"]);
+  assert.deepEqual(html('<a href="/fees/">Read the fees</a>'), []);
+  assert.deepEqual(html('<a href="/fees/" aria-label="Read the fees">More</a>'), []);
+  assert.deepEqual(html("<p>Learn more about the tides.</p>"), []);
+});
+
+test("a tabindex above 0 is caught; 0 and -1 are fine", () => {
+  assert.deepEqual(html('<div tabindex="2">Map</div>'), ["positive-tabindex"]);
+  assert.deepEqual(html('<div tabindex="0">Map</div><div tabindex="-1">Key</div>'), []);
+});
+
+test("a viewport that stops zooming is caught", () => {
+  const meta = (content) => html(`<meta name="viewport" content="${content}">`);
+  assert.deepEqual(meta("width=device-width, user-scalable=no"), ["zoom-blocked"]);
+  assert.deepEqual(meta("width=device-width, maximum-scale=1"), ["zoom-blocked"]);
+  assert.deepEqual(meta("width=device-width, initial-scale=1"), []);
+});
+
+test("a whole page must say its language and have a title; a piece of one need not", () => {
+  assert.deepEqual(html(PAGE()), []);
+  assert.deepEqual(html(PAGE("", undefined, "")), ["missing-lang"]);
+  assert.deepEqual(html(PAGE().replace("<title>Tide table</title>", "<title> </title>")), [
+    "missing-title",
+  ]);
+  assert.deepEqual(html("<main><h1>Tide table</h1></main>"), []);
+});
+
+test("AAA is declared and linked together, or neither; AA is the default", () => {
+  const meta = (level) => `<meta name="onm-accessibility" content="${level}">`;
+  const sheet = '<link rel="stylesheet" href="/ui/levels/aaa.css">';
+  assert.deepEqual(html(PAGE(meta("AA"))), []);
+  assert.deepEqual(html(PAGE(`${meta("AAA")}\n${sheet}`)), []);
+  assert.deepEqual(html(PAGE(meta("AAA"))), ["accessibility-level"]);
+  assert.deepEqual(html(PAGE(sheet)), ["accessibility-level"]);
+  assert.deepEqual(html(PAGE(meta("A"))), ["accessibility-level"]);
+});
+
+test("text in a step below 7 is caught; fills and edges there are fine", () => {
+  assert.deepEqual(css(".a { color: var(--color-6); }"), ["faint-text"]);
+  assert.deepEqual(css(".a { color: var(--color-4); }"), ["faint-text"]);
+  assert.deepEqual(css(".a { color: var(--color-7); }"), []);
+  assert.deepEqual(css(".a { border-color: var(--color-6); background: var(--color-3); }"), []);
+});
+
+test("a focus outline taken away is caught; one replaced or kept is not", () => {
+  assert.deepEqual(css(".a:focus { outline: none; }"), ["focus-hidden"]);
+  assert.deepEqual(css(".a:focus-visible {\n  color: var(--color-9);\n  outline: 0;\n}"), [
+    "focus-hidden",
+  ]);
+  assert.equal(
+    lintCss(".a:focus-visible {\n  color: var(--color-9);\n  outline: 0;\n}")[0].line,
+    3,
+  );
+  assert.deepEqual(css(".a:focus-visible { outline: 2px solid var(--color-9); }"), []);
+  assert.deepEqual(css(".a { outline: 0; }"), []);
+});

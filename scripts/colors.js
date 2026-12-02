@@ -51,15 +51,15 @@ export const SHADES = [
     token: "--color-6",
     name: "6, edge",
     chip: "edge",
-    share: 0.4,
-    use: "A strong edge, or a mark that is not text.",
+    share: 0.46,
+    use: "The edges of fields and controls, at 3 to 1 or better.",
   },
   {
     token: "--color-5",
     name: "5, strong line",
     chip: "line-strong",
     share: 0.24,
-    use: "The edges of fields and outlined buttons.",
+    use: "The edges of outlined buttons, badges, and alerts.",
   },
   {
     token: "--color-4",

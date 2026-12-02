@@ -14,6 +14,63 @@ The numbers mean what they say:
 - The first number changes when a page that worked may stop working: a class, an element, an
   attribute, or a token was renamed or removed. Before 1.0.0, the middle number does this job too.
 
+## 0.13.0
+
+2026-12-02
+
+A written standard, and a level for every page. Three new documents set the bar a page must clear
+and say who does what to clear it, and the linter learned the rules a program can check. Why is in
+`why.md`, under "A standard, written down" and "Accessibility levels, chosen and declared".
+
+- `craft.md`, the design standard: rules, with must and never, for purpose, hierarchy, space,
+  alignment, color, states, forms, words, responsiveness, motion, and patterns, and twelve
+  questions to answer before handing a page back. The guide's "Make the first draft look made" is
+  now its short form.
+- `accessibility.md`: every page is built to WCAG 2.2 AA at the least, which is Base, or to AAA.
+  How to choose, and, at each level, what the system does, what the linter catches, and what is
+  left to the page.
+- `levels/aaa.css`, new: linked last, it raises steps 7 and 8 to 7 to 1 or better and every
+  control to at least 44 pixels. A page that links it declares
+  `<meta name="onm-accessibility" content="AAA">`.
+- `compliance.md`: the gates a page passes before it ships, a recipe for running them in CI, and
+  the system's part in accessibility, security, privacy, supply chain, licenses, and browsers.
+- The edges of fields, switches, and sliders were 1.8 to 1 against the page, under the 3 to 1 that
+  WCAG asks. They now use `--color-6`, which moved from 40% to 46% of 9 in 1 and stands at 3.3 to 1
+  or better in Base and in every color on `/colors/`. Outlined buttons, badges, and alerts keep
+  `--color-5`.
+- Eight new rules in the linter: `vague-label`, `faint-text`, `focus-hidden`, `missing-lang`,
+  `missing-title`, `zoom-blocked`, `positive-tabindex`, and `accessibility-level`.
+- The MCP server serves the three documents as the tools `craft`, `accessibility`, and
+  `compliance`. The skill asks for all three to be read, and for a level to be chosen.
+
+### What to do
+
+Nothing is renamed. A page looks the same apart from the darker edges of its fields, and may now
+have lint findings it did not have before.
+
+1. Run the installer again to take the new `ui/` files, among them `craft.md`, `accessibility.md`,
+   `compliance.md`, and `levels/aaa.css`. A project that linked a release changes `0.12.0` to
+   `0.13.0` in its links.
+2. If the project's own styles set the edge of a field or a control with `--color-5`, change it to
+   `--color-6`.
+3. Run `node ui/tools/lint.js` on the project, and mend each new finding:
+   - `vague-label`: rewrite the button or link to say what it does: "Read the fees", not
+     "Learn more".
+   - `faint-text`: a `color` set to `--color-3` to `--color-6` becomes `--color-7` or darker.
+   - `focus-hidden`: delete the `outline: none` or `outline: 0` from the `:focus` rule, or draw a
+     ring of the project's own in its place.
+   - `missing-lang`: add `lang`, such as `<html lang="en">`.
+   - `missing-title`: add a `<title>` to the page's head.
+   - `zoom-blocked`: set the viewport to `width=device-width, initial-scale=1`, and nothing more.
+   - `positive-tabindex`: change the tabindex to `0`, and put the element where it belongs in the
+     page's order.
+   - `accessibility-level`: declare AAA and link `levels/aaa.css` together, or neither.
+4. Choose a level for the project's pages, as `accessibility.md` says. For AAA, link
+   `ui/levels/aaa.css` last, after `ui.css` and any variation, add the meta tag, and work through
+   that page's table of what is left to do by hand.
+5. Add the new documents to the project's `AGENTS.md` note, if it lists the files to read:
+   `ui/craft.md` and `ui/accessibility.md`, before designing any page.
+
 ## 0.12.0
 
 2026-11-30

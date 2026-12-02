@@ -1,7 +1,8 @@
 # Adopting Oinam UI into an existing site
 
 Read this only when the system is coming into a site that already has its own styles, build, and
-pages. For a new page or a new project, `guide.md` is all there is to read.
+pages. For a new page or a new project, `guide.md` is where to start; it sends you on to
+`craft.md` and `accessibility.md`.
 
 The way in is gradual. The site keeps working at every step, and each part of it moves over on its
 own, when it is ready.
@@ -36,7 +37,8 @@ patterns. Keep them out of the published site in one of two ways:
   https://oinam.dev/ui/guide.md, which is the newest version, not necessarily the copy's, and run the
   linter from a full copy kept elsewhere, or not at all. The note for the project's `AGENTS.md`
   then reads: "This project is designed with Oinam UI, a runtime copy of which is in `assets/ui/`.
-  Before designing or changing any page, read https://oinam.dev/ui/guide.md and follow it, and
+  Before designing or changing any page, read https://oinam.dev/ui/guide.md,
+  https://oinam.dev/ui/craft.md, and https://oinam.dev/ui/accessibility.md and follow them, and
   check the version in `assets/ui/registry.json` against its changelog. Do not edit the files in
   `assets/ui/`."
 

@@ -73,6 +73,17 @@ export const RULES = {
   "duplicate-id": "An id used twice.",
   "broken-reference": "An attribute that points at an id the page does not have.",
   emoji: "An emoji. Plain text.",
+  "vague-label":
+    'A button or link that says "Learn more", "Click here", or "Get started". Say what it does.',
+  "faint-text": "Text in a step below 7. Steps 3 to 6 are for fills and edges; text is 7, 8, or 9.",
+  "focus-hidden":
+    "A focus outline taken away. Everyone who uses a keyboard must see where they are.",
+  "missing-lang": "A page with no lang on <html>. A screen reader needs it to speak the words.",
+  "missing-title": "A page with no <title>. It names the page in a tab, a history, and a reader.",
+  "zoom-blocked": "A viewport that stops the reader from zooming. Leave the size to them.",
+  "positive-tabindex": "A tabindex above 0. It breaks the order the page reads in; use 0 or -1.",
+  "accessibility-level":
+    "A level that is not AA or AAA, or AAA declared without levels/aaa.css, or the other way round.",
   "linked-not-copied": "The system loaded from oinam.dev. Take a copy with install.sh.",
   "unclosed-allow": "A lint-allow-start with no lint-allow-end, or an end with no start.",
 };
@@ -206,6 +217,25 @@ function matches(node, test) {
   }
   return node.tag === test;
 }
+
+/* Labels that say nothing read alone: what a screen reader's list of links would show. */
+const VAGUE = new Set([
+  "click here",
+  "click",
+  "here",
+  "learn more",
+  "read more",
+  "more",
+  "see more",
+  "find out more",
+  "get started",
+  "start here",
+  "this",
+  "link",
+]);
+
+/* The levels of WCAG a page may declare. A is below the floor of the system, so it is not one. */
+const LEVELS = ["AA", "AAA"];
 
 const EMOJI = /\p{Extended_Pictographic}/u;
 /* Signs that are type, not pictures, though Unicode files them with the pictures. */
@@ -411,6 +441,38 @@ export function lintHtml(html, contract) {
     if (tag === "img" && !("alt" in attrs))
       report("missing-alt", node, `<img> has no alt attribute.`);
 
+    /* A label must say what it does, read alone, as a screen reader's list of links reads it. */
+    if (tag === "button" || (tag === "a" && "href" in attrs)) {
+      const label = (attrs["aria-label"] ?? allText(node))
+        .replace(/[^\p{L}\p{N}\s]/gu, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+      if (VAGUE.has(label))
+        report(
+          "vague-label",
+          node,
+          `${show} says "${label}". Say what it does or where it goes: "Book a berth", "Read the fees".`,
+        );
+    }
+    if (Number(attrs.tabindex) > 0)
+      report(
+        "positive-tabindex",
+        node,
+        `${show} tabindex="${attrs.tabindex}". Use 0 to make it reachable, or -1 for script only, and let the page's order decide.`,
+      );
+    if (
+      tag === "meta" &&
+      attrs.name === "viewport" &&
+      (/user-scalable\s*=\s*(no|0)\b/i.test(attrs.content ?? "") ||
+        Number((attrs.content ?? "").match(/maximum-scale\s*=\s*([\d.]+)/i)?.[1] ?? 5) < 2)
+    )
+      report(
+        "zoom-blocked",
+        node,
+        `<meta name="viewport"> stops zooming. Use content="width=device-width, initial-scale=1" and nothing more.`,
+      );
+
     /* One main action in a group. The accent is the solid button in color, so it counts. */
     const solidButton = (one) =>
       classes(one).includes("onm-button") &&
@@ -505,6 +567,47 @@ export function lintHtml(html, contract) {
     return now;
   }, 0);
 
+  /* A whole page, as opposed to a piece of one: what it must say about itself. */
+  const page = nodes.find((node) => node.tag === "html");
+  if (page) {
+    if (!page.attrs.lang?.trim())
+      report("missing-lang", page, `<html> has no lang. Say the page's language: lang="en".`);
+    if (!nodes.some((node) => node.tag === "title" && allText(node).trim()))
+      report(
+        "missing-title",
+        page,
+        "The page has no <title>. Name it, most particular part first.",
+      );
+  }
+  const declared = nodes.find(
+    (node) => node.tag === "meta" && node.attrs.name === "onm-accessibility",
+  );
+  const level = declared?.attrs.content?.trim() ?? "AA";
+  const aaa = nodes.some(
+    (node) =>
+      node.tag === "link" &&
+      node.attrs.rel === "stylesheet" &&
+      /(^|\/)levels\/aaa\.css$/.test(node.attrs.href ?? ""),
+  );
+  if (!LEVELS.includes(level))
+    report(
+      "accessibility-level",
+      declared,
+      `content="${level}" is not a level the system has. Use AA, the default, or AAA.`,
+    );
+  else if (level === "AAA" && !aaa)
+    report(
+      "accessibility-level",
+      declared,
+      "The page declares AAA but does not link levels/aaa.css. Link it last, after ui.css and any variation.",
+    );
+  else if (level !== "AAA" && aaa)
+    report(
+      "accessibility-level",
+      nodes.find((node) => /levels\/aaa\.css$/.test(node.attrs.href ?? "")),
+      'The page links levels/aaa.css but does not declare AAA. Add <meta name="onm-accessibility" content="AAA">.',
+    );
+
   return allowed(findings, comments).sort((a, b) => a.line - b.line);
 }
 
@@ -553,6 +656,26 @@ export function lintCss(css) {
       );
     }
     if (property === "text-transform" && /uppercase/.test(value)) report("capitals", `${shown}`);
+    if (property === "color" && /var\(--color-[3-6]\)/.test(value))
+      report("faint-text", `${shown}. Text is step 7, 8, or 9, so it reads at 4.5 to 1 or better.`);
+  }
+
+  /* An outline taken from a focused thing, in the rule that styles its focus. */
+  for (const match of rules.matchAll(/([^{}]*:focus[^{}]*)\{([^}]*)\}/g)) {
+    const [, , body] = match;
+    const outline = body.match(/(?:^|;)\s*outline(?:-style)?\s*:\s*(none|0)\s*(?:;|$)/);
+    if (!outline) continue;
+    const at =
+      match.index +
+      match[0].indexOf("{") +
+      1 +
+      body.indexOf(outline[0]) +
+      outline[0].indexOf("outline");
+    findings.push({
+      rule: "focus-hidden",
+      line: rules.slice(0, at).split("\n").length,
+      message: `outline: ${outline[1]} on focus. Keep the system's ring, or draw one of your own that stands at 3 to 1.`,
+    });
   }
   return allowed(findings, comments).sort((a, b) => a.line - b.line);
 }

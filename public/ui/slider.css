@@ -23,13 +23,13 @@
 .onm-slider::-webkit-slider-runnable-track {
   height: 0.25rem;
   border-radius: var(--radius-full);
-  background: var(--color-5);
+  background: var(--color-6);
 }
 
 .onm-slider::-moz-range-track {
   height: 0.25rem;
   border-radius: var(--radius-full);
-  background: var(--color-5);
+  background: var(--color-6);
 }
 
 .onm-slider::-moz-range-progress {

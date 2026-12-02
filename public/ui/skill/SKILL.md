@@ -13,8 +13,11 @@ Follow these steps in order. Do not skip the first three because the request loo
 
 ## Before you write
 
-1. **Read `ui/guide.md`.** All of it, once per session. It has the rules, and a section on making
-   a first draft that does not look generated.
+1. **Read `ui/guide.md`, `ui/craft.md`, and `ui/accessibility.md`.** All of each, once per
+   session. The guide has the rules; the standard, `craft.md`, is the bar a page must clear; and
+   `accessibility.md` is where you choose the level the page is built to, AA or AAA. Choose it
+   now, before you design: at AAA the page links `ui/levels/aaa.css` last and declares
+   `<meta name="onm-accessibility" content="AAA">`.
 2. **Read the pattern nearest the page you were asked for.** They are whole pages in
    `ui/patterns/`: `form.html`, `table.html`, `settings.html`, `list.html`, `article.html`, and
    `dashboard.html`. Each opens with a comment that says why it is laid out as it is. Take the
@@ -39,8 +42,8 @@ Follow these steps in order. Do not skip the first three because the request loo
 5. **Look at it.** `node ui/tools/see.js --root <the site's folder> <the page>`, or give it the
    address of the running site. It saves pictures at three widths, in light and in dark, and
    reports anything that runs off the side or throws. Open the pictures and read them the way the
-   owner will. Ask the questions under "Before you hand it back, look at it" in the guide.
-6. **Say what you were unsure of.** Which copy you wrote yourself, what you could not check, and
-   any rule you set aside and why.
+   owner will. Answer the twelve questions at the end of `ui/craft.md`.
+6. **Say what you were unsure of.** The level you built to and why, which copy you wrote yourself,
+   what you could not check, and any rule you set aside and why.
 
 To bend a rule on purpose, read `ui/why.md` first. It says what each rule protects.

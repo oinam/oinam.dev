@@ -1,0 +1,35 @@
+/*
+ * Level AAA
+ * From Oinam UI at https://oinam.dev/ui/, under the MIT license.
+ *
+ * Base meets WCAG 2.2 at level AA. This sheet takes it to AAA where the tokens
+ * can: text at 7 to 1, and every control a target of 44 pixels. Link it last,
+ * after ui.css and after any variation, and say so in the page's head:
+ *
+ *   <meta name="onm-accessibility" content="AAA" />
+ *   <link rel="stylesheet" href="/ui/ui.css" />
+ *   <link rel="stylesheet" href="/ui/levels/aaa.css" />
+ *
+ * The linter then holds the page to it. The rest of AAA is in how a page is
+ * written, not in its tokens; accessibility.md lists it.
+ */
+
+:root {
+  /*
+   * 7 and 8 are the two text steps below ink. At AA they stand at 4.5 and 7
+   * to 1. Here both reach 7 to 1 or better on 1 and on 2, in light and in
+   * dark, in Base and in every color on /colors/; a test checks all of them.
+   * 8 stays darker than 7, so the two still read as two.
+   */
+  --color-7: color-mix(in oklab, var(--color-9) 76%, var(--color-1));
+  --color-8: color-mix(in oklab, var(--color-9) 86%, var(--color-1));
+
+  /*
+   * 2.5.5: a target at least 44 by 44 CSS pixels. The small size becomes 44,
+   * and a field stays a half rem taller than it, as in Base, so a small
+   * button still fits inside a field's frame, as in an input group.
+   */
+  --control-sm: 2.75rem;
+  --control: 3.25rem;
+  --control-lg: 3.5rem;
+}

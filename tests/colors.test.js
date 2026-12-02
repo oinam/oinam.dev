@@ -152,3 +152,32 @@ test("every take-away stylesheet carries its accent", () => {
     assert.ok(css.includes("--color-accent-text: light-dark("), color.id);
   }
 });
+
+/* Every color keeps the contrast Base keeps, at AA and at AAA. */
+const share = (file, n) =>
+  Number(
+    read(file).match(
+      new RegExp(`--color-${n}: color-mix\\(in oklab, var\\(--color-9\\) (\\d+)%`),
+    )[1],
+  ) / 100;
+
+for (const color of all) {
+  test(`${color.id} ${color.name}: its text steps read, and a field's edge stands out`, () => {
+    for (const [at, { theme }] of color.themes.entries()) {
+      const [ink, cloud, milk] = [color.ink[at], color.cloud[at], color.milk[at]].map(parse);
+      for (const [file, n, least] of [
+        ["public/ui/tokens.css", 6, 3],
+        ["public/ui/tokens.css", 7, 4.5],
+        ["public/ui/tokens.css", 8, 4.5],
+        ["public/ui/levels/aaa.css", 7, 7],
+        ["public/ui/levels/aaa.css", 8, 7],
+      ]) {
+        const shade = mix(ink, cloud, share(file, n));
+        for (const ground of [cloud, milk]) {
+          const ratio = contrast(shade, ground);
+          assert.ok(ratio >= least, `${theme}: ${file} step ${n} is ${ratio.toFixed(2)} to 1`);
+        }
+      }
+    }
+  });
+}

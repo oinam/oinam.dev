@@ -23,26 +23,6 @@ weight alone, and a chart cannot tell five series apart.
 make clear enough to someone in a hurry. Then add one color, as a token, with a second cue beside
 it. Do not add it for decoration.
 
-## Nine numbered steps
-
-**Decision.** The two colors and the shades between them are named by number, `--color-1` to
-`--color-9`: 1 is cloud, the page; 2 is milk, a surface above it; 5 is the middle; 9 is ink. The
-numbers flip with the theme, so 1 is always the ground and 9 always the text. Until 0.12.0 they had
-names (`--color-ink`, `--color-line-strong`, and so on), and there were seven.
-
-**Why.** A number says where a shade sits and which way the next one goes, the way Tailwind's
-scales do; a name like "line-strong" has to be learned. A step can be added between two others
-without a new word. The token names no color either, so a design on `/colors/` changes its name
-without breaking a page, and one stylesheet of nine values gives a page a new color.
-
-**What it costs.** A number says less about the job than a name did: `--color-5` does not say
-"the edge of a field". The guide's table and the comments in `tokens.css` carry the old names
-beside the numbers for that reason. Unlike Tailwind, step 1 is not always the lightest; in the dark
-it is the darkest.
-
-**Revisit when** a design needs more than nine steps to tell its surfaces apart. Then add a step at
-an end, and do not renumber the ones in use.
-
 **Revisited** in 0.7.0, for statuses. A report that stamps each row Verified, Unverified, or
 Failed was hard to read at a glance with a solid badge and two outlined ones, which is the case
 above. So a badge may take one of four tones, success, warning, danger, and info. The second cue is
@@ -64,6 +44,72 @@ solid button in color, so it is still the only solid button in its group, and th
 so. The hues are numbered, not named, so that a page gives a kind a number and not a meaning:
 violet does not mean design. Everything else stays in two colors: no hue on text, borders,
 headings, or for emphasis, and none for decoration.
+
+## Nine numbered steps
+
+**Decision.** The two colors and the shades between them are named by number, `--color-1` to
+`--color-9`: 1 is cloud, the page; 2 is milk, a surface above it; 5 is the middle; 9 is ink. The
+numbers flip with the theme, so 1 is always the ground and 9 always the text. Until 0.12.0 they had
+names (`--color-ink`, `--color-line-strong`, and so on), and there were seven.
+
+**Why.** A number says where a shade sits and which way the next one goes, the way Tailwind's
+scales do; a name like "line-strong" has to be learned. A step can be added between two others
+without a new word. The token names no color either, so a design on `/colors/` changes its name
+without breaking a page, and one stylesheet of nine values gives a page a new color.
+
+**What it costs.** A number says less about the job than a name did: `--color-6` does not say
+"the edge of a field". The guide's table and the comments in `tokens.css` carry the old names
+beside the numbers for that reason. Unlike Tailwind, step 1 is not always the lightest; in the dark
+it is the darkest.
+
+**Revisit when** a design needs more than nine steps to tell its surfaces apart. Then add a step at
+an end, and do not renumber the ones in use.
+
+**Revisited** in 0.13.0, for the edges of fields. Step 5, which outlined fields, stood at 1.8 to 1
+against the page, under the 3 to 1 that WCAG asks of the edge that tells a reader where a control
+is. So step 6 moved from 40% to 46%, where it stands at 3.3 to 1 or better on the page and on a
+card, in light and dark, in Base and in every color on `/colors/`. The edges of fields, switches,
+and sliders took it; outlined buttons, badges, and alerts kept step 5, since their words already
+say where they are. A test holds every step to its floor.
+
+## A standard, written down
+
+**Decision.** What a good page is, is written down as rules, in `craft.md`, with must and never,
+and each rule says how it is held: by the linter, by the pictures, or by review. It ends with
+twelve questions that a page must answer yes to before it is handed back.
+
+**Why.** "Make it look made" is a wish, and an agent cannot meet a wish twice the same way. A rule
+it can check itself against can be met every time, and a reviewer can point at the one a page
+breaks. Rules a program can check are in the linter, because a rule that is only written down is
+broken by the first agent in a hurry.
+
+**What it costs.** Some judgment does not fit in a rule, and rules invite a page that obeys them
+all and is still dull. The standard asks for purpose and hierarchy first for that reason, and the
+twelve questions ask a person to look.
+
+**Revisit when** a rule is bent for the same reason on many pages. Then the rule is wrong; mend it.
+
+## Accessibility levels, chosen and declared
+
+**Decision.** Every page is built to WCAG 2.2 AA at the least, which is Base. A page may be built
+to AAA, by linking `levels/aaa.css` after everything else and declaring
+`<meta name="onm-accessibility" content="AAA">`. The agent chooses, by the test in
+`accessibility.md`, and says which and why. The linter fails a page whose declaration and
+stylesheet disagree.
+
+**Why.** Who reads a page decides what it must do: a permit form for older residents needs more
+than a changelog does. A level that is chosen and written in the page can be checked, and a level
+that is only intended cannot. AAA is a stylesheet of tokens, like a variation, so it costs a page
+one line and touches no component. Level A is not offered, because it is below what anyone who
+relies on it needs.
+
+**What it costs.** Only part of AAA lives in tokens: contrast and the size of targets. The rest,
+plain language, no time limits, help beside every field, is in how the page is written, and no
+stylesheet can do it. The declaration says the page is built to AAA; it does not prove it.
+`accessibility.md` lists what is left to do by hand, criterion by criterion.
+
+**Revisit when** WCAG 3 is a recommendation, or when a page needs a level between the two, such as
+AA with larger targets. Then add a sheet for that case, and declare it the same way.
 
 ## Tokens are the only way to change the look
 

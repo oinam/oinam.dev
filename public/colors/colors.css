@@ -7,7 +7,7 @@
   --color-3: color-mix(in oklab, var(--color-9) 6%, var(--color-1));
   --color-4: color-mix(in oklab, var(--color-9) 12%, var(--color-1));
   --color-5: color-mix(in oklab, var(--color-9) 24%, var(--color-1));
-  --color-6: color-mix(in oklab, var(--color-9) 40%, var(--color-1));
+  --color-6: color-mix(in oklab, var(--color-9) 46%, var(--color-1));
   --color-7: color-mix(in oklab, var(--color-9) 58%, var(--color-1));
   --color-8: color-mix(in oklab, var(--color-9) 68%, var(--color-1));
   --color-wash: color-mix(in oklab, var(--color-9) 6%, transparent);

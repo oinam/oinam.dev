@@ -285,6 +285,21 @@
     "text": "Bringing the system into a site that already has its own styles, build, and pages, one part at a time."
   },
   {
+    "title": "The design standard",
+    "url": "/ui/craft.md",
+    "text": "The rules a page must meet before anyone sees it: hierarchy, space, alignment, color, states, forms, words, and motion."
+  },
+  {
+    "title": "Accessibility levels",
+    "url": "/ui/accessibility.md",
+    "text": "WCAG 2.2 AA, the floor and Base, or AAA with one more stylesheet: how to choose, and who does what."
+  },
+  {
+    "title": "Compliance",
+    "url": "/ui/compliance.md",
+    "text": "The gates a page passes before it ships, a CI recipe, and the system's part in security, privacy, and licenses."
+  },
+  {
     "title": "Why",
     "url": "/ui/why.md",
     "text": "What each rule of the system protects, what it costs, and when it may be bent."

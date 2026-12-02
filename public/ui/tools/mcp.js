@@ -121,6 +121,24 @@ export const TOOLS = {
     inputSchema: { type: "object", properties: {} },
     run: () => text(read("why.md")),
   },
+  craft: {
+    description:
+      "The design standard: the strict rules for hierarchy, space, alignment, color, states, forms, words, and motion that a page must meet before anyone sees it, and the questions to answer before handing it back. Read it before composing a page.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => text(read("craft.md")),
+  },
+  accessibility: {
+    description:
+      "The accessibility levels, AA and AAA of WCAG 2.2: how to choose one for a page, how to apply it, and what the system, the linter, and you each do at each level. Read it before designing, and choose a level.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => text(read("accessibility.md")),
+  },
+  compliance: {
+    description:
+      "What a page must pass to ship in an organization that audits its work: the gates and how to run them in CI, and what to tell whoever answers for accessibility, security, privacy, licenses, and browsers.",
+    inputSchema: { type: "object", properties: {} },
+    run: () => text(read("compliance.md")),
+  },
   lint: {
     description:
       "Check markup or a stylesheet you have written against the rules a program can check: unknown elements, attributes, and values, controls with no name, raw colors, and the habits the guide warns of. Run it before handing work back, and mend what it reports. A clean result does not mean the page looks right.",

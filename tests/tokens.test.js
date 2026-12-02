@@ -198,3 +198,47 @@ test("the accent stands out from the page, and its label reads on it, hovered or
     }
   }
 });
+
+/** A step as the browser mixes it, light and dark, from its share in a stylesheet. */
+const step = (css, n) => {
+  const share = Number(
+    css.match(new RegExp(`--color-${n}: color-mix\\(in oklab, var\\(--color-9\\) (\\d+)%`))[1],
+  );
+  const [inks, clouds] = [pair(declared["--color-9"]), pair(declared["--color-1"])];
+  return [0, 1].map((at) => mix(inks[at], clouds[at], share / 100));
+};
+
+test("text reads at 4.5 to 1, and a field's edge stands at 3 to 1, on the page and on a card", () => {
+  const grounds = ["--color-1", "--color-2"].map((name) => pair(declared[name]));
+  for (const [n, least] of [
+    [6, 3],
+    [7, 4.5],
+    [8, 4.5],
+  ]) {
+    const colors = step(css, n);
+    for (const [at, theme] of ["light", "dark"].entries())
+      for (const ground of grounds) {
+        const ratio = contrast(colors[at], ground[at]);
+        assert.ok(ratio >= least, `step ${n}, ${theme}: ${ratio.toFixed(2)} to 1`);
+      }
+  }
+});
+
+test("at level AAA, the text steps read at 7 to 1, and every control is 44 pixels", () => {
+  const aaa = readFileSync(new URL("levels/aaa.css", UI), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const grounds = ["--color-1", "--color-2"].map((name) => pair(declared[name]));
+  for (const n of [7, 8]) {
+    const colors = step(aaa, n);
+    for (const [at, theme] of ["light", "dark"].entries())
+      for (const ground of grounds) {
+        const ratio = contrast(colors[at], ground[at]);
+        assert.ok(ratio >= 7, `AAA step ${n}, ${theme}: ${ratio.toFixed(2)} to 1`);
+      }
+  }
+  const rem = (sheet, size) => Number(sheet.match(new RegExp(`${size}: ([\\d.]+)rem;`))[1]);
+  for (const size of ["--control-sm", "--control", "--control-lg"])
+    assert.ok(rem(aaa, size) * 16 >= 44, `${size} is ${rem(aaa, size) * 16}px`);
+  // A small button sits inside a field's frame, in an input group, with room around it.
+  for (const sheet of [css, aaa])
+    assert.ok(rem(sheet, "--control") - rem(sheet, "--control-sm") >= 0.5, "room in a field");
+});

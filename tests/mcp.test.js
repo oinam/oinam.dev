@@ -45,10 +45,13 @@ test("it lists every tool, each with a description and a schema", () => {
   }
 });
 
-test("guide, tokens, and why return those files", () => {
+test("guide, tokens, why, craft, accessibility, and compliance return those files", () => {
   assert.ok(said(call("guide")).startsWith(`# Oinam UI v${registry.version}`));
   assert.match(said(call("tokens")), /--color-9:/);
   assert.ok(said(call("why")).startsWith("# Why Oinam UI is the way it is"));
+  assert.ok(said(call("craft")).startsWith("# The design standard"));
+  assert.ok(said(call("accessibility")).startsWith("# Accessibility levels"));
+  assert.ok(said(call("compliance")).startsWith("# Compliance"));
 });
 
 test("it lists every component, and returns the page of any one of them", () => {

@@ -134,6 +134,12 @@ components; read this to change them.
   tones), a kind (the numbered hues), and the one main action (the accent). No component adds a
   hue for anything else; why is in `public/ui/why.md`, under "Two colors" and "Nine numbered
   steps".
+- **A standard, and a level for every page.** `public/ui/craft.md` is the bar a page must clear,
+  `public/ui/accessibility.md` the levels a page is built to, and `public/ui/compliance.md` what a
+  page must pass to ship where work is audited. Base is WCAG 2.2 AA; `public/ui/levels/aaa.css`,
+  linked last and declared with `<meta name="onm-accessibility" content="AAA">`, takes a page to
+  AAA where tokens can. A rule added to the standard that a program can check goes in the linter,
+  and the contrast of every step, at both levels and in every color, is held by a test.
 - **Base, and variations of it.** The values in `tokens.css` are Base, the default design. A
   variation is a new look made by changing tokens and nothing else, kept in a stylesheet of its
   own. A change that tokens cannot express is a change to Base, and is made here.

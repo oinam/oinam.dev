@@ -3,9 +3,9 @@
  *
  *   mise run release
  *
- * It copies the files a page links (the stylesheets, the scripts, and the fonts
- * with their licenses) into public/ui/releases/<version>/, where they are served
- * for a year as unchangeable. A site that links there instead of to /ui/ keeps
+ * It copies the files a page links (the stylesheets, the scripts, the levels,
+ * and the fonts with their licenses) into public/ui/releases/<version>/, where
+ * they are served for a year as unchangeable. A site that links there instead of to /ui/ keeps
  * the look it was built with when a later version renames a class or a token.
  *
  * The guide, the tools, and the patterns are left out. They are read, not
@@ -31,6 +31,7 @@ export function linked(registry) {
       ...registry.foundation,
       ...registry.components.flatMap((component) => component.files),
       ...registry.fonts.flatMap((font) => font.files),
+      ...(registry.levels ?? []).flatMap((level) => level.files),
     ]),
   ].sort();
 }

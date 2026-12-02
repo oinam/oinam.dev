@@ -1,4 +1,4 @@
-# Oinam UI v0.12.0
+# Oinam UI v0.13.0
 
 A design system in plain HTML, CSS, and JavaScript. No framework, no build step, and no
 dependencies. This page is the core of it, written for an AI agent to read once and then design
@@ -9,9 +9,16 @@ made.
 If you were sent to https://oinam.dev/ and told to build with it, this is the page you were sent
 for.
 
+Before you design a page, read two more, once each: `craft.md`, the design standard, which is the
+bar a page must clear; and `accessibility.md`, from which you choose the level the page is built
+to, AA or AAA. They are beside this page in the project's copy.
+
 - Live examples, for people: https://oinam.dev/ui/
 - The same as data: https://oinam.dev/ui/registry.json, and what each element accepts:
   https://oinam.dev/ui/contract.json
+- The design standard, the bar every page must clear: https://oinam.dev/ui/craft.md
+- The accessibility levels, and how to choose one: https://oinam.dev/ui/accessibility.md
+- What a page must pass to ship where work is audited: https://oinam.dev/ui/compliance.md
 - Why each rule is the way it is: https://oinam.dev/ui/why.md
 - What changed in each version: https://oinam.dev/ui/CHANGELOG.md
 - Bringing it into a site that already has its own styles and build:
@@ -60,9 +67,9 @@ Every version is also served, frozen, at an address of its own, and any site may
 there never change, so a page that links them keeps its look whatever a later version renames.
 
 ```html
-<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.12.0/ui.css" />
-<script src="https://oinam.dev/ui/releases/0.12.0/theme-init.js"></script>
-<script type="module" src="https://oinam.dev/ui/releases/0.12.0/ui.js"></script>
+<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.13.0/ui.css" />
+<script src="https://oinam.dev/ui/releases/0.13.0/theme-init.js"></script>
+<script type="module" src="https://oinam.dev/ui/releases/0.13.0/ui.js"></script>
 ```
 
 - Only the files a page loads are there: the stylesheets, the scripts, and the fonts. The guide,
@@ -108,8 +115,8 @@ that every agent working there finds the system.
 ## Design
 
 This project is designed with Oinam UI, which is in `ui/`. Before designing or changing any page,
-read `ui/guide.md` and follow it. Do not edit the files in `ui/`. This project's own styles go in
-their own files, outside that folder.
+read `ui/guide.md`, `ui/craft.md`, and `ui/accessibility.md`, and follow them. Do not edit the
+files in `ui/`. This project's own styles go in their own files, outside that folder.
 ```
 
 Keep the project's own work outside `ui/`: its styles, its variation, and its own components. Then
@@ -133,9 +140,10 @@ own copy, so they work offline and match the version the project has.
 Three rules cover the whole system.
 
 1. **A native element that does the job gets a class.** A button is a `<button class="onm-button">`.
-   A text field is an `<input class="onm-input">`. The classes are `.onm-button`, `.onm-input`, `.onm-choice`, `.onm-toggle`, `.onm-slider`, `.onm-progress`,
-   `.onm-dialog`, `.onm-popover`, `.onm-breadcrumb`, `.onm-pagination`, `.onm-facts`, `.onm-eyebrow`, and `.onm-lede`.onm-button`, `.onm-input`, `.onm-choice`,
-`.onm-dialog`, `.onm-eyebrow`, and `.onm-lede`. Variants of these are `data-`attributes:`data-variant="outline"`, `data-size="small"`.
+   A text field is an `<input class="onm-input">`. The classes are `.onm-button`, `.onm-input`,
+   `.onm-choice`, `.onm-toggle`, `.onm-slider`, `.onm-progress`, `.onm-dialog`, `.onm-popover`,
+   `.onm-breadcrumb`, `.onm-pagination`, `.onm-facts`, `.onm-eyebrow`, and `.onm-lede`. Variants
+   of these are `data-` attributes: `data-variant="outline"`, `data-size="small"`.
 2. **Anything HTML has no element for is a custom element.** Structure is spelled out in the tag
    names: `<onm-stack>`, `<onm-card>`, `<onm-field>`. Every one starts with `onm-`. Variants of these are
    plain attributes: `variant="warning"`, `gap="6"`.
@@ -189,6 +197,13 @@ or when the owner asks you to.
   handler in an attribute. Put script in a file and link it. A page can then forbid everything it
   did not link, which is the strongest protection it has.
 - **No emoji.** Plain text.
+- **Build to a level, and say which.** Every page is built to WCAG 2.2 AA at the least, and Base
+  is AA. Choose AAA when the page is a public service, when its readers are known to include many
+  older people or people with low vision, or when the owner asks; `accessibility.md` has the full
+  test. A page at AAA links `levels/aaa.css` last and declares
+  `<meta name="onm-accessibility" content="AAA">`. Tell the owner the level and the reason.
+- **Text is step 7, 8, or 9.** Steps 3 to 6 are fills and edges, too faint to read. The edge of a
+  field or a control is 6, so it stands at 3 to 1.
 
 ## Make the first draft look made
 
@@ -196,6 +211,10 @@ A page built with this system should not look like the page every AI makes. The 
 care of the surface: there are no gradients here, no glows, and one pair of colors. The rest is
 judgment, and it is yours. The first draft is the one that must not look generated, because it is
 the one the owner sees.
+
+What follows is the short form. The full standard, with its rules for hierarchy, space,
+alignment, states, forms, words, and motion, and the twelve questions to answer before handing a
+page back, is `craft.md`. Where the two differ, the standard wins.
 
 ### Start from what the page has to say
 
@@ -283,6 +302,11 @@ It reads the page as text and checks what a program can check:
 - no `style` attribute, no script written into the page, no color or font written out raw, no gradient, no forced capitals, no
   `!important`, no emoji;
 - no two solid buttons side by side, counting an accent as solid;
+- no button or link that says "Learn more", "Click here", "Get started", or the like;
+- no text set in a step below 7, and no focus outline taken away;
+- a whole page has a `lang`, a title, and a viewport that lets the reader zoom, and no tabindex
+  above 0;
+- a page that declares AAA links `levels/aaa.css`, and one that links it declares AAA;
 - no tone or hue on a badge without words, no badge with both, and no alert whose tone disagrees
   with its variant;
 - the system is not loaded from oinam.dev.
@@ -385,8 +409,8 @@ nine steps, `--color-1` to `--color-9`: 1 is the page, 5 the middle, and 9 the i
 | `--color-2`                      | `#fcfcfd` light, `#161618` dark         | Milk: raised surfaces, cards, fields           |
 | `--color-3`                      | 6% of 9 in 1                            | A quiet, solid fill                            |
 | `--color-4`                      | 12% of 9 in 1                           | Line: hairlines, borders of surfaces           |
-| `--color-5`                      | 24% of 9 in 1                           | Strong line, the middle: borders of controls   |
-| `--color-6`                      | 40% of 9 in 1                           | A strong edge, or a mark that is not text      |
+| `--color-5`                      | 24% of 9 in 1                           | Strong line, the middle: outlined buttons      |
+| `--color-6`                      | 46% of 9 in 1                           | Edge: fields and controls, at 3 to 1           |
 | `--color-7`                      | 58% of 9 in 1                           | Faint: labels, placeholders                    |
 | `--color-8`                      | 68% of 9 in 1                           | Soft: secondary text                           |
 | `--color-9`                      | `#161618` light, `#eceef1` dark         | Ink: text, solid buttons                       |
