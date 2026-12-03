@@ -230,6 +230,11 @@
     "text": "Brief messages that appear in a corner and go away again."
   },
   {
+    "title": "Flow",
+    "url": "/ui/#flow",
+    "text": "A diagram of nodes, zones, and the connections between them, to read and to edit. Pan, zoom, drag, connect, undo, and save, by pointer or keyboard."
+  },
+  {
     "title": "Example",
     "url": "/ui/#example",
     "text": "Shows markup at work and prints its source beside it."

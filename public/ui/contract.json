@@ -168,6 +168,45 @@
     "onm-example": {
       "component": "example",
       "attributes": {}
+    },
+    "onm-flow": {
+      "component": "flow",
+      "attributes": {
+        "label": "text",
+        "grid": "text",
+        "store": "text",
+        "path": ["bezier", "straight", "step"]
+      }
+    },
+    "onm-flow-zone": {
+      "component": "flow",
+      "attributes": {
+        "x": "text",
+        "y": "text",
+        "width": "text",
+        "height": "text",
+        "selected": true
+      }
+    },
+    "onm-flow-node": {
+      "component": "flow",
+      "attributes": {
+        "x": "text",
+        "y": "text",
+        "ports": ["vertical"],
+        "selected": true,
+        "connecting": true
+      }
+    },
+    "onm-flow-edge": {
+      "component": "flow",
+      "attributes": {
+        "from": "text",
+        "to": "text",
+        "label": "text",
+        "path": ["bezier", "straight", "step"],
+        "arrow": ["end", "both", "none"]
+      }
     }
   },
   "classes": {

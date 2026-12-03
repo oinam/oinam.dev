@@ -1,0 +1,372 @@
+/*
+ * Flow
+ * From Oinam UI at https://oinam.dev/ui/, under the MIT license.
+ *
+ * <onm-flow> is a diagram of nodes, zones, and the connections between them.
+ * See flow.js for the markup and the behavior; this file is only how it looks.
+ *
+ * Until the script has run, and wherever it never does, the diagram reads as
+ * content: each zone a framed area under its heading, its nodes as small
+ * cards in a row, and then the list of connections.
+ */
+
+onm-flow {
+  display: block;
+}
+
+/* Without the script: content, in the order it was written. */
+
+onm-flow-zone {
+  display: block;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-6);
+  border-radius: var(--radius-lg);
+}
+
+onm-flow-zone + onm-flow-zone {
+  margin-top: var(--space-4);
+}
+
+onm-flow-zone > :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  display: block;
+  margin: 0 0 var(--space-3);
+  color: var(--color-8);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+}
+
+onm-flow-node {
+  display: inline-block;
+  min-width: 9rem;
+  max-width: 15rem;
+  margin: 0 var(--space-2) var(--space-2) 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-6);
+  border-radius: var(--radius-md);
+  background: var(--color-2);
+  color: var(--color-9);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  vertical-align: top;
+}
+
+onm-flow-node > :is(h1, h2, h3, h4, h5, h6, strong, b) {
+  display: block;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+onm-flow-node > p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-8);
+  font-size: var(--text-xs);
+}
+
+onm-flow-edge {
+  display: inline;
+}
+
+/* With the script: a toolbar, a key to the keyboard, the canvas, and the list. */
+
+onm-flow > [data-flow="toolbar"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+/* The zoom buttons hold one sign each; keep them square. */
+
+onm-flow > [data-flow="toolbar"] > :is(:nth-child(1), :nth-child(2)) {
+  min-width: var(--control-sm);
+  padding-inline: 0;
+}
+
+onm-flow > [data-flow="keys"] {
+  margin-bottom: var(--space-2);
+  color: var(--color-8);
+  font-size: var(--text-sm);
+}
+
+onm-flow > [data-flow="keys"] > summary {
+  width: fit-content;
+  cursor: pointer;
+}
+
+onm-flow > [data-flow="keys"] > dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+
+onm-flow > [data-flow="keys"] dt {
+  color: var(--color-9);
+  font-weight: 500;
+}
+
+onm-flow > [data-flow="keys"] dd {
+  margin: 0;
+}
+
+onm-flow > [data-flow="canvas"] {
+  /* Set by the script: the size of a square of the grid, and where the canvas has been moved. */
+  --flow-grid: 16px;
+  --flow-x: 0px;
+  --flow-y: 0px;
+
+  position: relative;
+  height: min(30rem, 75vh);
+  overflow: hidden;
+  border: 1px solid var(--color-5);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-1);
+  background-image: radial-gradient(circle, var(--color-5) 1px, transparent 1.5px);
+  background-position: var(--flow-x) var(--flow-y);
+  background-size: var(--flow-grid) var(--flow-grid);
+  cursor: grab;
+
+  /* The canvas takes every touch for itself: a finger drags, two pinch. */
+  touch-action: none;
+  user-select: none;
+}
+
+onm-flow > [data-flow="canvas"]:active {
+  cursor: grabbing;
+}
+
+/* The ring would be clipped by the frame, so draw it inside. */
+
+onm-flow > [data-flow="canvas"]:focus-visible {
+  outline-offset: -3px;
+}
+
+[data-flow="viewport"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+/* Fit and the zoom buttons glide; a drag, a pinch, and the wheel follow the hand at once. */
+
+[data-flow="viewport"][data-animate] {
+  transition: transform var(--duration) var(--ease);
+}
+
+[data-flow="viewport"] > :is(onm-flow-zone, onm-flow-node) {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[data-flow="viewport"] > onm-flow-zone {
+  z-index: 0;
+  border-color: var(--color-6);
+  background: var(--color-wash);
+  cursor: move;
+}
+
+[data-flow="viewport"] > [data-flow="edges"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 1;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+[data-flow="viewport"] > [data-flow="labels"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+[data-flow="viewport"] > onm-flow-node {
+  z-index: 3;
+  width: max-content;
+  box-shadow: var(--shadow-sm);
+  cursor: move;
+}
+
+[data-flow="viewport"] > :is(onm-flow-zone, onm-flow-node):focus-visible {
+  outline-offset: 2px;
+}
+
+onm-flow-node[selected] {
+  border-color: var(--color-9);
+  box-shadow:
+    0 0 0 1px var(--color-9),
+    var(--shadow-md);
+}
+
+onm-flow-zone[selected] {
+  border-style: solid;
+  border-color: var(--color-9);
+}
+
+onm-flow-node[connecting] {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent);
+}
+
+/* Ports: where a line leaves a node and where one arrives. Large enough to take a finger. */
+
+[data-flow="port"] {
+  position: absolute;
+  top: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-2);
+  border-radius: var(--radius-full);
+  background: var(--color-7);
+  cursor: crosshair;
+  translate: -50% -50%;
+}
+
+/* The ring around a port is invisible, and makes it a target of 24 pixels. */
+
+[data-flow="port"]::before {
+  position: absolute;
+  inset: -0.5rem;
+  border-radius: var(--radius-full);
+  content: "";
+}
+
+[data-flow="port"][data-port="in"] {
+  left: 0;
+}
+
+[data-flow="port"][data-port="out"] {
+  left: 100%;
+}
+
+onm-flow-node[ports="vertical"] > [data-flow="port"] {
+  left: 50%;
+}
+
+onm-flow-node[ports="vertical"] > [data-flow="port"][data-port="in"] {
+  top: 0;
+}
+
+onm-flow-node[ports="vertical"] > [data-flow="port"][data-port="out"] {
+  top: 100%;
+}
+
+onm-flow-node:is(:hover, :focus-visible, [selected]) > [data-flow="port"] {
+  background: var(--color-9);
+}
+
+/* Without the script there is nothing to connect, so no ports. */
+
+onm-flow:not(:defined) [data-flow="port"] {
+  display: none;
+}
+
+/* Lines. */
+
+[data-flow="edges"] [data-flow="line"],
+[data-flow="edges"] [data-flow="draft"] {
+  fill: none;
+  stroke: var(--color-7);
+  stroke-width: 1.5;
+}
+
+[data-flow="edges"] [data-flow="draft"] {
+  stroke: var(--color-accent);
+  stroke-dasharray: 4 4;
+}
+
+/* An invisible, wider line under each one, so a line is easy to click. */
+
+[data-flow="edges"] [data-flow="hit"] {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+[data-flow="edges"] [data-selected] [data-flow="line"] {
+  stroke: var(--color-9);
+  stroke-width: 2.5;
+}
+
+[data-flow="edges"] [data-flow="arrow"] {
+  fill: var(--color-7);
+}
+
+[data-flow="edges"] [data-flow="arrow-selected"] {
+  fill: var(--color-9);
+}
+
+[data-flow="labels"] > [data-flow="label"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-1);
+  color: var(--color-8);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+[data-flow="labels"] > [data-flow="label"][data-selected] {
+  color: var(--color-9);
+  font-weight: 600;
+}
+
+/* The box drawn with Shift to select what it covers. */
+
+[data-flow="box"] {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 4;
+  border: 1px solid var(--color-9);
+  background: var(--color-wash);
+  pointer-events: none;
+}
+
+/* Said aloud, and not shown. */
+
+onm-flow > [data-flow="status"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The list of connections, under the canvas. */
+
+onm-flow > [data-flow="list"] {
+  margin-top: var(--space-3);
+  padding-left: var(--space-6);
+  font-size: var(--text-sm);
+}
+
+onm-flow > [data-flow="list"] > li + li {
+  margin-top: var(--space-1);
+}
+
+onm-flow > [data-flow="list"] .onm-button {
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-flow="viewport"][data-animate] {
+    transition: none;
+  }
+}

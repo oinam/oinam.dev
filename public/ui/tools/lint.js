@@ -499,8 +499,12 @@ export function lintHtml(html, contract) {
       "aria-describedby",
       "aria-controls",
       "list",
+      "from",
+      "to",
     ]) {
       if (!(key in attrs) || (key === "for" && tag !== "label")) continue;
+      // An edge of a diagram names the two nodes it joins.
+      if ((key === "from" || key === "to") && tag !== "onm-flow-edge") continue;
       for (const id of attrs[key].split(/\s+/).filter(Boolean)) {
         if (!ids.has(id))
           report(

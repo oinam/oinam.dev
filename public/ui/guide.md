@@ -1,4 +1,4 @@
-# Oinam UI v0.13.0
+# Oinam UI v0.14.0
 
 A design system in plain HTML, CSS, and JavaScript. No framework, no build step, and no
 dependencies. This page is the core of it, written for an AI agent to read once and then design
@@ -67,9 +67,9 @@ Every version is also served, frozen, at an address of its own, and any site may
 there never change, so a page that links them keeps its look whatever a later version renames.
 
 ```html
-<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.13.0/ui.css" />
-<script src="https://oinam.dev/ui/releases/0.13.0/theme-init.js"></script>
-<script type="module" src="https://oinam.dev/ui/releases/0.13.0/ui.js"></script>
+<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.14.0/ui.css" />
+<script src="https://oinam.dev/ui/releases/0.14.0/theme-init.js"></script>
+<script type="module" src="https://oinam.dev/ui/releases/0.14.0/ui.js"></script>
 ```
 
 - Only the files a page loads are there: the stylesheets, the scripts, and the fonts. The guide,
@@ -148,8 +148,8 @@ Three rules cover the whole system.
    names: `<onm-stack>`, `<onm-card>`, `<onm-field>`. Every one starts with `onm-`. Variants of these are
    plain attributes: `variant="warning"`, `gap="6"`.
 3. **Script is the exception.** Most of the elements are styled by CSS alone and work with scripts
-   off. Only six have behavior: `<onm-tabs>`, `<onm-menu>`, `<onm-copy>`, `<onm-theme>`, `<onm-toast>`, and
-   `<onm-example>`. Each of
+   off. Only seven have behavior: `<onm-tabs>`, `<onm-menu>`, `<onm-copy>`, `<onm-theme>`,
+   `<onm-toast>`, `<onm-example>`, and `<onm-flow>`. Each of
    them wraps ordinary HTML that still reads correctly if the script never runs.
 
 Write plain, semantic HTML inside all of them: headings, paragraphs, lists, links. Unclassed
@@ -536,48 +536,49 @@ The four layout elements are in every page, so here they are in brief:
   `align` takes `start` or `baseline`.
 - `<onm-grid>` is equal columns, as many as fit. `gap` as above; `min` takes `small` or `large`.
 
-| Component         | Use                                 | What it is                                                                     | Its page                     |
-| ----------------- | ----------------------------------- | ------------------------------------------------------------------------------ | ---------------------------- |
-| Wrap              | `<onm-wrap>`                        | Centers the page content and keeps it off the edges.                           | `components/wrap.md`         |
-| Stack             | `<onm-stack>`                       | A column. Children sit one under the other, a gap apart.                       | `components/stack.md`        |
-| Row               | `<onm-row>`                         | A row that wraps. Children sit side by side, a gap apart.                      | `components/row.md`          |
-| Grid              | `<onm-grid>`                        | Equal columns, as many as fit, with no breakpoints.                            | `components/grid.md`         |
-| Text              | `.onm-eyebrow, .onm-lede`           | A small label above a heading, and an opening paragraph a size up.             | `components/text.md`         |
-| Prose             | `<onm-prose>`                       | A run of writing. Plain headings, paragraphs, and lists get their rhythm.      | `components/prose.md`        |
-| Card              | `<onm-card>`                        | Groups related things on a raised surface.                                     | `components/card.md`         |
-| Badge             | `<onm-badge>`                       | A small label: a status, a kind, a count, a "new".                             | `components/badge.md`        |
-| Alert             | `<onm-alert>`                       | Sets a message apart: a note, a warning, or danger.                            | `components/alert.md`        |
-| Table             | `<onm-table>`                       | Frames a plain table and lets a wide one scroll sideways.                      | `components/table.md`        |
-| Facts             | `.onm-facts`                        | A list of names and their values, each pair on a line, ruled apart.            | `components/facts.md`        |
-| Avatar            | `<onm-avatar>`                      | A small round picture of someone, or their initials.                           | `components/avatar.md`       |
-| Item              | `<onm-item>`                        | One row in a list: something to know it by, a title and a line, and an action. | `components/item.md`         |
-| Empty             | `<onm-empty>`                       | Stands where content will be once there is some.                               | `components/empty.md`        |
-| Skeleton          | `<onm-skeleton>`                    | Holds the place of something that is still loading.                            | `components/skeleton.md`     |
-| Spinner           | `<onm-spinner>`                     | Says that something is under way.                                              | `components/spinner.md`      |
-| Progress          | `.onm-progress`                     | How far along something is, on a <progress>.                                   | `components/progress.md`     |
-| Ratio             | `<onm-ratio>`                       | Keeps a picture, a video, or a frame to a fixed shape.                         | `components/ratio.md`        |
-| Scroll            | `<onm-scroll>`                      | A frame for something too long to show at once.                                | `components/scroll.md`       |
-| Button            | `.onm-button`                       | A button, on a <button> or an <a>.                                             | `components/button.md`       |
-| Field             | `<onm-field>, .onm-input`           | A label, its control, and a line of help, kept together.                       | `components/field.md`        |
-| Choice and switch | `.onm-choice, input[role="switch"]` | A checkbox, a radio button, or a switch, with its label.                       | `components/choice.md`       |
-| Button group      | `<onm-button-group>`                | Joins buttons that belong together into one piece.                             | `components/button-group.md` |
-| Input group       | `<onm-input-group>`                 | Puts a unit, a prefix, or a button inside the frame of a field.                | `components/input-group.md`  |
-| Slider            | `.onm-slider`                       | A value chosen by sliding, on an <input type="range">.                         | `components/slider.md`       |
-| Toggle            | `.onm-toggle, <onm-toggle-group>`   | A button that stays pressed, alone or in a group.                              | `components/toggle.md`       |
-| Breadcrumb        | `.onm-breadcrumb`                   | Where this page sits, from the top down.                                       | `components/breadcrumb.md`   |
-| Pagination        | `.onm-pagination`                   | Links to the pages of a long list.                                             | `components/pagination.md`   |
-| Accordion         | `<onm-accordion>`                   | A set of <details> that open and close.                                        | `components/accordion.md`    |
-| Tabs              | `<onm-tabs>`                        | Turns a run of sections into tabs.                                             | `components/tabs.md`         |
-| Dialog            | `.onm-dialog`                       | A modal or a drawer, on a <dialog>, opened and closed without script.          | `components/dialog.md`       |
-| Popover           | `.onm-popover`                      | A small panel that opens under the button that names it.                       | `components/popover.md`      |
-| Menu              | `<onm-menu>`                        | A button and the short list of actions it opens.                               | `components/menu.md`         |
-| Tooltip           | `<onm-tooltip>`                     | A few words about a control, on hover or focus.                                | `components/tooltip.md`      |
-| Copy              | `<onm-copy>`                        | Adds a copy button to a block of code.                                         | `components/copy.md`         |
-| Theme             | `<onm-theme>`                       | A light and dark toggle that remembers the choice, with `auto` for the system. | `components/theme.md`        |
-| Example           | `<onm-example>`                     | Shows markup at work and prints its source beside it.                          | `components/example.md`      |
-| Toast             | `<onm-toast>`                       | Brief messages that appear in a corner and go away again.                      | `components/toast.md`        |
+| Component         | Use                                 | What it is                                                                        | Its page                     |
+| ----------------- | ----------------------------------- | --------------------------------------------------------------------------------- | ---------------------------- |
+| Wrap              | `<onm-wrap>`                        | Centers the page content and keeps it off the edges.                              | `components/wrap.md`         |
+| Stack             | `<onm-stack>`                       | A column. Children sit one under the other, a gap apart.                          | `components/stack.md`        |
+| Row               | `<onm-row>`                         | A row that wraps. Children sit side by side, a gap apart.                         | `components/row.md`          |
+| Grid              | `<onm-grid>`                        | Equal columns, as many as fit, with no breakpoints.                               | `components/grid.md`         |
+| Text              | `.onm-eyebrow, .onm-lede`           | A small label above a heading, and an opening paragraph a size up.                | `components/text.md`         |
+| Prose             | `<onm-prose>`                       | A run of writing. Plain headings, paragraphs, and lists get their rhythm.         | `components/prose.md`        |
+| Card              | `<onm-card>`                        | Groups related things on a raised surface.                                        | `components/card.md`         |
+| Badge             | `<onm-badge>`                       | A small label: a status, a kind, a count, a "new".                                | `components/badge.md`        |
+| Alert             | `<onm-alert>`                       | Sets a message apart: a note, a warning, or danger.                               | `components/alert.md`        |
+| Table             | `<onm-table>`                       | Frames a plain table and lets a wide one scroll sideways.                         | `components/table.md`        |
+| Facts             | `.onm-facts`                        | A list of names and their values, each pair on a line, ruled apart.               | `components/facts.md`        |
+| Avatar            | `<onm-avatar>`                      | A small round picture of someone, or their initials.                              | `components/avatar.md`       |
+| Item              | `<onm-item>`                        | One row in a list: something to know it by, a title and a line, and an action.    | `components/item.md`         |
+| Empty             | `<onm-empty>`                       | Stands where content will be once there is some.                                  | `components/empty.md`        |
+| Skeleton          | `<onm-skeleton>`                    | Holds the place of something that is still loading.                               | `components/skeleton.md`     |
+| Spinner           | `<onm-spinner>`                     | Says that something is under way.                                                 | `components/spinner.md`      |
+| Progress          | `.onm-progress`                     | How far along something is, on a <progress>.                                      | `components/progress.md`     |
+| Ratio             | `<onm-ratio>`                       | Keeps a picture, a video, or a frame to a fixed shape.                            | `components/ratio.md`        |
+| Scroll            | `<onm-scroll>`                      | A frame for something too long to show at once.                                   | `components/scroll.md`       |
+| Button            | `.onm-button`                       | A button, on a <button> or an <a>.                                                | `components/button.md`       |
+| Field             | `<onm-field>, .onm-input`           | A label, its control, and a line of help, kept together.                          | `components/field.md`        |
+| Choice and switch | `.onm-choice, input[role="switch"]` | A checkbox, a radio button, or a switch, with its label.                          | `components/choice.md`       |
+| Button group      | `<onm-button-group>`                | Joins buttons that belong together into one piece.                                | `components/button-group.md` |
+| Input group       | `<onm-input-group>`                 | Puts a unit, a prefix, or a button inside the frame of a field.                   | `components/input-group.md`  |
+| Slider            | `.onm-slider`                       | A value chosen by sliding, on an <input type="range">.                            | `components/slider.md`       |
+| Toggle            | `.onm-toggle, <onm-toggle-group>`   | A button that stays pressed, alone or in a group.                                 | `components/toggle.md`       |
+| Breadcrumb        | `.onm-breadcrumb`                   | Where this page sits, from the top down.                                          | `components/breadcrumb.md`   |
+| Pagination        | `.onm-pagination`                   | Links to the pages of a long list.                                                | `components/pagination.md`   |
+| Accordion         | `<onm-accordion>`                   | A set of <details> that open and close.                                           | `components/accordion.md`    |
+| Tabs              | `<onm-tabs>`                        | Turns a run of sections into tabs.                                                | `components/tabs.md`         |
+| Dialog            | `.onm-dialog`                       | A modal or a drawer, on a <dialog>, opened and closed without script.             | `components/dialog.md`       |
+| Popover           | `.onm-popover`                      | A small panel that opens under the button that names it.                          | `components/popover.md`      |
+| Menu              | `<onm-menu>`                        | A button and the short list of actions it opens.                                  | `components/menu.md`         |
+| Tooltip           | `<onm-tooltip>`                     | A few words about a control, on hover or focus.                                   | `components/tooltip.md`      |
+| Copy              | `<onm-copy>`                        | Adds a copy button to a block of code.                                            | `components/copy.md`         |
+| Theme             | `<onm-theme>`                       | A light and dark toggle that remembers the choice, with `auto` for the system.    | `components/theme.md`        |
+| Example           | `<onm-example>`                     | Shows markup at work and prints its source beside it.                             | `components/example.md`      |
+| Toast             | `<onm-toast>`                       | Brief messages that appear in a corner and go away again.                         | `components/toast.md`        |
+| Flow              | `<onm-flow>`                        | A diagram of nodes, zones, and the connections between them, to read and to edit. | `components/flow.md`         |
 
-Marked "needs script" on their pages: Tabs, Menu, Copy, Theme, Toast, and Example. Everything else
+Marked "needs script" on their pages: Tabs, Menu, Copy, Theme, Toast, Example, and Flow. Everything else
 is CSS alone.
 
 ## When something is missing

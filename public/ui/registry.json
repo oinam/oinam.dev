@@ -1,6 +1,6 @@
 {
   "name": "Oinam UI",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "A design system in plain HTML, CSS, and JavaScript: custom elements for structure, native elements for the work, and no framework or build step.",
   "design": "Base",
   "variations": "https://oinam.dev/garden/variations.json",
@@ -473,6 +473,15 @@
       "script": true,
       "description": "Shows markup at work and prints its source beside it.",
       "doc": "components/example.md"
+    },
+    {
+      "name": "flow",
+      "title": "Flow",
+      "use": "<onm-flow>",
+      "files": ["flow.css", "flow.js", "button.css"],
+      "script": true,
+      "description": "A diagram of nodes, zones, and the connections between them, to read and to edit.",
+      "doc": "components/flow.md"
     }
   ]
 }

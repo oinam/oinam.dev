@@ -240,6 +240,18 @@ test("an attribute that points at a missing id is caught", () => {
   assert.deepEqual(html('<a href="#here">Jump</a><h2 id="here">Here</h2>'), []);
 });
 
+test("a connection in a diagram that names a node the page does not have is caught", () => {
+  const diagram = (from, to) =>
+    html(
+      `<onm-flow label="Path"><onm-flow-node id="a"><strong>A</strong></onm-flow-node>` +
+        `<onm-flow-node id="b"><strong>B</strong></onm-flow-node>` +
+        `<ul><li><onm-flow-edge from="${from}" to="${to}">A to B</onm-flow-edge></li></ul></onm-flow>`,
+    );
+  assert.deepEqual(diagram("a", "b"), []);
+  assert.deepEqual(diagram("a", "nope"), ["broken-reference"]);
+  assert.deepEqual(diagram("nope", "b"), ["broken-reference"]);
+});
+
 /* Stylesheets */
 
 test("a color written out is caught, in any notation", () => {

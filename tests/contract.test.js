@@ -92,7 +92,15 @@ test("every attribute and value the stylesheets select on is in the contract", (
 test("every value in the contract is one the stylesheets act on", () => {
   const acted = selected();
   // Values that are the default, or that only a script reads, and so have no rule of their own.
-  const silent = new Set(['.onm-button aria-busy="false"', 'onm-theme auto=""']);
+  const silent = new Set([
+    '.onm-button aria-busy="false"',
+    'onm-theme auto=""',
+    // The shape and the ends of a diagram's lines are drawn by flow.js, not styled.
+    ...["onm-flow", "onm-flow-edge"].flatMap((element) =>
+      ["bezier", "straight", "step"].map((path) => `${element} path="${path}"`),
+    ),
+    ...["end", "both", "none"].map((arrow) => `onm-flow-edge arrow="${arrow}"`),
+  ]);
 
   for (const [subject, entry] of [
     ...Object.entries(contract.elements),

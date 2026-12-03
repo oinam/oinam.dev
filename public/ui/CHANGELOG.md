@@ -14,6 +14,32 @@ The numbers mean what they say:
 - The first number changes when a page that worked may stop working: a class, an element, an
   attribute, or a token was renamed or removed. Before 1.0.0, the middle number does this job too.
 
+## 0.14.0
+
+2026-12-03
+
+A diagram to read and to edit. `<onm-flow>` draws nodes, zones, and the connections between them
+from markup that reads as content without the script, and lets a reader pan, zoom, drag, connect,
+select, delete, undo, and save, with the pointer or with the keyboard alone.
+
+- `flow.css` and `flow.js`, new: `<onm-flow>`, with `<onm-flow-zone>`, `<onm-flow-node>`, and
+  `<onm-flow-edge>` inside. Every node is in the tab order, every change is said aloud, and the
+  list of connections stays under the canvas with a button to remove each. Every change goes
+  through one function, `reduce()`, over one object, `{ nodes, edges, viewport }`, which `save()`
+  writes as JSON, `load()` reads back, and `store` keeps in `localStorage`. Its page is
+  `components/flow.md`, which also lists what is left for later: automatic layout, lines routed
+  around nodes, a minimap, drawing only what is in view, and editing together.
+- The linter fails an `<onm-flow-edge>` whose `from` or `to` names no element on the page, under
+  `broken-reference`.
+- `ui.js` now loads `flow.js` too. A page that takes `ui.js` and draws no diagram fetches it and
+  does nothing with it; a page that minds can load only the scripts it uses.
+
+### What to do
+
+Nothing. No class, element, attribute, or token was renamed or removed. If a page of the project
+already used an element named `onm-flow`, `onm-flow-zone`, `onm-flow-node`, or `onm-flow-edge` of
+its own, rename the project's: the `onm-` prefix belongs to the system.
+
 ## 0.13.0
 
 2026-12-02
