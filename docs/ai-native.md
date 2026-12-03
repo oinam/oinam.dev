@@ -10,7 +10,9 @@ produces.
 The first list is done. These came out of the first eval run.
 
 - [ ] **Run the evals with other agents.** One run by one agent of the same family as the guide's
-      author is weak evidence.
+      author is weak evidence. Codex ran on 2026-12-03
+      (`evals/results/2026-12-03-other-agents.md`): the guide carried over, but it never looked at
+      its pages. Gemini is still to run.
 - [ ] **Briefs that are not for reading.** An app screen, a wide layout, and a page that needs a
       component with script. All five pages of the first run were one narrow column.
 - [ ] **Read the CSS the agents wrote.** Four of five pages wrote 69 to 103 lines of their own.
