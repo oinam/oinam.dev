@@ -111,6 +111,14 @@ to 1, step 6 at 3 to 1, and, at AAA, steps 7 and 8 at 7 to 1, against its step 1
 light and in dark. A tool such as the contrast checker in any browser's developer tools will tell
 you; the formula is in WCAG 2.2, under "contrast ratio".
 
+## Lighting and the levels
+
+`lighting/bright.css` and `lighting/night.css` hold every text step at 7 to 1 whatever level the
+page declares, so a page at AA reads at AAA under them, and a page at AAA stays there. Both set their own text steps, and those win over `levels/aaa.css`, which still raises the controls to 44 pixels.
+Both are tested, night with its own tones, hues, and accent, and bright with every color on
+`/colors/` under it. Night is as dim as that contrast allows: a reader who needs it darker turns
+the screen down.
+
 ## What no tool can tell
 
 A clean lint, a set of pictures, and a declared level do not make a page accessible; they make it

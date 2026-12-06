@@ -23,6 +23,9 @@
  *     <strong>Payment failed</strong>
  *     <p>The card was declined. Nothing was charged.</p>
  *   </onm-alert>
+ *
+ * A button inside a danger alert is drawn in the alert's own colors, so it
+ * and its focus ring read on the fill.
  */
 
 onm-alert {
@@ -44,6 +47,9 @@ onm-alert[variant="warning"] {
 }
 
 onm-alert[variant="danger"] {
+  --alert-ground: var(--color-9);
+  --alert-text: var(--color-1);
+
   border-color: var(--color-9);
   background: var(--color-9);
   color: var(--color-1);
@@ -88,6 +94,38 @@ onm-alert[tone] > p {
 
 /* Danger turns a tone over, as it turns ink and cloud over. */
 onm-alert[tone][variant="danger"] {
+  --alert-ground: var(--tone-text);
+  --alert-text: var(--tone-fill);
+
   background: var(--tone-text);
   color: var(--tone-fill);
+}
+
+/*
+ * A button inside a turned-over alert turns over with it. Drawn in ink, as
+ * buttons and the focus ring are, it would vanish into the fill; drawn in the
+ * alert's own two colors, it reads at the same contrast as the alert's text.
+ */
+onm-alert[variant="danger"] .onm-button {
+  border-color: var(--alert-text);
+  background: var(--alert-text);
+  color: var(--alert-ground);
+}
+
+onm-alert[variant="danger"] .onm-button:is([data-variant="outline"], [data-variant="ghost"]) {
+  background: none;
+  color: var(--alert-text);
+}
+
+onm-alert[variant="danger"] .onm-button[data-variant="ghost"] {
+  border-color: transparent;
+}
+
+onm-alert[variant="danger"] .onm-button:is([data-variant="outline"], [data-variant="ghost"]):hover {
+  border-color: var(--alert-text);
+  background: color-mix(in oklab, var(--alert-text) 12%, transparent);
+}
+
+onm-alert[variant="danger"] :focus-visible {
+  outline-color: var(--alert-text);
 }

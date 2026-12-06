@@ -1,0 +1,71 @@
+/*
+ * Lighting: night
+ * From Oinam UI at https://oinam.dev/ui/, under the MIT license.
+ *
+ * For a screen read in the dark: a ship's bridge at night, a bedside, a
+ * control room with the lights down. Nothing on the page is near white, the
+ * ground is black, and the ink is warm, so the screen gives off as little
+ * light as it can and as little blue, and the eye keeps what it has adjusted
+ * to the dark. The screen's own brightness does the rest; a page cannot turn
+ * it down.
+ *
+ * Link it after ui.css and any variation, and before levels/aaa.css. It does
+ * nothing until <html> asks for it, so a page can carry it and switch:
+ *
+ *   <link rel="stylesheet" href="/ui/lighting/night.css" />
+ *   <html data-lighting="night">          or let <onm-lighting> set it
+ *
+ * It sets every color, so it looks the same whatever variation is under it;
+ * fonts, corners, and space are left alone. It is always dark, whatever the
+ * theme. Its text steps read at 7 to 1, which is AAA, at every level; there
+ * is too little light at night to spend any on faint text.
+ */
+
+:root[data-lighting="night"] {
+  color-scheme: dark;
+
+  /*
+   * Ink is 11.9 to 1 on the ground. The steps between are shared out again,
+   * not taken from Base: mixed toward black, a dim ink loses contrast faster
+   * than a bright one, so Base's shares would leave 6, 7, and 8 too faint.
+   * 6 stands at 3 to 1 and 7 at 7 to 1 on 1 and on 2; a test checks them.
+   */
+  --color-1: #000;
+  --color-2: #0b0b0a;
+  --color-3: color-mix(in oklab, var(--color-9) 24%, var(--color-1));
+  --color-4: color-mix(in oklab, var(--color-9) 36%, var(--color-1));
+  --color-5: color-mix(in oklab, var(--color-9) 48%, var(--color-1));
+  --color-6: color-mix(in oklab, var(--color-9) 62%, var(--color-1));
+  --color-7: color-mix(in oklab, var(--color-9) 86%, var(--color-1));
+  --color-8: color-mix(in oklab, var(--color-9) 92%, var(--color-1));
+  --color-9: #c9c2b6;
+
+  /* The tones, hues, and accent, dimmed to match. Each text still reads at 7 to 1 on its own fill. */
+  --color-success: #8cb193;
+  --color-success-fill: #0e1f12;
+  --color-warning: #c2a380;
+  --color-warning-fill: #251807;
+  --color-danger: #cd9b96;
+  --color-danger-fill: #291412;
+  --color-info: #8aaccc;
+  --color-info-fill: #0c1c2a;
+  --color-hue-1: #b2a0c8;
+  --color-hue-1-fill: #1f1627;
+  --color-hue-2: #7ab4b3;
+  --color-hue-2-fill: #022020;
+  --color-hue-3: #c79aaf;
+  --color-hue-3-fill: #27141d;
+  --color-hue-4: #a9ac80;
+  --color-hue-4-fill: #1c1c07;
+  --color-hue-5: #9ea7d0;
+  --color-hue-5-fill: #16192b;
+  --color-hue-6: #cb9e8b;
+  --color-hue-6-fill: #28150d;
+  --color-accent: #677ca6;
+  --color-accent-text: #000;
+
+  /* A shadow on black shows nothing, and a glow would be light where none is wanted. */
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+}

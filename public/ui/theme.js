@@ -19,6 +19,10 @@
  * The theme lives in data-theme on <html>, where tokens.css reads it, and the
  * choice in data-theme-choice: "light", "dark", or "auto". Style the button's
  * icons from those: [data-theme-choice="auto"] .icon-system { ... }.
+ *
+ * From bright or night lighting, set by <onm-lighting>, a press goes to the
+ * nearer theme, light from bright and dark from night, and leaves the
+ * lighting, whose sheet would otherwise hide the theme.
  */
 
 const KEY = "theme";
@@ -45,6 +49,15 @@ function store(theme) {
     else localStorage.removeItem(KEY);
   } catch {
     // Storage is blocked: the choice lasts for this page only.
+  }
+}
+
+/** Forget a key, but only if it holds one of `values`: a project may use the same name. */
+function forget(key, values) {
+  try {
+    if (values.includes(localStorage.getItem(key))) localStorage.removeItem(key);
+  } catch {
+    // Storage is blocked: nothing was stored to forget.
   }
 }
 
@@ -98,6 +111,19 @@ export class Theme extends HTMLElement {
   /** Go to the next theme, and remember the choice. */
   toggle() {
     const root = document.documentElement;
+    const lighting = root.dataset.lighting;
+
+    // From bright or night, a press goes to the nearer theme, and leaves the lighting.
+    if (lighting === "bright" || lighting === "night") {
+      const nearer = lighting === "night" ? "dark" : "light";
+      delete root.dataset.lighting;
+      forget("lighting", ["bright", "night"]);
+      store(nearer);
+      root.dataset.theme = nearer;
+      root.dataset.themeChoice = nearer;
+      return;
+    }
+
     const next = this.next;
 
     if (next === "auto") {

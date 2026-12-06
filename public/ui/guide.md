@@ -1,4 +1,4 @@
-# Oinam UI v0.14.0
+# Oinam UI v0.15.0
 
 A design system in plain HTML, CSS, and JavaScript. No framework, no build step, and no
 dependencies. This page is the core of it, written for an AI agent to read once and then design
@@ -67,9 +67,9 @@ Every version is also served, frozen, at an address of its own, and any site may
 there never change, so a page that links them keeps its look whatever a later version renames.
 
 ```html
-<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.14.0/ui.css" />
-<script src="https://oinam.dev/ui/releases/0.14.0/theme-init.js"></script>
-<script type="module" src="https://oinam.dev/ui/releases/0.14.0/ui.js"></script>
+<link rel="stylesheet" href="https://oinam.dev/ui/releases/0.15.0/ui.css" />
+<script src="https://oinam.dev/ui/releases/0.15.0/theme-init.js"></script>
+<script type="module" src="https://oinam.dev/ui/releases/0.15.0/ui.js"></script>
 ```
 
 - Only the files a page loads are there: the stylesheets, the scripts, and the fonts. The guide,
@@ -204,6 +204,13 @@ or when the owner asks you to.
   `<meta name="onm-accessibility" content="AAA">`. Tell the owner the level and the reason.
 - **Text is step 7, 8, or 9.** Steps 3 to 6 are fills and edges, too faint to read. The edge of a
   field or a control is 6, so it stands at 3 to 1.
+- **An alert that needs an answer stays.** When a person must say they have seen something, such
+  as a fault, a breach, or a limit passed, it is an `<onm-alert>` on the page, never a toast, and it
+  stays until it is acknowledged and stays after that until it is cleared. Say its severity in
+  words, drawn by weight: an alarm is `variant="danger"`, a warning `variant="warning"`, a caution
+  a plain note. Say its state in a sentence, with the time and the person. Order by severity, then
+  newest first, and count what is waiting in the page's `<title>` and its heading. Never flash.
+  Follow `patterns/alerts.html`.
 
 ## Make the first draft look made
 
@@ -269,14 +276,15 @@ So the system carries whole pages, built from the components and nothing else, e
 with a comment that says why it is laid out the way it is. Before composing a page, read the
 pattern nearest to it.
 
-| File                      | Pattern                | What it shows                                                                                                |
-| ------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `patterns/form.html`      | A form                 | One narrow column, fields grouped under names, help under each field, and one button that says what it does. |
-| `patterns/table.html`     | A table view           | Many like things as a table, with one main action, a filter, a status, and each row's actions in a menu.     |
-| `patterns/settings.html`  | Settings               | Rows with a name on one side and a control on the other, and a dangerous action that asks first.             |
-| `patterns/list.html`      | A list, empty and full | The same list with boats expected, with none, and while it loads.                                            |
-| `patterns/article.html`   | An article             | Writing in one column: a date, a title, a lede, plain prose, a table, and one thing not to miss.             |
-| `patterns/dashboard.html` | A dashboard            | A sentence that says what matters now, what needs a decision, and the figures beside it. No charts.          |
+| File                      | Pattern                    | What it shows                                                                                                                           |
+| ------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `patterns/form.html`      | A form                     | One narrow column, fields grouped under names, help under each field, and one button that says what it does.                            |
+| `patterns/table.html`     | A table view               | Many like things as a table, with one main action, a filter, a status, and each row's actions in a menu.                                |
+| `patterns/settings.html`  | Settings                   | Rows with a name on one side and a control on the other, and a dangerous action that asks first.                                        |
+| `patterns/list.html`      | A list, empty and full     | The same list with boats expected, with none, and while it loads.                                                                       |
+| `patterns/article.html`   | An article                 | Writing in one column: a date, a title, a lede, plain prose, a table, and one thing not to miss.                                        |
+| `patterns/dashboard.html` | A dashboard                | A sentence that says what matters now, what needs a decision, and the figures beside it. No charts.                                     |
+| `patterns/alerts.html`    | Alerts that need an answer | Alerts that wait for an answer: counted in the title, grouped by state, ordered by severity, each state said in words. Nothing flashes. |
 
 They are in `ui/patterns/` in the project's copy, and live at https://oinam.dev/ui/patterns/. Their
 own stylesheet, `patterns/patterns.css`, is what a project's own stylesheet looks like: short, and
@@ -307,6 +315,7 @@ It reads the page as text and checks what a program can check:
 - a whole page has a `lang`, a title, and a viewport that lets the reader zoom, and no tabindex
   above 0;
 - a page that declares AAA links `levels/aaa.css`, and one that links it declares AAA;
+- a page that offers or sets bright or night lighting links its sheet;
 - no tone or hue on a badge without words, no badge with both, and no alert whose tone disagrees
   with its variant;
 - the system is not loaded from oinam.dev.
@@ -520,6 +529,17 @@ The icons are Phosphor's, served from `icons/`, with every icon's name and tags 
 The page follows the system setting. `data-theme="light"` or `data-theme="dark"` on `<html>` forces
 one; `<onm-theme>` sets it for you. `<onm-theme auto>` adds a way back to following the system.
 
+### Lighting
+
+A web app used in one place for hours, such as a console, a control room, a kiosk, or a tablet in a
+vehicle, also needs the light the screen is read in. `lighting/bright.css` is for strong light and
+`lighting/night.css` for the dark. Link them after `ui.css` and any variation, and before
+`levels/aaa.css`; each applies only while `<html>` has `data-lighting="bright"` or `"night"`.
+`<onm-lighting>`, around a `<select>` or radio buttons, offers bright, day, dusk, and night, where
+day and dusk are the two themes. Night replaces every color, so a variation does not show through
+it. Both keep text at 7 to 1. Never switch them by the clock or a guess; the reader chooses. See
+`components/lighting.md`.
+
 ## Components
 
 Each component has a page of its own, with its markup, its attributes, and what to watch for. Read
@@ -573,12 +593,13 @@ The four layout elements are in every page, so here they are in brief:
 | Menu              | `<onm-menu>`                        | A button and the short list of actions it opens.                                  | `components/menu.md`         |
 | Tooltip           | `<onm-tooltip>`                     | A few words about a control, on hover or focus.                                   | `components/tooltip.md`      |
 | Copy              | `<onm-copy>`                        | Adds a copy button to a block of code.                                            | `components/copy.md`         |
+| Lighting          | `<onm-lighting>`                    | A palette for the light a screen is read in: bright, day, dusk, or night.         | `components/lighting.md`     |
 | Theme             | `<onm-theme>`                       | A light and dark toggle that remembers the choice, with `auto` for the system.    | `components/theme.md`        |
 | Example           | `<onm-example>`                     | Shows markup at work and prints its source beside it.                             | `components/example.md`      |
 | Toast             | `<onm-toast>`                       | Brief messages that appear in a corner and go away again.                         | `components/toast.md`        |
 | Flow              | `<onm-flow>`                        | A diagram of nodes, zones, and the connections between them, to read and to edit. | `components/flow.md`         |
 
-Marked "needs script" on their pages: Tabs, Menu, Copy, Theme, Toast, Example, and Flow. Everything else
+Marked "needs script" on their pages: Tabs, Menu, Copy, Theme, Lighting, Toast, Example, and Flow. Everything else
 is CSS alone.
 
 ## When something is missing

@@ -111,6 +111,35 @@ stylesheet can do it. The declaration says the page is built to AAA; it does not
 **Revisit when** WCAG 3 is a recommendation, or when a page needs a level between the two, such as
 AA with larger targets. Then add a sheet for that case, and declare it the same way.
 
+## Lighting, beside light and dark
+
+**Decision.** Two sheets, `lighting/bright.css` for strong light and `lighting/night.css` for the
+dark, each applied while `<html>` carries `data-lighting`. `<onm-lighting>` offers them beside the
+two themes, as bright, day, dusk, and night. Both set their own ink, ground, and text steps; night sets every other color too, and bright keeps the tones, hues, and accent of what is under it. Both keep text at 7 to 1 at every level. Nothing
+switches them but the reader, or an app that knows the light.
+
+**Why.** Light and dark are what a reader prefers. Where a screen is read is another matter: glare
+outdoors washes out the middle of the scale, and in a dark room a near-white page dazzles and
+spoils the eye's adjustment to the dark, which on a ship's bridge or in a control room is a matter
+of safety. OpenBridge, the maritime design system, keeps four palettes for this, bright, day, dusk,
+and night, switched by an attribute on `<html>`; `docs/references.md` in the repository says what
+was read of it. The same split serves any web app that is used in one place for hours. An
+attribute, not a stylesheet swapped in, so a page switches without a reload. Linked after the
+variation, and out of the cascade layers, so a variation cannot show through night; above it in
+specificity, so `levels/aaa.css`, linked last, cannot undo night's steps. Night re-shares steps 3
+to 8 itself: mixed toward black, a dim ink loses contrast faster than a bright one, and Base's
+shares would leave the text too faint. Its text is held at 7 to 1, because there is little light
+at night and none to spend on faint text.
+
+**What it costs.** Two more sheets to link, and one more axis for a page to be checked on. Night
+does not wear a variation's colors, so a brand disappears at night; that is the point of it. A
+page cannot dim the screen, so night is as dim as contrast allows and no dimmer; the screen's own
+brightness does the rest. The browser has no dependable reading of the light in the room, so the
+reader has to choose.
+
+**Revisit when** browsers expose ambient light, or when a project needs a lighting between these,
+such as dusk with its own tones. Then add a sheet, and name it in the control's values.
+
 ## Tokens are the only way to change the look
 
 **Decision.** A variation is a stylesheet of token values and nothing else. It does not restyle a

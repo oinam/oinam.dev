@@ -14,6 +14,54 @@ The numbers mean what they say:
 - The first number changes when a page that worked may stop working: a class, an element, an
   attribute, or a token was renamed or removed. Before 1.0.0, the middle number does this job too.
 
+## 0.15.0
+
+2026-12-06
+
+Lighting, and alerts that wait for an answer: two things a web app needs once people work at it for
+hours, in whatever light there is. Both are ideas taken from OpenBridge, the maritime design
+system; why is in `why.md`, under "Lighting, beside light and dark".
+
+- `lighting/bright.css` and `lighting/night.css`, new. Bright is for strong light: a white ground,
+  black ink, and darker rules and edges. Night is for the dark: a black ground, a warm ink, and
+  dimmed tones, hues, and accent, with nothing brighter than the ink. Each applies while `<html>`
+  has `data-lighting="bright"` or `"night"`, and holds its own color scheme. Both keep text at 7 to
+  1 at every level. Link them after `ui.css` and any variation, and before `levels/aaa.css`.
+- `lighting.js`, new: `<onm-lighting>`, around a `<select>` or radio buttons, offers `auto`,
+  `bright`, `light`, `dark`, and `night`, where light and dark are the two themes. It keeps bright
+  and night under the `lighting` key in `localStorage`. Its page is `components/lighting.md`.
+- `theme-init.js` puts a stored lighting back before the first paint. From bright or night, a
+  press of `<onm-theme>` now goes to the nearer theme, light from bright and dark from night, and
+  leaves the lighting, whose sheet would otherwise hide the theme.
+- `ui.js` now loads `lighting.js` too.
+- `patterns/alerts.html`, new: alerts that wait for an answer, counted in the title, grouped by
+  state, ordered by severity, with each state said in words. The guide has a new rule to go with
+  it: an alert that needs an answer stays on the page, and is never a toast.
+- A button inside a danger alert is now drawn in the alert's own two colors, and so is its focus
+  ring. Before, both were ink on an ink fill: a ghost button could not be read, and a focused
+  button showed no ring.
+- The linter fails a page that offers or sets bright or night lighting without linking its sheet,
+  under `lighting-unlinked`.
+- `compliance.md` has a new section, "Standards of a trade", on standards that sit on top of WCAG,
+  and `accessibility.md` one on lighting and the levels.
+
+### What to do
+
+Nothing is renamed or removed, and a page that worked keeps working.
+
+1. Run the installer again to take the new files. A project that linked a release changes `0.14.0`
+   to `0.15.0` in its links.
+2. If a page of the project used an element named `onm-lighting` of its own, rename the
+   project's: the `onm-` prefix belongs to the system.
+3. If a page writes `theme-init.js` into itself rather than linking it, paste in the new one; the
+   linter accepts only a copy that matches the file. A page that links it needs nothing.
+4. `theme-init.js` now acts on `bright` or `night` stored under the `lighting` key in
+   `localStorage`. If the project stores its own values under that name, any others are left
+   alone; if it stores `bright` or `night` for another purpose, rename the project's key.
+5. An app used for long hours, such as a console or a dashboard, may now offer lighting: link the
+   two sheets and add `<onm-lighting>`, as `components/lighting.md` shows. A page with alerts that
+   wait for an answer should follow `patterns/alerts.html`.
+
 ## 0.14.0
 
 2026-12-03

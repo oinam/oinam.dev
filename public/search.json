@@ -220,6 +220,11 @@
     "text": "Adds a copy button to a block of code."
   },
   {
+    "title": "Lighting",
+    "url": "/ui/#lighting",
+    "text": "A choice of palette for the light a screen is read in: bright, day, dusk, or night."
+  },
+  {
     "title": "Theme",
     "url": "/ui/#theme",
     "text": "A light and dark toggle that remembers the choice."
@@ -278,6 +283,11 @@
     "title": "Pattern: a dashboard",
     "url": "/ui/patterns/dashboard",
     "text": "A sentence that says what matters now, what needs a decision, and the figures beside it. No charts."
+  },
+  {
+    "title": "Pattern: alerts that need an answer",
+    "url": "/ui/patterns/alerts",
+    "text": "Alerts that wait for an answer: counted in the title, grouped by state, ordered by severity, each state said in words. Nothing flashes."
   },
   {
     "title": "Components guide",

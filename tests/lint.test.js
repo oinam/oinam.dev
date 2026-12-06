@@ -546,6 +546,18 @@ test("AAA is declared and linked together, or neither; AA is the default", () =>
   assert.deepEqual(html(PAGE(meta("A"))), ["accessibility-level"]);
 });
 
+test("bright or night, offered or set, links its sheet", () => {
+  const offer = (value) =>
+    `<onm-lighting><select aria-label="Lighting"><option value="${value}">It</option></select></onm-lighting>`;
+  const sheet = (name) => `<link rel="stylesheet" href="/ui/lighting/${name}.css">`;
+  assert.deepEqual(html(PAGE("", offer("night"))), ["lighting-unlinked"]);
+  assert.deepEqual(html(PAGE(sheet("night"), offer("night"))), []);
+  assert.deepEqual(html(PAGE(sheet("night"), offer("bright"))), ["lighting-unlinked"]);
+  assert.deepEqual(html(PAGE("", offer("dark"))), []);
+  // A piece of a page has nowhere to link a sheet from, so it is left alone.
+  assert.deepEqual(html(offer("night")), []);
+});
+
 test("text in a step below 7 is caught; fills and edges there are fine", () => {
   assert.deepEqual(css(".a { color: var(--color-6); }"), ["faint-text"]);
   assert.deepEqual(css(".a { color: var(--color-4); }"), ["faint-text"]);

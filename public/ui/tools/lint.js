@@ -84,6 +84,8 @@ export const RULES = {
   "positive-tabindex": "A tabindex above 0. It breaks the order the page reads in; use 0 or -1.",
   "accessibility-level":
     "A level that is not AA or AAA, or AAA declared without levels/aaa.css, or the other way round.",
+  "lighting-unlinked":
+    "Bright or night lighting offered or set, without its sheet, lighting/bright.css or lighting/night.css.",
   "linked-not-copied": "The system loaded from oinam.dev. Take a copy with install.sh.",
   "unclosed-allow": "A lint-allow-start with no lint-allow-end, or an end with no start.",
 };
@@ -233,6 +235,9 @@ const VAGUE = new Set([
   "this",
   "link",
 ]);
+
+/* The lightings that need a sheet of their own. Day and dusk are the themes, in tokens.css. */
+const LIGHTINGS = ["bright", "night"];
 
 /* The levels of WCAG a page may declare. A is below the floor of the system, so it is not one. */
 const LEVELS = ["AA", "AAA"];
@@ -611,6 +616,33 @@ export function lintHtml(html, contract) {
       nodes.find((node) => /levels\/aaa\.css$/.test(node.attrs.href ?? "")),
       'The page links levels/aaa.css but does not declare AAA. Add <meta name="onm-accessibility" content="AAA">.',
     );
+
+  // A lighting set on <html>, or offered by <onm-lighting>, does nothing without its sheet. Only a
+  // whole page can be checked: a piece of one has no <head> to link it from.
+  if (page)
+    for (const name of LIGHTINGS) {
+      const asked =
+        page.attrs["data-lighting"] === name
+          ? page
+          : nodes.find(
+              (node) =>
+                (node.tag === "option" || node.tag === "input") &&
+                node.attrs.value === name &&
+                within(node, (up) => up.tag === "onm-lighting"),
+            );
+      const linked = nodes.some(
+        (node) =>
+          node.tag === "link" &&
+          node.attrs.rel === "stylesheet" &&
+          new RegExp(`(^|/)lighting/${name}\\.css$`).test(node.attrs.href ?? ""),
+      );
+      if (asked && !linked)
+        report(
+          "lighting-unlinked",
+          asked,
+          `The page offers ${name} lighting but does not link lighting/${name}.css. Link it after ui.css and any variation, before levels/aaa.css.`,
+        );
+    }
 
   return allowed(findings, comments).sort((a, b) => a.line - b.line);
 }

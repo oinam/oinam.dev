@@ -38,3 +38,10 @@ reports a tone that disagrees, as `tone-disagrees`.
 ```
 
 Without a tone, an alert is as it always was: weight alone, in the page's two colors.
+
+## Buttons inside
+
+An alert may hold the actions that answer it, such as Retry or Acknowledge. Inside a danger alert,
+which turns ink and cloud over, a button is drawn in the alert's own two colors, and so is its focus
+ring, so both read on the fill at the alert's own contrast. `patterns/alerts.html` shows alerts
+that wait for an answer.

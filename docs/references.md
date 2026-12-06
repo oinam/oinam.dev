@@ -102,3 +102,77 @@ They say what weakens it: the models and the judge are of one family, correction
 enforcement did not make first drafts cleaner, and most runs hand the findings straight to the
 agent, so what happens inside an editor is mostly unmeasured. The first of these is the same doubt
 as "Run the evals with other agents".
+
+## OpenBridge
+
+Added on 2026-12-06. Read that day: the site's home, design, develop, about, terms, and alerts case
+pages; the README, license, and `docs/` folder of the web components repository; and, in its
+source, `alert-severity.ts`, `alert-list.ts`, and the file names under `alert-icon/icons/`. The
+Figma library, the Storybook (a script shell that could not be read), and the full alert case
+(which lives in Figma) were not read. Nothing of it has been run here.
+
+"An open-source design system and guideline for building safe, efficient, and scalable interfaces
+in maritime and industrial workplaces." It is made by the Ocean Industries Concept Lab at the Oslo
+School of Architecture and Design, with an industry consortium,
+and has covered the bridges of ships since 2017. It is the most serious public design system for
+screens that people work at for hours, in every kind of light, where a missed alert costs more than
+a lost sale.
+
+- Site: https://www.openbridge.no
+- Web components: https://github.com/Ocean-Industries-Concept-Lab/openbridge-webcomponents
+- Figma library: https://www.figma.com/community/file/1468161149546275705
+- Alerts case (Figma): https://www.figma.com/community/file/1486019135013729331
+- License of the code: each version is AGPL-3.0 for 180 days, then also Apache-2.0. Before then,
+  commercial use takes a paid membership of its industry project. The guideline and site are
+  Apache-2.0 by their terms page; the name is a trademark.
+- Built with Lit, in shadow DOM, with generated wrappers for React, Vue, Angular, and Svelte;
+  Google's Material icons and Noto Sans.
+
+### Why it matters here
+
+The components here are for the web in general, and more and more for apps that agents build and
+people work in: dashboards, consoles, tools kept open all day. OpenBridge is a system for exactly
+that kind of screen, held to standards written for it: IMO's ergonomic criteria for bridge
+equipment, IEC 62288 for how navigation screens present information, and IEC 62923, Bridge Alert
+Management, for how alerts are ranked and answered. It shows what a design system has to carry
+once a page is not read and left but worked at, and it shows it on the web, as web components.
+
+It also differs from Oinam UI on almost every choice of how to build, which makes it a useful
+measure. It is Figma first, for designers, and Oinam UI is a guide first, for agents. It ships a
+package with a framework under it and four wrappers, and Oinam UI is plain files to copy, with no
+dependencies and no shadow DOM (`why.md`, under "No shadow DOM" and "No framework"). Its code is
+under a delayed license, and Oinam UI is MIT. So nothing is taken from it but ideas, and its
+values and code stay where they are.
+
+### What was taken, in 0.15.0
+
+- **Lighting, beside light and dark.** OpenBridge has four palettes, `bright`, `day`, `dusk`, and
+  `night`, set by `data-obc-theme` on `<html>`, and a dimming button in its top bar that switches
+  them. Oinam UI now has `lighting/bright.css` and `lighting/night.css`, set by `data-lighting` on
+  `<html>`, and `<onm-lighting>`, where day and dusk are the two themes it already had. The colors
+  are worked out here, from our own contrast rules; none are copied. Why is in `public/ui/why.md`,
+  under "Lighting, beside light and dark".
+- **Alerts that wait for an answer.** Its alerts have severities (alarm, warning, and caution, and
+  a newer set of levels from critical to diagnostic), states (unacknowledged, acknowledged,
+  silenced, and rectified), a priority order for sorting, counts with names for a screen reader,
+  and, in the alerts case, history, blocking, and shelving. Oinam UI now has
+  `patterns/alerts.html` and a rule in the guide: such an alert is never a toast, stays until it is
+  acknowledged and cleared, says its severity and its state in words, and is ordered by severity.
+  OpenBridge's alerts flash, at a tempo its source sets by severity and phase; the pattern does not flash, since flashing harms some
+  readers, and uses weight and order instead.
+- **A trade's own standards.** `public/ui/compliance.md` now has a section on standards that sit
+  on top of WCAG, with OpenBridge as the worked example.
+
+### What is left to weigh
+
+Each of these is a thought, not a decision.
+
+- **Component sizes.** It draws every component at one of four sizes, `regular`, `medium`,
+  `large`, and `xl`, set by a class on `<body>`. Why each size exists was not read.
+  Oinam UI's `--control` tokens and `levels/aaa.css` are halfway there; a size sheet would be a
+  variation of tokens alone.
+- **Visual snapshots and keyboard tests on every change.** Its README says keyboard navigation and accessibility are tested on every change, next to visual snapshots, and its repository keeps a baseline picture of each story. How a change that moves one is handled was not read. `tools/see.js` takes the pictures but compares nothing.
+- **Design cases.** It proves itself on whole jobs: propulsion, instruments, automation, small
+  screens, and alerts. The patterns here do this in miniature; a case is a pattern with its
+  reasons written out at length, and the evals in `evals/` are another way to the same end.
+- **A connector diagram.** Its repository has one, as Oinam UI has `<onm-flow>`. Not compared yet.

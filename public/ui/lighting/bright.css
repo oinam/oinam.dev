@@ -1,0 +1,40 @@
+/*
+ * Lighting: bright
+ * From Oinam UI at https://oinam.dev/ui/, under the MIT license.
+ *
+ * For a screen read in strong light: outdoors, by a window, under a site
+ * lamp. Glare washes out the middle of the scale first, so the ground goes to
+ * white, the ink to black, and the rules and edges darken until they still
+ * show through it.
+ *
+ * Link it after ui.css and any variation, and before levels/aaa.css. It does
+ * nothing until <html> asks for it, so a page can carry it and switch:
+ *
+ *   <link rel="stylesheet" href="/ui/lighting/bright.css" />
+ *   <html data-lighting="bright">         or let <onm-lighting> set it
+ *
+ * It is always light, whatever the theme. Its text reads at 7 to 1, which is
+ * AAA, at every level. The tones, hues, and accent keep
+ * their light values from Base or the variation, which already read at their
+ * contrasts on white; a test checks every color on /colors/.
+ */
+
+:root[data-lighting="bright"] {
+  color-scheme: light;
+
+  --color-1: #fff;
+  --color-2: #fff;
+  --color-9: #000;
+
+  /*
+   * Rules and the edges of cards, badges, and alerts are darker than Base's,
+   * so glare does not take them. The text steps are set here too, so a
+   * variation that shares them out its own way cannot leave them faint: 6
+   * stands at 5 to 1 on white, and 7 and 8 at 7 to 1 or better, at every level.
+   */
+  --color-4: color-mix(in oklab, var(--color-9) 20%, var(--color-1));
+  --color-5: color-mix(in oklab, var(--color-9) 36%, var(--color-1));
+  --color-6: color-mix(in oklab, var(--color-9) 46%, var(--color-1));
+  --color-7: color-mix(in oklab, var(--color-9) 62%, var(--color-1));
+  --color-8: color-mix(in oklab, var(--color-9) 76%, var(--color-1));
+}

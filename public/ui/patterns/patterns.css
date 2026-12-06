@@ -119,3 +119,9 @@ h2 {
     align-items: flex-start;
   }
 }
+
+/* An alert's own actions sit under its words, a little apart from them. */
+
+.alert-actions {
+  margin-top: var(--space-2);
+}

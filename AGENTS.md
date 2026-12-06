@@ -140,6 +140,11 @@ components; read this to change them.
   linked last and declared with `<meta name="onm-accessibility" content="AAA">`, takes a page to
   AAA where tokens can. A rule added to the standard that a program can check goes in the linter,
   and the contrast of every step, at both levels and in every color, is held by a test.
+- **Lighting, beside light and dark.** `public/ui/lighting/bright.css` and `night.css` are palettes
+  for the light a screen is read in, applied while `<html>` has `data-lighting`, and switched by
+  `<onm-lighting>`. Each sets its own ink, ground, and text steps, holds text at 7 to 1, and is
+  held there by a test; night sets every color. Why is in `public/ui/why.md`, under "Lighting,
+  beside light and dark".
 - **Base, and variations of it.** The values in `tokens.css` are Base, the default design. A
   variation is a new look made by changing tokens and nothing else, kept in a stylesheet of its
   own. A change that tokens cannot express is a change to Base, and is made here.

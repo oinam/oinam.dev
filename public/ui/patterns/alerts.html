@@ -1,0 +1,203 @@
+<!doctype html>
+<!--
+  Pattern: Alerts that need an answer
+
+  Some messages cannot be shown and let go: a mooring line has parted, a pump
+  has stopped. They stay until a person says they have seen them, and stay
+  after that until what caused them is put right. This page is where they
+  live.
+
+  The title and the heading count what is waiting, in words, so the count is
+  read in a tab, and by a screen reader, before anything else. Then the alerts
+  in three groups, in the order they ask for attention: those no one has
+  acknowledged, those acknowledged and still active, and those cleared today,
+  as a plain table to look back on.
+
+  Within a group, the most severe comes first, then the newest. Severity has
+  three steps, and each is said in words and drawn by weight, never by color
+  alone: an alarm is turned over, a warning has a heavy frame, and a caution
+  is a note. Each alert says its state in a sentence, with the time and the
+  person, so nothing depends on an icon. Nothing flashes; a page that must
+  catch the eye uses weight and order, and sound if the app has one, since
+  flashing harms some readers and is barred above three times a second.
+
+  An alert that needs acknowledging is never a toast: a toast goes away by
+  itself. A toast says only that a press worked. On a live page, a script
+  adds a new alert at the top of its group with role="alert", so it is said
+  at once; the ones already on the page are not said again.
+
+  This is one page of a made-up harbor office, at night: it is meant to be
+  seen with the night lighting as well. The places, people, and boats are
+  invented. Take the structure, not the words.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Alerts that need an answer: 2 to acknowledge - Harbor office</title>
+    <meta name="robots" content="noindex" />
+
+    <link rel="stylesheet" href="../ui.css" />
+    <link rel="stylesheet" href="../lighting/bright.css" />
+    <link rel="stylesheet" href="../lighting/night.css" />
+    <link rel="stylesheet" href="patterns.css" />
+    <script src="../theme-init.js"></script>
+    <script type="module" src="../ui.js"></script>
+  </head>
+
+  <body>
+    <header class="bar">
+      <onm-wrap>
+        <onm-row justify="between">
+          <a class="bar-name" href="./">Harbor office</a>
+          <nav aria-label="Main">
+            <onm-row gap="4">
+              <a href="dashboard.html">Today</a>
+              <a href="table.html">Berths</a>
+              <a href="alerts.html" aria-current="page">Alerts</a>
+            </onm-row>
+          </nav>
+        </onm-row>
+      </onm-wrap>
+    </header>
+
+    <main>
+      <onm-wrap>
+        <onm-stack class="page" gap="12">
+          <onm-stack gap="3">
+            <p class="onm-eyebrow">On watch: Tomas Lind, until 06:00</p>
+            <h1>Two alerts to acknowledge, and one of them is an alarm</h1>
+            <p class="onm-lede">
+              One more is acknowledged and still active. Four were cleared since midnight.
+            </p>
+          </onm-stack>
+
+          <section aria-labelledby="new-title">
+            <onm-stack gap="4">
+              <h2 id="new-title">Not yet acknowledged</h2>
+              <onm-stack gap="3">
+                <onm-alert variant="danger" tone="danger" role="note">
+                  <strong>Alarm: a mooring line has parted on Kestrel, berth E 11</strong>
+                  <p>Raised at 02:41 by the load cell on the bow line. Not yet acknowledged.</p>
+                  <onm-row class="alert-actions" gap="2">
+                    <button
+                      class="onm-button"
+                      data-size="small"
+                      type="button"
+                      data-toast="Acknowledged: the line on Kestrel"
+                    >
+                      Acknowledge
+                    </button>
+                    <a class="onm-button" data-variant="ghost" data-size="small" href="table.html">
+                      Open berth E 11
+                    </a>
+                  </onm-row>
+                </onm-alert>
+
+                <onm-alert variant="warning" tone="warning" role="note">
+                  <strong
+                    >Warning: the bilge pump on the fuel pontoon has run for 20 minutes</strong
+                  >
+                  <p>Raised at 02:15. It usually runs for two. Not yet acknowledged.</p>
+                  <onm-row class="alert-actions" gap="2">
+                    <button
+                      class="onm-button"
+                      data-variant="outline"
+                      data-size="small"
+                      type="button"
+                      data-toast="Acknowledged: the bilge pump"
+                    >
+                      Acknowledge
+                    </button>
+                  </onm-row>
+                </onm-alert>
+              </onm-stack>
+            </onm-stack>
+          </section>
+
+          <section aria-labelledby="active-title">
+            <onm-stack gap="4">
+              <h2 id="active-title">Acknowledged, still active</h2>
+              <onm-alert role="note">
+                <strong>Caution: the light on the north pier head is out</strong>
+                <p>
+                  Raised at 23:58, acknowledged at 00:04 by Tomas Lind. Shelved until the
+                  electrician comes at 08:00; it comes back then if the light is still out.
+                </p>
+              </onm-alert>
+            </onm-stack>
+          </section>
+
+          <section aria-labelledby="cleared-title">
+            <onm-stack gap="4">
+              <h2 id="cleared-title">Cleared since midnight</h2>
+              <onm-table>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Alert</th>
+                      <th scope="col">Severity</th>
+                      <th scope="col">Raised</th>
+                      <th scope="col">Acknowledged</th>
+                      <th scope="col">Cleared</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">Shore power tripped on pontoon D</th>
+                      <td>Warning</td>
+                      <td><code>01:52</code></td>
+                      <td><code>01:53</code>, Tomas Lind</td>
+                      <td><code>02:05</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Gate 2 left open</th>
+                      <td>Caution</td>
+                      <td><code>01:10</code></td>
+                      <td><code>01:12</code>, Tomas Lind</td>
+                      <td><code>01:20</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Wind over 30 knots at the harbor mouth</th>
+                      <td>Warning</td>
+                      <td><code>00:30</code></td>
+                      <td><code>00:31</code>, Tomas Lind</td>
+                      <td><code>01:45</code></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Camera 4 offline</th>
+                      <td>Caution</td>
+                      <td><code>00:12</code></td>
+                      <td><code>00:15</code>, Tomas Lind</td>
+                      <td><code>00:40</code></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </onm-table>
+            </onm-stack>
+          </section>
+
+          <aside aria-labelledby="lighting-title">
+            <onm-stack gap="3">
+              <h2 id="lighting-title">Lighting</h2>
+              <onm-lighting>
+                <onm-field>
+                  <label for="lighting">The light this screen is read in</label>
+                  <select class="onm-input" id="lighting" aria-describedby="lighting-help">
+                    <option value="auto">Follow the system</option>
+                    <option value="bright">Bright, for strong light</option>
+                    <option value="light">Day</option>
+                    <option value="dark">Dusk</option>
+                    <option value="night">Night, for the dark</option>
+                  </select>
+                  <small id="lighting-help">At night, turn the screen down too.</small>
+                </onm-field>
+              </onm-lighting>
+            </onm-stack>
+          </aside>
+        </onm-stack>
+      </onm-wrap>
+    </main>
+  </body>
+</html>

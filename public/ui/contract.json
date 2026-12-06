@@ -154,6 +154,10 @@
       "attributes": {},
       "contains": ["pre"]
     },
+    "onm-lighting": {
+      "component": "lighting",
+      "attributes": {}
+    },
     "onm-theme": {
       "component": "theme",
       "attributes": {

@@ -1,8 +1,8 @@
 /*
  * From Oinam UI at https://oinam.dev/ui/, under the MIT license.
  *
- * Sets the theme before first paint, so a stored choice never flashes the
- * wrong one. Load it in the <head> as a plain script, not a module:
+ * Sets the theme, and the lighting if one was chosen, before first paint, so
+ * a stored choice never flashes the wrong one. Load it in the <head> as a plain script, not a module:
  *
  *   <script src="/ui/theme-init.js"></script>
  *
@@ -11,8 +11,10 @@
  */
 (function () {
   let stored = null;
+  let lighting = null;
   try {
     stored = localStorage.getItem("theme");
+    lighting = localStorage.getItem("lighting");
   } catch {
     // Storage is blocked: fall through to the system setting.
   }
@@ -22,4 +24,8 @@
   const dark = chosen ? chosen === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
   document.documentElement.dataset.themeChoice = chosen ?? "auto";
+
+  // Bright and night, from <onm-lighting>. Their sheets do the rest.
+  if (lighting === "bright" || lighting === "night")
+    document.documentElement.dataset.lighting = lighting;
 })();

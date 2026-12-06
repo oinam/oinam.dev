@@ -1,6 +1,6 @@
 {
   "name": "Oinam UI",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "A design system in plain HTML, CSS, and JavaScript: custom elements for structure, native elements for the work, and no framework or build step.",
   "design": "Base",
   "variations": "https://oinam.dev/garden/variations.json",
@@ -35,6 +35,18 @@
       "standard": "WCAG 2.2",
       "files": ["levels/aaa.css"],
       "note": "Base is AA. Link this last, after any variation, and declare it with <meta name=\"onm-accessibility\" content=\"AAA\">; see accessibility.md."
+    }
+  ],
+  "lighting": [
+    {
+      "name": "bright",
+      "files": ["lighting/bright.css"],
+      "note": "For strong light. Link it after ui.css and any variation, before levels/aaa.css; it applies while <html> has data-lighting=\"bright\". See components/lighting.md."
+    },
+    {
+      "name": "night",
+      "files": ["lighting/night.css"],
+      "note": "For the dark. Link it after ui.css and any variation, before levels/aaa.css; it applies while <html> has data-lighting=\"night\". See components/lighting.md."
     }
   ],
   "icons": {
@@ -120,6 +132,12 @@
         "title": "A dashboard",
         "file": "patterns/dashboard.html",
         "shows": "A sentence that says what matters now, what needs a decision, and the figures beside it. No charts."
+      },
+      {
+        "name": "alerts",
+        "title": "Alerts that need an answer",
+        "file": "patterns/alerts.html",
+        "shows": "Alerts that wait for an answer: counted in the title, grouped by state, ordered by severity, each state said in words. Nothing flashes."
       }
     ]
   },
@@ -438,6 +456,15 @@
       "script": true,
       "description": "Adds a copy button to a block of code.",
       "doc": "components/copy.md"
+    },
+    {
+      "name": "lighting",
+      "title": "Lighting",
+      "use": "<onm-lighting>",
+      "files": ["lighting.js", "theme-init.js"],
+      "script": true,
+      "description": "A choice of palette for the light a screen is read in: bright, day, dusk, or night.",
+      "doc": "components/lighting.md"
     },
     {
       "name": "theme",

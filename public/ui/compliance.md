@@ -64,6 +64,19 @@ system cannot write it, but it gives most of what goes in it: the level, the tab
 what in `accessibility.md`, and the record of the checks a page passed. Test with people and with
 screen readers before you sign one.
 
+### Standards of a trade
+
+Some work answers to a standard of its own on top of WCAG. A ship's bridge, for one, answers to
+IMO's ergonomic criteria for bridge equipment, MSC/Circ.982, to IEC 62288 for how navigation
+screens present information, and to IEC 62923, Bridge Alert Management, for how alerts are ranked
+and answered. Other trades have theirs. Such standards ask what WCAG does not: how an alert is
+ranked, acknowledged, and cleared, and how a screen reads in every light it is used in.
+The system gives two parts of that, the lighting sheets and the pattern for alerts that need an
+answer, `patterns/alerts.html`. It gives no claim of conformance to any of them. Read the standard,
+map each of its clauses to what the page does, as `accessibility.md` does for WCAG, and test on
+the equipment, in the light, it will be used in. OpenBridge, an open design system for ships'
+bridges, is a worked example of a design system answering to such standards.
+
 ## Security
 
 - **A strict content policy works.** The system writes no script and no style into a page, and

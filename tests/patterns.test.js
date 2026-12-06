@@ -64,10 +64,15 @@ for (const { name, title, file } of pages) {
     const sheets = nodes.filter((node) => node.tag === "link" && node.attrs.rel === "stylesheet");
     const scripts = nodes.filter((node) => node.tag === "script");
 
+    // The lighting sheets are the system's too, and go between the two, as they would after a
+    // variation.
     assert.deepEqual(
-      sheets.map((node) => node.attrs.href),
+      sheets
+        .map((node) => node.attrs.href)
+        .filter((href) => !/^\.\.\/lighting\/(bright|night)\.css$/.test(href)),
       ["../ui.css", "patterns.css"],
     );
+    assert.equal(sheets.at(-1)?.attrs.href, "patterns.css");
     assert.deepEqual(
       scripts.map((node) => node.attrs.src),
       ["../theme-init.js", "../ui.js"],
