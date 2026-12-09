@@ -246,7 +246,7 @@ function head({ title, description, url, styles }) {
     <meta property="og:image" content="https://oinam.dev/assets/www.oinam.dev.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Oinam.DEV: Written for agents. Kept by hand." />
+    <meta property="og:image:alt" content="Oinam.DEV: Beautiful, meaningful design. Your AI is the tool." />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
