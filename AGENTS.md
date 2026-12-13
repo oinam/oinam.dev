@@ -68,9 +68,9 @@ push to `main` deploys it. How the Cloudflare zone around it is set up, and why,
   address written out. Keep that sentence on the page whatever else changes; a test checks for it.
 - **Static.** No build step, no framework, no server code, and no third-party requests. A page is a
   file. Reach for Cloudflare's dynamic features only when a static file cannot do the job.
-- **Fast.** The reader's own fonts for text, and Alumni Sans, one small file served from here, for
-  headings (the garden and Play keep Base's fonts, since they show it). That font is the site's
-  own; the components never carry it. One stylesheet, and as
+- **Fast.** DM Serif Display for headings and DM Sans for text, small files served from here, the
+  pair brajeshwar.com wears (the garden and Play keep Base's fonts, since they show it). Those
+  fonts are the site's own; the components never carry them. One stylesheet, and as
   little script as a page can get by on. Scripts enhance; no content waits on them.
 - **Open.** No accounts, and nothing behind a sign-in.
 - **Crafted.** Write it the way a veteran programmer would at leisure, over a period of time:

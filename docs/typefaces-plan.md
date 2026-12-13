@@ -6,13 +6,14 @@ recommendation.
 
 ## Where this starts
 
-- **Decided: the site wears Alumni Sans.** Since 2026-11-29, oinam.dev sets its headings in
-  Alumni Sans, the file oinam.com serves: a tall, condensed sans, Latin, upright, every weight
-  from 100 to 900, 22 KB, set at 300 with `size-adjust: 135%`. It replaced Fraunces, the serif the
-  site wore from 2026-11-27, which is in the git history. It lives in
-  `public/assets/fonts/alumni-sans/` as the site's own font, not the system's, and is preloaded
-  with `font-display: optional`, so a page never changes fonts while it is read. The garden and
-  Play keep Base's fonts, because they show Base.
+- **Decided: the site wears brajeshwar.com's pair.** Since 2026-12-13, oinam.dev sets its
+  headings in DM Serif Display and its text in DM Sans, the files brajeshwar.com serves: Latin,
+  DM Serif Display at its one weight, 400, and DM Sans upright and italic, weights 300 to 700,
+  about 54 KB for the two upright files. It replaced Alumni Sans (from 2026-11-29), which replaced
+  Fraunces (from 2026-11-27); both are in the git history. The pair lives in
+  `public/assets/fonts/` as the site's own fonts, not the system's, and the upright files are
+  preloaded with `font-display: optional`, so a page never changes fonts while it is read. The
+  garden and Play keep Base's fonts, because they show Base.
 - **Decided: fonts are an add-on, as colors are.** Base uses the reader's own fonts and downloads
   none, and a project that uses the system does not carry the site's font. A custom font is the
   user's to add, on top of Base, the way a color is.
@@ -36,7 +37,7 @@ comes from here is always open, free, and distributable.
   and stylesheet from it, as `mise run colors` does, and a test fails when the list and the pages
   disagree.
 - **The number is the address; the name is for reading.** `/typefaces/2/` and
-  `/typefaces/2/alumni-sans/` are one page, by the same rewrite the colors use. Numbers count from 1,
+  `/typefaces/2/dm-sans/` are one page, by the same rewrite the colors use. Numbers count from 1,
   and Base, the reader's own fonts, is 1.
 - **Each typeface's page** shows it set at every step of the type scale, in light and in dark, at
   its sizes in Base's headings, text, or code; its license and source; its file size; and how to
@@ -58,7 +59,7 @@ The tests hold every entry to these, as they hold every color to its contrast:
   beside the font. No font is linked from another site.
 - **Trimmed, and the trim written down.** Only what its role uses: Latin to begin with, upright
   unless the role needs italic, and the weights Base sets that role in. The steps that made the
-  file are recorded, as oinam.com's `docs/fonts.md` records Alumni Sans's, so anyone can make it
+  file are recorded, as brajeshwar.com's `_sass/fonts.scss` records DM Sans's, so anyone can make it
   again from the original.
 - **Small.** A budget per file, say 60 KB, which every current font meets. A typeface over it is
   trimmed further or left out.
@@ -70,8 +71,8 @@ The tests hold every entry to these, as they hold every color to its contrast:
 
 ## In order
 
-1. Done: Alumni Sans on the site's headings, as the site's own font (after Fraunces).
-2. Write `typefaces.json` with the five fonts there are, Alumni Sans among them, and the script and
+1. Done: the site's own fonts, now DM Serif Display and DM Sans (after Fraunces and Alumni Sans).
+2. Write `typefaces.json` with the fonts there are, the site's own among them, and the script and
    tests that make the pages from it. Base is 1.
 3. Make Play and the garden read the list.
 4. Add typefaces only through the gate, a few at a time, each with its trim written down.

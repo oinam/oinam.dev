@@ -1,24 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
   <title>Oinam</title>
   <!--
-    The Oinam mark: a slashed O, the sign for a diameter, cut out of a square.
+    The Oinam mark: a slashed O, the sign for a diameter.
 
-    It is drawn from its geometry, as measured from the original artwork. The O
-    is two ellipses about the center of a 600 by 600 square: its outside is 252.4
-    by 196.5, turned 114.9 degrees, and its counter is 224.5 by 106.5, turned 105
-    degrees. The slash is a bar 69.4 wide through the center, rising at 49.7
-    degrees. The four paths are what is left of the square: a corner on each side
-    of the slash, and the two halves of the counter. The slash's four corners
-    are rounded, radius 8, tangent to its edges (2026-11-23).
+    This is the mark as oinam.com's header shows it: inverted, the slashed O
+    alone, with no square around it. The square is drawn and the usual mark laid
+    over it; with the even-odd rule, what is left is the letter itself. The path
+    is copied from oinam.com, where it is drawn from the original artwork's
+    geometry: two ellipses about the center of a 600 by 600 square (252.4 by
+    196.5 turned 114.9 degrees, and 224.5 by 106.5 turned 105 degrees), and a
+    bar 69.4 wide through the center, rising at 49.7 degrees, its four corners
+    rounded, radius 8 (2026-11-23).
 
     It is drawn in currentColor, so it takes the color of the text around it.
     Pages reference it instead of repeating it:
     <svg viewBox="0 0 600 600"><use href="/assets/logo.svg#mark" /></svg>
   -->
   <g id="mark" fill="currentColor">
-    <path d="M17.35 600A8 8 0 0 1 11.25 586.83L119.87 458.75A252.4 196.5 114.9 0 1 434.34 87.94L506.52 2.83A8 8 0 0 1 512.62 0L0 0L0 600Z" />
-    <path d="M181.87 385.65A224.5 106.5 105 0 1 401.87 126.23Z" />
-    <path d="M87.38 600A8 8 0 0 0 93.48 597.17L165.66 512.06A252.4 196.5 114.9 0 0 480.13 141.25L588.75 13.17A8 8 0 0 0 582.65 0L600 0L600 600Z" />
-    <path d="M198.13 473.77A224.5 106.5 105 0 0 418.13 214.35Z" />
+    <path
+      fill-rule="evenodd"
+      d="M0 0H600V600H0Z M600.00 600.00L87.38 600.00C89.73 600.00 91.96 598.97 93.48 597.17L165.82 511.87C174.29 518.61 183.66 524.27 193.73 528.94C292.17 574.63 419.54 509.17 478.23 382.73C517.94 297.19 516.04 205.66 480.05 141.34L588.75 13.17C593.16 7.98 589.46 0.00 582.65 0.00L600.00 0.00ZM402.87 327.56C370.78 447.33 298.71 532.07 241.90 516.85C223.09 511.81 208.32 496.45 198.23 473.66L418.03 214.48C418.47 248.89 413.56 287.65 402.87 327.56ZM358.10 83.15C376.91 88.19 391.68 103.55 401.77 126.34L181.97 385.52C181.53 351.11 186.44 312.35 197.13 272.44C229.22 152.67 301.29 67.93 358.10 83.15ZM506.52 2.83L434.18 88.13C425.71 81.39 416.34 75.73 406.27 71.06C307.83 25.37 180.46 90.83 121.77 217.27C82.06 302.81 83.96 394.34 119.95 458.66L11.25 586.83C6.84 592.02 10.54 600.00 17.35 600.00L0.00 600.00L0.00 0.00L512.62 0.00C510.27 0.00 508.04 1.03 506.52 2.83Z"
+    />
   </g>
 </svg>

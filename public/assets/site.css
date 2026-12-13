@@ -11,46 +11,64 @@
 }
 
 /*
- * Alumni Sans, for the site's headings: tall and condensed, at weight 300.
- * It is the file oinam.com serves: Latin, upright, every weight from 100 to
- * 900, 22 KB. The text stays in the reader's own fonts.
+ * The site's own fonts, the pair brajeshwar.com wears: DM Serif Display for
+ * the headings and DM Sans for the text. Code stays in the reader's own
+ * monospace. These are the files brajeshwar.com serves, Latin with the few
+ * extra letters its posts use, cut down as its _sass/fonts.scss records:
  *
- * This font is the site's, not the system's. Base downloads no font; a font
+ * - DM Serif Display has one weight, 400, and no italic here; a heading is
+ *   never italic, and an em inside one is slanted by the browser.
+ * - DM Sans is variable, with its optical size pinned at 14 and its weight
+ *   clamped to 300-700. [warning] A weight outside that range is drawn at the
+ *   nearest end of it; re-cut the file before asking for one.
+ *
+ * These fonts are the site's, not the system's. Base downloads no font; a font
  * is something a project adds on top, as it adds a color.
  *
- * Its letters are narrow and small for their size, so size-adjust draws them
- * a third larger, and a heading stands as tall at the same step of the scale.
- *
- * No flash: every page preloads the file, and font-display: optional lets the
- * browser use it only if it is there before the page is first drawn. If it is
- * late, that page keeps the fallback rather than change fonts while it is
- * read; the next page has it from the cache.
+ * No flash: every page preloads the two upright files, and font-display:
+ * optional lets the browser use a font only if it is there before the page is
+ * first drawn. If it is late, that page keeps the fallback rather than change
+ * fonts while it is read; the next page has it from the cache. The italic is
+ * the largest file and not every page has emphasis, so it is not preloaded
+ * and comes when a page first asks for it.
  *
  * The garden and Play show the components' own designs, Base among them, so
  * their pages are marked data-base-fonts and keep Base's fonts.
  *
- * Alumni Sans is under the SIL Open Font License; see fonts/alumni-sans/license.txt.
+ * Both are under the SIL Open Font License; see license.txt beside each file.
  */
 
 @font-face {
-  font-family: "Alumni Sans";
+  font-family: "DM Serif Display";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400;
   font-display: optional;
-  size-adjust: 135%;
-  src: url("/assets/fonts/alumni-sans/alumni-sans.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
-    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url("/assets/fonts/dm-serif-display/dm-serif-display.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/dm-sans/dm-sans.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: optional;
+  src: url("/assets/fonts/dm-sans/dm-sans-italic.woff2") format("woff2");
 }
 
 :root:not([data-base-fonts]) {
-  --font-heading:
-    "Alumni Sans", "Avenir Next Condensed", "Arial Narrow", sans-serif-condensed, var(--font-sans);
+  --font-heading: "DM Serif Display", var(--font-serif);
+  --font-body: "DM Sans", var(--font-sans);
 }
 
 :root:not([data-base-fonts]) :is(h1, h2, h3, h4) {
-  font-weight: 300;
+  font-weight: 400;
 }
 
 body {
