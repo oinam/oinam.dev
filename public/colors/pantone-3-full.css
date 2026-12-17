@@ -1,0 +1,32 @@
+/*
+ * Bright, label palette 3 of Oinam UI, at full strength
+ * https://oinam.dev/colors/pantone/#palette-3
+ *
+ * Six colors for <onm-badge hue="1"> to <onm-badge hue="6">, worked out from
+ * Pantone Colors of the Year and adjusted so that each text reads at 7 to 1 on
+ * its own fill. They are not Pantone's values, and Pantone has no part in them.
+ *
+ *   1  Ultra Violet, 18-3838
+ *   2  Emerald, 17-5641
+ *   3  Fuchsia Rose, 17-2031
+ *   4  Mimosa, 14-0848
+ *   5  Classic Blue, 19-4052
+ *   6  Tangerine Tango, 17-1463
+ *
+ * Link it after the components. Set a text only on its own fill.
+ */
+
+:root {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.3% 0.103 296.6deg);
+  --color-hue-2: oklch(18.1% 0.031 167.8deg);
+  --color-hue-2-fill: oklch(68.8% 0.118 169.6deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(48.7% 0.172 0.8deg);
+  --color-hue-4: oklch(17.9% 0.029 81.3deg);
+  --color-hue-4-fill: oklch(83.1% 0.131 83.9deg);
+  --color-hue-5: oklch(100% 0 0deg);
+  --color-hue-5-fill: oklch(40.9% 0.106 250.2deg);
+  --color-hue-6: oklch(100% 0 0deg);
+  --color-hue-6-fill: oklch(48.5% 0.179 32.7deg);
+}

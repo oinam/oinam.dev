@@ -1,0 +1,32 @@
+/*
+ * Earth, label palette 4 of Oinam UI, at full strength
+ * https://oinam.dev/colors/pantone/#palette-4
+ *
+ * Six colors for <onm-badge hue="1"> to <onm-badge hue="6">, worked out from
+ * Pantone Colors of the Year and adjusted so that each text reads at 7 to 1 on
+ * its own fill. They are not Pantone's values, and Pantone has no part in them.
+ *
+ *   1  Blue Iris, 18-3943
+ *   2  Blue Turquoise, 15-5217
+ *   3  Marsala, 18-1438
+ *   4  Greenery, 15-0343
+ *   5  Cerulean, 15-4020
+ *   6  Sand Dollar, 13-1106
+ *
+ * Link it after the components. Set a text only on its own fill.
+ */
+
+:root {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.8% 0.107 281.5deg);
+  --color-hue-2: oklch(18.1% 0.031 191deg);
+  --color-hue-2-fill: oklch(70.1% 0.088 193.4deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(47.1% 0.096 23.1deg);
+  --color-hue-4: oklch(18% 0.029 127.4deg);
+  --color-hue-4-fill: oklch(70.6% 0.137 127.6deg);
+  --color-hue-5: oklch(17.8% 0.03 251.1deg);
+  --color-hue-5-fill: oklch(76.8% 0.052 249.4deg);
+  --color-hue-6: oklch(17.9% 0.03 60.7deg);
+  --color-hue-6-fill: oklch(85.8% 0.028 63.9deg);
+}

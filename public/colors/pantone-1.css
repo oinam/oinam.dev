@@ -1,0 +1,32 @@
+/*
+ * Recent, label palette 1 of Oinam UI, as a tint
+ * https://oinam.dev/colors/pantone/#palette-1
+ *
+ * Six colors for <onm-badge hue="1"> to <onm-badge hue="6">, worked out from
+ * Pantone Colors of the Year and adjusted so that each text reads at 7 to 1 on
+ * its own fill. They are not Pantone's values, and Pantone has no part in them.
+ *
+ *   1  Very Peri, 17-3938
+ *   2  Aqua Splash, 14-4812
+ *   3  Viva Magenta, 18-1750
+ *   4  Greenery, 15-0343
+ *   5  Illuminating, 13-0647
+ *   6  Mocha Mousse, 17-1230
+ *
+ * Link it after the components. Set a text only on its own fill.
+ */
+
+:root {
+  --color-hue-1: light-dark(oklch(40.4% 0.106 281.9deg), oklch(79.1% 0.105 281.3deg));
+  --color-hue-1-fill: light-dark(oklch(91.1% 0.042 281.1deg), oklch(30% 0.054 282.7deg));
+  --color-hue-2: light-dark(oklch(39.5% 0.067 199.1deg), oklch(78.6% 0.073 199.1deg));
+  --color-hue-2-fill: light-dark(oklch(91% 0.044 198.1deg), oklch(29.9% 0.036 201.2deg));
+  --color-hue-3: light-dark(oklch(41.5% 0.15 13.3deg), oklch(79.5% 0.117 14.1deg));
+  --color-hue-3-fill: light-dark(oklch(91% 0.045 14.6deg), oklch(30.1% 0.07 14.3deg));
+  --color-hue-4: light-dark(oklch(39.6% 0.1015 127.55deg), oklch(78.4% 0.136 127.6deg));
+  --color-hue-4-fill: light-dark(oklch(91% 0.08 127.8deg), oklch(30% 0.069 127.6deg));
+  --color-hue-5: light-dark(oklch(40% 0.082 100.1deg), oklch(78.6% 0.15 100.7deg));
+  --color-hue-5-fill: light-dark(oklch(90.9% 0.079 99.9deg), oklch(30% 0.061 100deg));
+  --color-hue-6: light-dark(oklch(40% 0.064 44.7deg), oklch(79.1% 0.063 46.3deg));
+  --color-hue-6-fill: light-dark(oklch(91% 0.038 44.9deg), oklch(30% 0.031 45deg));
+}

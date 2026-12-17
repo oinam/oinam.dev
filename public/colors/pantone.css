@@ -1,0 +1,268 @@
+/*
+ * The label palettes, each scoped to its samples on /colors/pantone/. Written
+ * by scripts/pantone.js from pantone.json; do not edit it.
+ */
+
+[data-palette="1"][data-strength="tint"] {
+  --color-hue-1: light-dark(oklch(40.4% 0.106 281.9deg), oklch(79.1% 0.105 281.3deg));
+  --color-hue-1-fill: light-dark(oklch(91.1% 0.042 281.1deg), oklch(30% 0.054 282.7deg));
+  --color-hue-2: light-dark(oklch(39.5% 0.067 199.1deg), oklch(78.6% 0.073 199.1deg));
+  --color-hue-2-fill: light-dark(oklch(91% 0.044 198.1deg), oklch(29.9% 0.036 201.2deg));
+  --color-hue-3: light-dark(oklch(41.5% 0.15 13.3deg), oklch(79.5% 0.117 14.1deg));
+  --color-hue-3-fill: light-dark(oklch(91% 0.045 14.6deg), oklch(30.1% 0.07 14.3deg));
+  --color-hue-4: light-dark(oklch(39.6% 0.1015 127.55deg), oklch(78.4% 0.136 127.6deg));
+  --color-hue-4-fill: light-dark(oklch(91% 0.08 127.8deg), oklch(30% 0.069 127.6deg));
+  --color-hue-5: light-dark(oklch(40% 0.082 100.1deg), oklch(78.6% 0.15 100.7deg));
+  --color-hue-5-fill: light-dark(oklch(90.9% 0.079 99.9deg), oklch(30% 0.061 100deg));
+  --color-hue-6: light-dark(oklch(40% 0.064 44.7deg), oklch(79.1% 0.063 46.3deg));
+  --color-hue-6-fill: light-dark(oklch(91% 0.038 44.9deg), oklch(30% 0.031 45deg));
+}
+
+[data-palette="1"][data-strength="full"] {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.7% 0.105 281.5deg);
+  --color-hue-2: oklch(17.8% 0.03 202.6deg);
+  --color-hue-2-fill: oklch(80.5% 0.073 199.1deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(48.6% 0.182 13.9deg);
+  --color-hue-4: oklch(18% 0.029 127.4deg);
+  --color-hue-4-fill: oklch(70.6% 0.137 127.6deg);
+  --color-hue-5: oklch(18.1% 0.03 99.6deg);
+  --color-hue-5-fill: oklch(89.6% 0.161 100.6deg);
+  --color-hue-6: oklch(17.9% 0.03 47.1deg);
+  --color-hue-6-fill: oklch(70.5% 0.063 44.6deg);
+}
+
+[data-palette="2"][data-strength="tint"] {
+  --color-hue-1: light-dark(oklch(41.1% 0.127 337.1deg), oklch(79.5% 0.126 337.4deg));
+  --color-hue-1-fill: light-dark(oklch(91% 0.063 336.9deg), oklch(29.9% 0.063 336.8deg));
+  --color-hue-2: light-dark(oklch(39.44% 0.0668 196.23deg), oklch(78.5% 0.073 195.8deg));
+  --color-hue-2-fill: light-dark(oklch(91% 0.044 196.4deg), oklch(30.12% 0.0375 195.34deg));
+  --color-hue-3: light-dark(oklch(39.9% 0.051 17.8deg), oklch(79.6% 0.05 18.3deg));
+  --color-hue-3-fill: light-dark(oklch(91% 0.03 20.3deg), oklch(30.1% 0.026 18.7deg));
+  --color-hue-4: light-dark(oklch(40% 0.081 84deg), oklch(79% 0.131 84.1deg));
+  --color-hue-4-fill: light-dark(oklch(91% 0.079 84.7deg), oklch(30.1% 0.06 84.3deg));
+  --color-hue-5: light-dark(oklch(39.9% 0.064 263deg), oklch(79% 0.063 262.8deg));
+  --color-hue-5-fill: light-dark(oklch(91% 0.037 262.1deg), oklch(30% 0.032 261.7deg));
+  --color-hue-6: light-dark(oklch(40.5% 0.092 50.7deg), oklch(79.6% 0.091 51.7deg));
+  --color-hue-6-fill: light-dark(oklch(91% 0.052 50deg), oklch(30% 0.045 51.2deg));
+}
+
+[data-palette="2"][data-strength="full"] {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(47.7% 0.127 337.4deg);
+  --color-hue-2: oklch(18.1% 0.031 194.8deg);
+  --color-hue-2-fill: oklch(77.3% 0.073 195.7deg);
+  --color-hue-3: oklch(18% 0.03 20.4deg);
+  --color-hue-3-fill: oklch(87.8% 0.051 18.2deg);
+  --color-hue-4: oklch(17.9% 0.029 81.3deg);
+  --color-hue-4-fill: oklch(83.1% 0.131 83.9deg);
+  --color-hue-5: oklch(17.9% 0.031 263.3deg);
+  --color-hue-5-fill: oklch(73.2% 0.063 262.3deg);
+  --color-hue-6: oklch(17.9% 0.031 50.8deg);
+  --color-hue-6-fill: oklch(85.2% 0.091 51.4deg);
+}
+
+[data-palette="3"][data-strength="tint"] {
+  --color-hue-1: light-dark(oklch(40.5% 0.102 296.4deg), oklch(79.4% 0.104 296.5deg));
+  --color-hue-1-fill: light-dark(oklch(90.9% 0.048 297.2deg), oklch(29.9% 0.051 296.4deg));
+  --color-hue-2: light-dark(oklch(39.4% 0.077 170.5deg), oklch(78.1% 0.118 170deg));
+  --color-hue-2-fill: light-dark(oklch(90.9% 0.071 170.2deg), oklch(30% 0.059 169.7deg));
+  --color-hue-3: light-dark(oklch(41.6% 0.15 1deg), oklch(80% 0.121 1.1deg));
+  --color-hue-3-fill: light-dark(oklch(91.1% 0.048 1.7deg), oklch(30.1% 0.069 0.7deg));
+  --color-hue-4: light-dark(oklch(40% 0.081 84deg), oklch(79% 0.131 84.1deg));
+  --color-hue-4-fill: light-dark(oklch(91% 0.079 84.7deg), oklch(30.1% 0.06 84.3deg));
+  --color-hue-5: light-dark(oklch(39.91% 0.1065 250.58deg), oklch(79% 0.106 249.7deg));
+  --color-hue-5-fill: light-dark(oklch(90.9% 0.044 250.4deg), oklch(29.9% 0.053 250.9deg));
+  --color-hue-6: light-dark(oklch(41.5% 0.15 32.8deg), oklch(79.4% 0.118 32.6deg));
+  --color-hue-6-fill: light-dark(oklch(91% 0.046 33.1deg), oklch(30% 0.071 31.8deg));
+}
+
+[data-palette="3"][data-strength="full"] {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.3% 0.103 296.6deg);
+  --color-hue-2: oklch(18.1% 0.031 167.8deg);
+  --color-hue-2-fill: oklch(68.8% 0.118 169.6deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(48.7% 0.172 0.8deg);
+  --color-hue-4: oklch(17.9% 0.029 81.3deg);
+  --color-hue-4-fill: oklch(83.1% 0.131 83.9deg);
+  --color-hue-5: oklch(100% 0 0deg);
+  --color-hue-5-fill: oklch(40.9% 0.106 250.2deg);
+  --color-hue-6: oklch(100% 0 0deg);
+  --color-hue-6-fill: oklch(48.5% 0.179 32.7deg);
+}
+
+[data-palette="4"][data-strength="tint"] {
+  --color-hue-1: light-dark(oklch(40.4% 0.108 281.1deg), oklch(79.1% 0.106 280.7deg));
+  --color-hue-1-fill: light-dark(oklch(91.1% 0.044 281.2deg), oklch(29.9% 0.054 281.2deg));
+  --color-hue-2: light-dark(oklch(39.4% 0.066 193.3deg), oklch(78.5% 0.088 193.7deg));
+  --color-hue-2-fill: light-dark(oklch(91% 0.053 193.3deg), oklch(30.1% 0.044 192.7deg));
+  --color-hue-3: light-dark(oklch(40.5% 0.095 24deg), oklch(79.6% 0.096 23.4deg));
+  --color-hue-3-fill: light-dark(oklch(90.9% 0.045 23.1deg), oklch(30.1% 0.048 24.2deg));
+  --color-hue-4: light-dark(oklch(39.6% 0.1015 127.55deg), oklch(78.4% 0.136 127.6deg));
+  --color-hue-4-fill: light-dark(oklch(91% 0.08 127.8deg), oklch(30% 0.069 127.6deg));
+  --color-hue-5: light-dark(oklch(40% 0.052 249.3deg), oklch(79% 0.051 249.4deg));
+  --color-hue-5-fill: light-dark(oklch(91.1% 0.031 248.2deg), oklch(30% 0.027 250.9deg));
+  --color-hue-6: light-dark(oklch(40% 0.051 64.4deg), oklch(79.5% 0.051 64deg));
+  --color-hue-6-fill: light-dark(oklch(91% 0.025 61.6deg), oklch(30% 0.02 66.9deg));
+}
+
+[data-palette="4"][data-strength="full"] {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.8% 0.107 281.5deg);
+  --color-hue-2: oklch(18.1% 0.031 191deg);
+  --color-hue-2-fill: oklch(70.1% 0.088 193.4deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(47.1% 0.096 23.1deg);
+  --color-hue-4: oklch(18% 0.029 127.4deg);
+  --color-hue-4-fill: oklch(70.6% 0.137 127.6deg);
+  --color-hue-5: oklch(17.8% 0.03 251.1deg);
+  --color-hue-5-fill: oklch(76.8% 0.052 249.4deg);
+  --color-hue-6: oklch(17.9% 0.03 60.7deg);
+  --color-hue-6-fill: oklch(85.8% 0.028 63.9deg);
+}
+
+.color-chip[data-chip="hue-1"] {
+  background: var(--color-hue-1);
+}
+
+.color-chip[data-chip="hue-1-fill"] {
+  background: var(--color-hue-1-fill);
+}
+
+.color-chip[data-chip="hue-2"] {
+  background: var(--color-hue-2);
+}
+
+.color-chip[data-chip="hue-2-fill"] {
+  background: var(--color-hue-2-fill);
+}
+
+.color-chip[data-chip="hue-3"] {
+  background: var(--color-hue-3);
+}
+
+.color-chip[data-chip="hue-3-fill"] {
+  background: var(--color-hue-3-fill);
+}
+
+.color-chip[data-chip="hue-4"] {
+  background: var(--color-hue-4);
+}
+
+.color-chip[data-chip="hue-4-fill"] {
+  background: var(--color-hue-4-fill);
+}
+
+.color-chip[data-chip="hue-5"] {
+  background: var(--color-hue-5);
+}
+
+.color-chip[data-chip="hue-5-fill"] {
+  background: var(--color-hue-5-fill);
+}
+
+.color-chip[data-chip="hue-6"] {
+  background: var(--color-hue-6);
+}
+
+.color-chip[data-chip="hue-6-fill"] {
+  background: var(--color-hue-6-fill);
+}
+
+.color-chip[data-chip="start-1-1"] {
+  background: oklch(54.3% 0.105 281.7deg);
+}
+
+.color-chip[data-chip="start-1-2"] {
+  background: oklch(80.5% 0.073 199.1deg);
+}
+
+.color-chip[data-chip="start-1-3"] {
+  background: oklch(52.2% 0.183 13.7deg);
+}
+
+.color-chip[data-chip="start-1-4"] {
+  background: oklch(70.6% 0.137 127.6deg);
+}
+
+.color-chip[data-chip="start-1-5"] {
+  background: oklch(89.6% 0.161 100.6deg);
+}
+
+.color-chip[data-chip="start-1-6"] {
+  background: oklch(61.1% 0.063 45.5deg);
+}
+
+.color-chip[data-chip="start-2-1"] {
+  background: oklch(59.3% 0.127 337.3deg);
+}
+
+.color-chip[data-chip="start-2-2"] {
+  background: oklch(77.3% 0.073 195.7deg);
+}
+
+.color-chip[data-chip="start-2-3"] {
+  background: oklch(87.8% 0.051 18.2deg);
+}
+
+.color-chip[data-chip="start-2-4"] {
+  background: oklch(83.1% 0.131 83.9deg);
+}
+
+.color-chip[data-chip="start-2-5"] {
+  background: oklch(73.2% 0.063 262.3deg);
+}
+
+.color-chip[data-chip="start-2-6"] {
+  background: oklch(85.2% 0.091 51.4deg);
+}
+
+.color-chip[data-chip="start-3-1"] {
+  background: oklch(46.3% 0.103 296.6deg);
+}
+
+.color-chip[data-chip="start-3-2"] {
+  background: oklch(59.3% 0.118 169.8deg);
+}
+
+.color-chip[data-chip="start-3-3"] {
+  background: oklch(58.1% 0.172 0.8deg);
+}
+
+.color-chip[data-chip="start-3-4"] {
+  background: oklch(83.1% 0.131 83.9deg);
+}
+
+.color-chip[data-chip="start-3-5"] {
+  background: oklch(40.9% 0.106 250.2deg);
+}
+
+.color-chip[data-chip="start-3-6"] {
+  background: oklch(60% 0.197 32.7deg);
+}
+
+.color-chip[data-chip="start-4-1"] {
+  background: oklch(50.2% 0.107 281.2deg);
+}
+
+.color-chip[data-chip="start-4-2"] {
+  background: oklch(70.1% 0.088 193.4deg);
+}
+
+.color-chip[data-chip="start-4-3"] {
+  background: oklch(51.2% 0.096 23.5deg);
+}
+
+.color-chip[data-chip="start-4-4"] {
+  background: oklch(70.6% 0.137 127.6deg);
+}
+
+.color-chip[data-chip="start-4-5"] {
+  background: oklch(76.8% 0.052 249.4deg);
+}
+
+.color-chip[data-chip="start-4-6"] {
+  background: oklch(85.8% 0.028 63.9deg);
+}

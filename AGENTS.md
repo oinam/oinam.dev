@@ -99,6 +99,10 @@ written from that list by `mise run colors`; edit the list, run it, and commit b
 number is its address and never changes; its name follows the number only for reading, and may.
 Why, and Oinam's own colors, are in `docs/color-variations.md`.
 
+The label palettes at `/colors/pantone/` set only the six hues a badge can wear. Where each color
+starts is in `public/colors/pantone.json`, kept by hand; `mise run colors` writes the rest with
+`scripts/pantone.js`.
+
 The Play page at `/play/` lets a person try other fonts, corners, and colors on the components and
 take the result away as a variation. What it offers is the `OPTIONS` list in
 `public/assets/variation.js`; add a choice there and the page shows it.

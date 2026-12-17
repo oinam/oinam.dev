@@ -1,0 +1,32 @@
+/*
+ * Pastel, label palette 2 of Oinam UI, at full strength
+ * https://oinam.dev/colors/pantone/#palette-2
+ *
+ * Six colors for <onm-badge hue="1"> to <onm-badge hue="6">, worked out from
+ * Pantone Colors of the Year and adjusted so that each text reads at 7 to 1 on
+ * its own fill. They are not Pantone's values, and Pantone has no part in them.
+ *
+ *   1  Radiant Orchid, 18-3224
+ *   2  Aqua Sky, 14-4811
+ *   3  Rose Quartz, 13-1520
+ *   4  Mimosa, 14-0848
+ *   5  Serenity, 15-3919
+ *   6  Peach Fuzz, 13-1023
+ *
+ * Link it after the components. Set a text only on its own fill.
+ */
+
+:root {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(47.7% 0.127 337.4deg);
+  --color-hue-2: oklch(18.1% 0.031 194.8deg);
+  --color-hue-2-fill: oklch(77.3% 0.073 195.7deg);
+  --color-hue-3: oklch(18% 0.03 20.4deg);
+  --color-hue-3-fill: oklch(87.8% 0.051 18.2deg);
+  --color-hue-4: oklch(17.9% 0.029 81.3deg);
+  --color-hue-4-fill: oklch(83.1% 0.131 83.9deg);
+  --color-hue-5: oklch(17.9% 0.031 263.3deg);
+  --color-hue-5-fill: oklch(73.2% 0.063 262.3deg);
+  --color-hue-6: oklch(17.9% 0.031 50.8deg);
+  --color-hue-6-fill: oklch(85.2% 0.091 51.4deg);
+}

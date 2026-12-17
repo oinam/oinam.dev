@@ -1,0 +1,32 @@
+/*
+ * Recent, label palette 1 of Oinam UI, at full strength
+ * https://oinam.dev/colors/pantone/#palette-1
+ *
+ * Six colors for <onm-badge hue="1"> to <onm-badge hue="6">, worked out from
+ * Pantone Colors of the Year and adjusted so that each text reads at 7 to 1 on
+ * its own fill. They are not Pantone's values, and Pantone has no part in them.
+ *
+ *   1  Very Peri, 17-3938
+ *   2  Aqua Splash, 14-4812
+ *   3  Viva Magenta, 18-1750
+ *   4  Greenery, 15-0343
+ *   5  Illuminating, 13-0647
+ *   6  Mocha Mousse, 17-1230
+ *
+ * Link it after the components. Set a text only on its own fill.
+ */
+
+:root {
+  --color-hue-1: oklch(100% 0 0deg);
+  --color-hue-1-fill: oklch(46.7% 0.105 281.5deg);
+  --color-hue-2: oklch(17.8% 0.03 202.6deg);
+  --color-hue-2-fill: oklch(80.5% 0.073 199.1deg);
+  --color-hue-3: oklch(100% 0 0deg);
+  --color-hue-3-fill: oklch(48.6% 0.182 13.9deg);
+  --color-hue-4: oklch(18% 0.029 127.4deg);
+  --color-hue-4-fill: oklch(70.6% 0.137 127.6deg);
+  --color-hue-5: oklch(18.1% 0.03 99.6deg);
+  --color-hue-5-fill: oklch(89.6% 0.161 100.6deg);
+  --color-hue-6: oklch(17.9% 0.03 47.1deg);
+  --color-hue-6-fill: oklch(70.5% 0.063 44.6deg);
+}

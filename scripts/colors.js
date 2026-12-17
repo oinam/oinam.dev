@@ -16,6 +16,7 @@
  *   public/colors/<id>/index.html one color: its values, its shades, its contrast
  *   public/colors/<id>.css        the color to take away, three tokens
  *   public/colors/colors.css      every color, scoped, for the list to show
+ *   public/colors/pantone/        the label palettes, from pantone.json: see pantone.js
  *
  * The header and footer are taken from the garden page, so they stay the same
  * as on every other page. After changing them, run this again.
@@ -27,6 +28,7 @@ import { fileURLToPath } from "node:url";
 import * as prettier from "prettier";
 
 import { contrast, hex, mix, oklch, parse, toOklab, toOklch } from "./color.js";
+import { pantoneFiles } from "./pantone.js";
 
 const ROOT = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
@@ -111,7 +113,7 @@ function rounded(color) {
 }
 
 /** A color from its lightness, chroma, and hue, its chroma cut until a screen can show it. */
-function shown(L, C, H) {
+export function shown(L, C, H) {
   for (let chroma = C; chroma > 0.002; chroma -= 0.002) {
     const color = oklch(`oklch(${L.toFixed(3)} ${chroma.toFixed(3)} ${H.toFixed(1)})`);
     if (color.every((value) => value >= 0 && value <= 1)) return color;
@@ -367,6 +369,10 @@ ${strips}
           </p>
           <p>
             Press a chip to copy its color in OKLCH, or hold Shift as you press to copy its hex.
+          </p>
+          <p>
+            These color a whole page. For labels and tags that need several colors at once, see the
+            <a href="/colors/pantone/">label palettes after Pantone</a>.
           </p>
         </onm-stack>
         <onm-stack class="color-list" gap="8">
@@ -644,6 +650,7 @@ export async function render() {
   const files = {
     "public/colors/index.html": listPage(all),
     "public/colors/colors.css": scoped(all),
+    ...pantoneFiles({ chrome, escape, head, shown }),
   };
   for (const color of all) {
     files[`public/colors/${color.id}/index.html`] = colorPage(color);

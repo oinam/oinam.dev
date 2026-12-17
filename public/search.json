@@ -350,6 +350,11 @@
     "text": "Pairs of colors, side by side in light and dark, each three tokens with every shade mixed from them."
   },
   {
+    "title": "Label palettes after Pantone",
+    "url": "/colors/pantone/",
+    "text": "Palettes of six colors for labels and tags, worked out from Pantone Colors of the Year, at 7 to 1 in light and dark."
+  },
+  {
     "title": "llms.txt",
     "url": "/llms.txt",
     "text": "A plain-text map of this site for language models."

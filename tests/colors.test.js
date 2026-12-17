@@ -25,7 +25,7 @@ test("the pages are as the script writes them from the list", async () => {
 
 test("nothing is left in public/colors/ that the script does not write", async () => {
   const written = new Set(Object.keys(await render()));
-  const kept = ["public/colors/colors.json"];
+  const kept = ["public/colors/colors.json", "public/colors/pantone.json"];
   const there = readdirSync(new URL("public/colors/", ROOT), { recursive: true })
     .map((name) => `public/colors/${name}`)
     .filter((path) => /\.(html|css|json)$/.test(path));

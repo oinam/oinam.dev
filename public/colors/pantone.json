@@ -1,0 +1,178 @@
+{
+  "note": "Palettes of six label colors, worked out from Pantone Colors of the Year. Not Pantone's values, and not affiliated with or endorsed by Pantone LLC. PANTONE is its trademark. Each hex is a screen approximation of a cloth standard, as the source below gives it.",
+  "source": "https://pantonecolors.net/pantone-color-of-the-year/",
+  "palettes": [
+    {
+      "id": "1",
+      "title": "Recent",
+      "description": "The colors of the last few years, 2017 to 2027: water, lilac blue, crimson, lemon, leaf, and cocoa.",
+      "colors": [
+        {
+          "name": "Very Peri",
+          "code": "17-3938",
+          "year": 2022,
+          "hex": "#6667ab"
+        },
+        {
+          "name": "Aqua Splash",
+          "code": "14-4812",
+          "year": 2027,
+          "hex": "#85ced1"
+        },
+        {
+          "name": "Viva Magenta",
+          "code": "18-1750",
+          "year": 2023,
+          "hex": "#bb2649"
+        },
+        {
+          "name": "Greenery",
+          "code": "15-0343",
+          "year": 2017,
+          "hex": "#88b04b"
+        },
+        {
+          "name": "Illuminating",
+          "code": "13-0647",
+          "year": 2021,
+          "hex": "#f5df4d"
+        },
+        {
+          "name": "Mocha Mousse",
+          "code": "17-1230",
+          "year": 2025,
+          "hex": "#a47864"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Pastel",
+      "description": "The soft ones: rose, pale blue, peach, pool, straw, and orchid. The gentlest of the four at full strength.",
+      "colors": [
+        {
+          "name": "Radiant Orchid",
+          "code": "18-3224",
+          "year": 2014,
+          "hex": "#ad5e99"
+        },
+        {
+          "name": "Aqua Sky",
+          "code": "14-4811",
+          "year": 2003,
+          "hex": "#7bc4c4"
+        },
+        {
+          "name": "Rose Quartz",
+          "code": "13-1520",
+          "year": 2016,
+          "hex": "#f7caca"
+        },
+        {
+          "name": "Mimosa",
+          "code": "14-0848",
+          "year": 2009,
+          "hex": "#f0c05a"
+        },
+        {
+          "name": "Serenity",
+          "code": "15-3919",
+          "year": 2016,
+          "hex": "#93a9d1"
+        },
+        {
+          "name": "Peach Fuzz",
+          "code": "13-1023",
+          "year": 2024,
+          "hex": "#ffbe98"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Bright",
+      "description": "The strong ones: violet, green, fuchsia, straw, deep blue, and orange. For labels that must be told apart fast.",
+      "colors": [
+        {
+          "name": "Ultra Violet",
+          "code": "18-3838",
+          "year": 2018,
+          "hex": "#5f4b8b"
+        },
+        {
+          "name": "Emerald",
+          "code": "17-5641",
+          "year": 2013,
+          "hex": "#009473"
+        },
+        {
+          "name": "Fuchsia Rose",
+          "code": "17-2031",
+          "year": 2001,
+          "hex": "#c74375"
+        },
+        {
+          "name": "Mimosa",
+          "code": "14-0848",
+          "year": 2009,
+          "hex": "#f0c05a"
+        },
+        {
+          "name": "Classic Blue",
+          "code": "19-4052",
+          "year": 2020,
+          "hex": "#0f4c81"
+        },
+        {
+          "name": "Tangerine Tango",
+          "code": "17-1463",
+          "year": 2012,
+          "hex": "#dd4124"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Earth",
+      "description": "The quiet ones: iris, sea, clay, leaf, rain, and sand. Closest to Base's own calm.",
+      "colors": [
+        {
+          "name": "Blue Iris",
+          "code": "18-3943",
+          "year": 2008,
+          "hex": "#5a5b9f"
+        },
+        {
+          "name": "Blue Turquoise",
+          "code": "15-5217",
+          "year": 2005,
+          "hex": "#53b0ae"
+        },
+        {
+          "name": "Marsala",
+          "code": "18-1438",
+          "year": 2015,
+          "hex": "#964f4c"
+        },
+        {
+          "name": "Greenery",
+          "code": "15-0343",
+          "year": 2017,
+          "hex": "#88b04b"
+        },
+        {
+          "name": "Cerulean",
+          "code": "15-4020",
+          "year": 2000,
+          "hex": "#9bb7d4"
+        },
+        {
+          "name": "Sand Dollar",
+          "code": "13-1106",
+          "year": 2006,
+          "hex": "#decdbe"
+        }
+      ]
+    }
+  ]
+}

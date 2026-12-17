@@ -842,6 +842,48 @@ onm-theme:not(:defined) {
   background: var(--color-wash);
 }
 
+/* The label palettes: real badges on a light ground and a dark one, the two strengths side by side. */
+.label-samples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6);
+}
+
+.label-samples > div {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.label-samples h3 {
+  font-size: var(--text-lg);
+}
+
+.label-samples .label-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.label-take {
+  color: var(--color-8);
+  font-size: var(--text-sm);
+}
+
+/* Two chips and their ratio keep to one line in a table. */
+.label-pair {
+  white-space: nowrap;
+}
+
+.label-pair[data-scheme="light"] {
+  color-scheme: light;
+}
+
+.label-pair[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
 /* On the list, a color is a row: its name, then its strips, day above night. */
 .color-entry {
   display: grid;

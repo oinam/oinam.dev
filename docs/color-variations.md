@@ -61,6 +61,29 @@ with a page for each.
   worked out on `:root` from the page's own ink, and a descendant that sets another ink still
   inherits the page's shades. So `public/colors/colors.css` declares the mixes again on each strip.
 
+## Label palettes
+
+Added on 2026-12-17, at https://oinam.dev/colors/pantone/, to see a few and choose. A color above
+dresses a whole page; a label palette dresses only its labels, so a page can stay calm and its tags
+need not.
+
+- **Six hues, and no new tokens.** A palette sets `--color-hue-1` to `--color-hue-6` and their
+  fills, which `<onm-badge hue>` already reads. Nothing in `public/ui/` changed for it.
+- **Two strengths.** `pantone-<id>.css` is a tint, a pale fill by day and a deep one by night;
+  `pantone-<id>-full.css` is the color itself as the fill. At full strength the text is white or
+  near-black, so it is of no use away from its fill, such as for a bar on a timeline.
+- **The list is data.** `public/colors/pantone.json` holds where each color starts, and
+  `scripts/pantone.js` works out the rest, as part of `mise run colors`. `tests/pantone.test.js`
+  holds every text to 7 to 1 on its fill, and the six fills of a palette apart from each other.
+- **Not Pantone's colors.** Pantone's are standards on cloth and paper, and it sells the data for
+  them. The starting hexes are approximations from pantonecolors.net, checked on 2026-12-17 against
+  W3Schools' list, which gives the same for most and is a little off it for the rest; it has no
+  entry for Aqua Splash. The names are cited to say where a color began. The palettes are numbered,
+  and no token carries a Pantone name.
+- **Open.** Whether to keep the Pantone names once a palette is chosen, since PANTONE is a
+  trademark and this site is public; and whether a palette should have more than six steps, which
+  would need new hues in the components.
+
 ## Oinam's own colors
 
 Recommended on 2026-11-22, for the owner to take or leave. Oinam's sites wear Navy, color 2. The
