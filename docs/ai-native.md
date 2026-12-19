@@ -37,6 +37,15 @@ are the next step from there: improving on a page that is already sound, not res
       nothing. It is served through the MCP server too, so an agent finds it where it already
       works.
 
+Added on 2026-12-17, for later, from reading TasteLab (see `docs/references.md`): asking the owner
+before the page is built, which nothing here does yet.
+
+- [ ] **Different directions first, and when to start over.** Lines in the guide: on an open
+      question, show three directions that differ in structure before building one; when the owner
+      turns most of them down, do not polish, start again. Run the evals before and after.
+- [ ] **Verdicts in the evals.** A set way for a person to mark each page accept, maybe, or
+      reject, with a reason from a short list, so that runs can be compared on looks too.
+
 ## Done
 
 - [x] **Evals.** `evals/`: five briefs, a runner that has an agent build each with only the guide

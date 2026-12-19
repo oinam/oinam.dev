@@ -176,3 +176,49 @@ Each of these is a thought, not a decision.
   screens, and alerts. The patterns here do this in miniature; a case is a pattern with its
   reasons written out at length, and the evals in `evals/` are another way to the same end.
 - **A connector diagram.** Its repository has one, as Oinam UI has `<onm-flow>`. Not compared yet.
+
+## TasteLab
+
+Added on 2026-12-17. Read that day: the README and most of the source, at commit `5f9d308`. It was
+not run. Its `Cargo.toml` says MIT but the repository has no license file, so this section takes
+only ideas, and no code.
+
+A local web page and MCP server from PostHog, by which an agent asks a person about a design before
+it writes the real code. The agent sends a round of one to twelve items: sketches in HTML, pairs to
+choose between, wording to edit in place, questions, or a canvas to draw on. The person accepts,
+doubts, or rejects each, and the agent, which has been waiting, gets the answers as data. Oinam UI
+teaches an agent before it builds and checks the page after; this asks the owner in between, which
+nothing here does yet.
+
+- Repository: https://github.com/PostHog/tastelab
+- Created 2026-12-09, six commits over two days, written in Rust
+
+### What there is to learn
+
+Set aside on 2026-12-17, at the owner's word, to come back to later. The first two are the ones to
+start with, and are listed in `docs/ai-native.md`.
+
+- **Different directions first.** On an open question, such as a new page, it asks for three or
+  four layouts that differ in structure, "not 5 minor tweaks of the same layout". The guide here
+  goes straight to one page. A few lines in `guide.md`, with evals before and after.
+- **A way to say "wrong direction".** A round comes back as on track, refine, or rethink. On
+  rethink, or when most items are turned down, the agent must stop polishing that layout and ask
+  again or start over. The guide has no such rule.
+- **Verdicts and reasons that can be counted.** Accept, maybe, or reject, with a tag such as "too
+  generic", "too busy", or "AI slop". The evals leave "does it look made?" to a person, and have
+  no set way to write the answer down; this would be one.
+- **Edits, not opinions.** A heading mended in place goes back to the agent as the exact words
+  before and after.
+- **A review page of our own.** Later: the same idea, built from the real components, so that what
+  is approved is what is built. Choosing among the label palettes at `/colors/pantone/` would have
+  been a good first use.
+
+### What to be careful of
+
+- Its sketches start from white, grey, and Inter, near the look the guide steers away from. A
+  project can give it stylesheets, but they are pasted into the sketch, so the imports in `ui.css`
+  would not load; each file would have to be listed. The components' scripts are not loaded either.
+- It checks neither accessibility nor quality, so a sketch can be approved that the linter fails.
+- It suits an open question. For a small change, a round costs more than it gives.
+- It had a saved profile of a person's taste, and dropped it the next day without saying why. A
+  written standard that the owner approves, as `craft.md` is, seems the safer place for taste.
