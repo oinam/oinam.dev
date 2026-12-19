@@ -177,6 +177,77 @@ Each of these is a thought, not a decision.
   reasons written out at length, and the evals in `evals/` are another way to the same end.
 - **A connector diagram.** Its repository has one, as Oinam UI has `<onm-flow>`. Not compared yet.
 
+## LLM UI Smells
+
+Added on 2026-12-07. Read that day, through the GitHub API: the gist's one file at its seventh
+revision, and its 18 comments. The essay linked in the comments was not
+read. The gist states no license, so this section summarizes it and takes only ideas.
+
+A catalog of the habits that make an interface look generated, why models fall into them, and
+what to do instead, written by GitHub user birep. Its test comes from film: a camera move with no
+motive is the director showing off, and so is a glow, a badge, or a label that tells the reader
+nothing. If a flourish does not show a state, lead the eye to an action, or say where the reader
+is, cut it. That is the guide's own last question, "if it went, would anything be lost?", put
+another way.
+
+- Gist: https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb
+- Created 2026-10-18, last revised 2026-11-13
+
+### Its smells, beside ours
+
+| The smell                                                                    | Where Oinam UI stands                                                                                                          |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Monospace "eyebrows", such as `01 — OVERVIEW` or `// STATUS: OPTIMAL`        | Held. The guide bans capitals above headings and numbered sections; `capitals` catches the forced case, not a `//` or a `01 —` |
+| Context leakage: the stack, the brief, or the server's state in the copy     | Not held. Nothing in the guide or `craft.md` names it                                                                          |
+| Pulsing badges and fake telemetry: `LIVE`, `SYNCED`, `VERIFIED` on constants | Mostly held. No badge on ordinary text, no looping motion. A badge for a state that never changes is not named                 |
+| Violet gradients and aurora blobs                                            | Held by the system itself: two flat colors; `gradient` and `raw-color`                                                         |
+| Cards in cards, and a colored tab on a card's edge                           | Held: `nested-card`, and "reach for space and type before a border"                                                            |
+| Emoji as icons                                                               | Held: `emoji`, and no icon that only decorates                                                                                 |
+| Marketing copy                                                               | Partly held: "say the particular thing" and `vague-label`. The hype words and the hint that repeats its button are not named   |
+| The second-order trap: cream paper, an editorial serif, terracotta           | Not named. The system's own colors rule out most of it                                                                         |
+
+### What there is to learn
+
+Each of these is a thought to weigh, not a decision. Most of the gist confirms what the guide
+already says; these are the parts it does not. They belong with "The habits, documented" in
+`docs/ai-native.md`, which this catalog is close to in shape.
+
+- **Context leakage.** The one smell with no rule here. A model tends to put what it was told on
+  the page: a brief that says "it runs in the browser" becomes a heading about running in the
+  browser. Its examples go further than the stack: the server's state written for the reader ("Not
+  processed yet"), and a database field turned into a button's label. A line in the guide, and in
+  `craft.md` under Words, could say that the brief is for the agent and the page is for the
+  reader. One care for this site: on oinam.dev the way a page is built is often the subject, so
+  saying so here is content, not leakage.
+- **A brief that tempts the leak.** A brief full of how the page must be built, and no copy, would
+  show whether the guide holds against it. It is the same kind of brief as @shadcn/lint's tasks
+  that tempt, above, and belongs with "Briefs that are not for reading".
+- **A badge for a state that never changes.** "Active" on an account that is always active, or
+  "Verified" on the site's own logo. The guide could say it outright: a status badge marks a state
+  that can be otherwise, and the normal state gets none.
+- **Words that only repeat.** A hint beside a button that says what the button says, and a disabled
+  button whose label is an instruction ("Select items to import"). Both belong in `craft.md`, under
+  Words or Components and their states.
+- **Hype words.** Elevate, supercharge, unleash, empower, seamless, and "not just a dashboard, it's
+  your command center". A word list is cheap for `lint.js`, as `vague-label` already is; whether it
+  would catch more than it bothers is a question for the evals.
+- **The second-order trap.** An agent told to avoid the violet average can land on the next one:
+  cream paper, a high-contrast serif with a monospace beside it, terracotta or sage, and `//` on
+  headings. Naming it in the habits keeps the catalog from steering toward a new average. A question
+  of our own follows from it: whether ink and cloud will one day read as an average of their own.
+- **Model or harness.** A commenter asked how much of the smell comes from the harness around the
+  model rather than the model, and no one answered. It is the same doubt as "Run the evals with
+  other agents".
+
+### Its own doubts
+
+Its three causes, the pull to the average, raters who reward flash, and the brief leaking onto
+the page, are asserted, not shown. Two commenters said the gist itself reads as written by a
+model, and its prose has the tells it warns against in pages. One argued that a shared look is
+what a design system is, and that each case should be judged on its merits. One said that handing
+a model the gist before it built a page made the page noticeably cleaner; that is one report, not
+a measure.
+
 ## TasteLab
 
 Added on 2026-12-17. Read that day: the README and most of the source, at commit `5f9d308`. It was
